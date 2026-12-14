@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#03101f"><meta name="description" content="Predict a moth's distance from the millisecond timing of a bat's echo.">
+<title>The Echo Chronometer · Museum of Borrowed Senses</title><link rel="icon" href="../star.svg"><link rel="stylesheet" href="../lab.css"><link rel="stylesheet" href="echo.css">
+<script src="echo-model.js"></script><script src="echo.js" defer></script></head><body>
+<main class="shell"><nav><a href="pond.html#1"><img src="../star.svg" width="31" alt="">Animal pond</a><a class="museum" href="index.html">Museum of Borrowed Senses</a></nav>
+<header><div class="eyebrow">Bat echolocation laboratory</div><h1>Measure the dark <em>in milliseconds.</em></h1>
+<p class="intro">A big brown bat can estimate range from the wait between its call and the returning echo. Put the pink prediction mark where you think the echo will arrive, then send the call.</p></header>
+<section class="lab">
+<div class="scope"><div class="scopeHeader"><span>Echo delay · 0–7 milliseconds</span><strong id="trialName">Mystery flight 1</strong></div><canvas id="trace" width="800" height="430" role="img" aria-label="An oscilloscope showing a bat call, your predicted echo time and the returning echo."></canvas><div class="axis"><span>call · 0 ms</span><span>echo time →</span><span>7 ms</span></div></div>
+<div class="console"><div class="eyebrow">Your prediction</div><h2>Where is the <em>moth?</em></h2><p class="prompt" id="prompt">Set the delay marker. Every millisecond of round-trip time represents about 17 centimeters of one-way distance.</p>
+<label for="guess">Echo arrives after <output id="guessOut">3.50 ms</output></label><input id="guess" type="range" min=".5" max="7" value="3.5" step=".01"><div class="rangeEnds"><span>near</span><span>far</span></div>
+<div class="actions"><button class="call" id="call">Send the call</button><button id="translate" aria-pressed="false">Slow the sound</button></div>
+<div id="result" aria-live="polite"><div class="small">The moth is hidden until the echo returns.</div></div><div class="progress" id="progress" aria-label="Five mystery flights"></div></div>
+</section>
+<section class="science"><div><div class="eyebrow">What is measured</div><h3>Round-trip time</h3><p>Distance = sound speed × echo delay ÷ 2. The division by two accounts for the trip out to the moth and back.</p></div>
+<div><div class="eyebrow">What is translated</div><h3>Sound and light</h3><p>The bat’s 20–100 kHz broadcasts are above human hearing. This exhibit lowers the pitch. The moving sweep is slowed about 200 times. The numbers keep the physical timing.</p></div>
+<div><div class="eyebrow">What bats resolved</div><h3>Very fine delays</h3><p>Laboratory big brown bats separated two simulated reflections only 2 μs apart. That result concerns controlled echo pairs. It does not mean every wild target is mapped to 0.3 mm.</p><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC22885/" target="_blank" rel="noopener">Simmons, Ferragamo & Moss, 1998</a><br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6564721/" target="_blank" rel="noopener">Kick & Simmons, 1984</a></p></div></section>
+</main></body></html>

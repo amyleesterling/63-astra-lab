@@ -56,6 +56,7 @@ nav{mask-image:linear-gradient(90deg,transparent,#000 5% 95%,transparent)}#tray{
 #lens #human[aria-pressed=true]{background:#ecf5ff}
 #extras{display:flex;align-items:center;justify-content:center;gap:24px}
 #extras button,#extras a{pointer-events:auto;font-size:15px;color:var(--accent);text-underline-offset:4px;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent),transparent 55%);min-height:40px;display:inline-flex;align-items:center}
+#extras #special[hidden]{display:none}
 #extras button:hover,#extras a:hover{color:#fff}
 #lens button:focus-visible{outline-offset:1px}
 #tray{position:relative}nav{padding-top:10px;position:relative}
@@ -101,7 +102,7 @@ article{padding:1rem 1.1rem}
 <button id="borrow" aria-pressed="true">Animal clues</button><button id="human" aria-keyshortcuts="H" aria-pressed="false">Human clues</button>
 </div>
 <div id="field"><div id="readout" role="status"></div></div>
-<footer><div class="kicker"><span id="animal"></span><small id="score"></small></div><h2 id="ability"></h2><p id="task" aria-live="polite"></p><p id="extras"><button id="details">How it works</button><a id="cellLink" href="index.html#sight">Human sight</a></p>
+<footer><div class="kicker"><span id="animal"></span><small id="score"></small></div><h2 id="ability"></h2><p id="task" aria-live="polite"></p><p id="extras"><button id="details">How it works</button><a id="special" href="echo.html" hidden>Open the echo chronometer</a><a id="cellLink" href="index.html#sight">Human sight</a></p>
 <nav aria-label="Choose a creature"><div id="tray"></div></nav></footer>
 <canvas id="pond" tabindex="0" role="application" aria-describedby="task" aria-label="Interactive pond. Use left and right for creatures. Press Enter to try their senses. Press H to compare with humans."></canvas>
 </main>

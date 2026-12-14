@@ -1,5 +1,10 @@
 const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), vm = require('node:vm')
 const M = require('./dist/memory/model.js')
+const echo = require('./dist/senses/echo-model.js')
+assert(Math.abs(echo.delay(.17)-.99125)<.001)
+assert(Math.abs(echo.distance(echo.delay(1.1))-1.1)<1e-12)
+assert.equal(echo.verdict(.1),'bullseye')
+assert.equal(echo.verdict(.5),'keep listening')
 for(let i=0;i<6;i++) {
  const a=M.trial({h:i}), reversed=M.trial({h:i,sign:-1})
  assert.deepEqual(a,reversed)

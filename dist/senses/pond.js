@@ -413,6 +413,7 @@ $('human').setAttribute('aria-pressed',String(human));
 $('borrow').setAttribute('aria-pressed',String(!human));
 $('cellLink').href=$('humanModel').href='index.html#'+sense;
 $('cellLink').textContent='Explore '+({cold:'temperature',sight:'vision'}[sense]||sense);
+$('special').hidden=mode!==1;
 }
 function switchLens(next){
 if(next===human)return;
