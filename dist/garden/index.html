@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Infinite Story Garden · Lumi’s Laboratory</title>
+<link rel="stylesheet" href="../lab.css">
+<link rel="stylesheet" href="garden.css">
+<link rel="icon" href="../star.svg"></head><body>
+<main id="world">
+ <div id="view" tabindex="0" aria-label="Story garden. Scroll sideways to explore.">
+  <div id="land"></div>
+ </div>
+ <header>
+  <a class="pill" href="../" aria-label="Return to Laboratory"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg> Laboratory</a>
+  <button id="reader" class="pill" aria-label="Change reader"></button>
+ </header>
+ <section id="brand"><h1>The Infinite <i>Story Garden</i></h1>
+ <p id="count"></p></section>
+ <div id="paths"><button id="prev" class="pill" aria-label="Previous meadow">‹</button><button id="meadow" class="pill"></button><button class="pill" id="next" aria-label="Next meadow">›</button></div>
+ <div id="dock"><div id="hints"><span>Swipe to explore</span></div>
+ <div class="actions"><button class="pill" id="talk"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12a8.5 8.5 0 01-12.1 7.6L3 21l1.4-4.6A8.5 8.5 0 1120 12z"/><path d="M8 11h.1m3 .1h.1m3 .1h.1" stroke-width="2.4" stroke-linecap="round"/></svg>Visit Fig</button>
+ <button class="pill primary" id="shelf"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.75"><path d="M2 5q5-2 10 1v15q-5-3-10-1zM22 5q-5-2-10 1v15q5-3 10-1z"/></svg>Open a book</button></div>
+ <small id="save"></small></div>
+ <div id="notice" role="status" aria-live="polite"></div>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="sheet" id="page"></div><button id="close" aria-label="Close" class="pill">×</button></dialog>
+<script src="art.js"></script><script src="stories.js"></script><script src="garden.js"></script>
+</body></html>

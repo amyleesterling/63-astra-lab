@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#03091c">
+<title>The Electric Forest · Lumi’s Laboratory</title>
+<link rel="stylesheet" href="../lab.css">
+<link rel="icon" href="../star.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}html,body{margin:0;overflow:hidden;background:#03091c;color:#f3fbff;font-family:Body,Arial,sans-serif;height:100%}body{user-select:none}
+body,canvas{position:fixed;inset:0}canvas{height:100%;width:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#sky{background:radial-gradient(ellipse at 44% 66%,#0d4668 0%,#071b39 33%,transparent 60%),radial-gradient(ellipse at 84% 22%,#1b1a48,transparent 53%),linear-gradient(#02091e,#050c26 58%,#010518)}
+.vignette{position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,5,19,.6),transparent 20%, transparent 65%,rgba(1,4,17,.75) 95%),radial-gradient(ellipse at center,transparent 50%,#05051a55);pointer-events:none}
+a,button{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,.back{display:inline-flex;justify-content:center;align-items:center;gap:.52rem;text-decoration:none;min-height:44px;font-size:.94rem;padding:0 1rem;color:#ecfaff;border-radius:6rem;border:1px solid #b0deff40;background:#08152ea8;backdrop-filter:blur(12px);transition:background .25s}
+button:hover,.back:hover{background:#234264}button[aria-pressed=true]:not(#sound){color:#051429;background:#aefbf2;border-color:#b9fffc}button:focus-visible,a:focus-visible{outline:2px solid #f6f4ad;outline-offset:3px}svg{height:18px;width:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+header,footer{position:absolute;display:flex;align-items:center;justify-content:space-between;gap:.5rem;left:max(4%,env(safe-area-inset-left));right:max(4%,env(safe-area-inset-right));pointer-events:none}header{top:max(1.5rem,env(safe-area-inset-top))}footer{align-items:end;bottom:max(1.4rem,env(safe-area-inset-bottom))}header>*,footer>*{pointer-events:auto}
+#sound[aria-pressed=true]{color:#aefbf2;border-color:#aefbf2}#sound[aria-pressed=false] .waves,#sound[aria-pressed=true] .cross{display:none}
+h1,h2{font:400 clamp(2.4rem,5vw,5rem)/1.1 Display,Georgia,serif;letter-spacing:-.04em;margin:.3rem 0 .8rem}em{font-style:italic;color:#9ff5fb}
+h1{text-shadow:0 4px 20px #020312}footer .title{pointer-events:none}footer .title a{pointer-events:auto;font-size:.83rem;color:#b6cddd;text-decoration-color:#8db4ca88;text-underline-offset:3px}
+#hint{font-size:.94rem;color:#d5e6fa;line-height:1.5;margin:.3rem 0}nav{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:end}
+#walk{touch-action:none}#status{position:absolute;left:50%;transform:translate(-50%);text-align:center;top:15%;white-space:nowrap;letter-spacing:.02em;color:#c7fcff;font-size:.9rem;pointer-events:none;text-shadow:1px 1px 5px #03091c;background:#031129bf;border-radius:4rem;padding:.65rem 1rem;transition:opacity .45s}#status:empty{opacity:0}
+dialog{border:1px solid #90bfff4d;border-radius:1.45rem;background:#08152b;color:#daeefa;padding:1.65rem 2rem 2rem;max-width:min(31rem,92vw);max-height:86dvh;line-height:1.6;user-select:text;box-shadow:0 15px 100px #020519bf;overscroll-behavior:contain}dialog::backdrop{background:#01061899;backdrop-filter:blur(6px)}dialog h2{font-size:2.2rem;color:#d0fafa}dialog h3{font-size:1rem;margin:1.3rem 0 0;font-weight:600;color:#aaf0ed}dialog p{margin:.5rem 0 .7rem}dialog ul{padding:0 0 0 1.1rem;font-size:.94rem}dialog a{color:#aff6fc;text-underline-offset:2px}dialog small{display:block;color:#aac2da;line-height:1.6;font-size:.86rem}#done{float:right;padding:0;width:44px}
+@media(max-width:900px){footer{flex-direction:column;align-items:start;gap:1rem}nav{justify-content:start}}
+@media(max-width:600px){header{top:max(1rem,env(safe-area-inset-top))}header button,.back,nav button{font-size:.87rem;gap:.38rem;padding:0 .78rem}nav{gap:.42rem}h1{font-size:clamp(2rem,8.6vw,3.1rem);margin:0 0 .4rem}footer{bottom:max(1rem,env(safe-area-inset-bottom))}#hint{font-size:.87rem}dialog{padding:1.2rem}#status{top:13%;max-width:95vw;white-space:normal;width:max-content}#desktop{display:none}}
+@media(max-width:390px){nav button{padding:0 .67rem}nav button svg,.back svg{display:none}}
+@media(max-height:480px){header{top:8px}footer{bottom:8px;align-items:end;flex-direction:row}h1{font-size:1.7rem;margin:0}#hint{display:none}footer .title a{font-size:.76rem}#status{top:19%}nav{justify-content:end}nav button{font-size:.85rem;padding:0 .75rem}nav button svg{display:none}}
+#wide{padding:0;width:44px}#wide[aria-pressed=true]{color:#cce4f6;background:#070f2755;border-color:#bed5fc42}
+#wide[aria-pressed=false] svg:first-child{display:inline}#wide svg:last-child,#wide[aria-pressed=true] svg:first-child{display:none}#wide[aria-pressed=true] svg:last-child{display:inline}
+body.wide header .back,body.wide #sound,body.wide #notes,body.wide footer nav,body.wide .title>h1,body.wide .title>p{display:none}
+body.wide header{justify-content:end}body.wide .vignette{opacity:.2}body.wide .title>a{color:#a3b9d9;text-shadow:0 1px 3px #02091e}
+.picker{list-style:none;padding:0;font-variant-numeric:tabular-nums}.picker li{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.65rem 0;border-bottom:1px solid #90bfff3b}.picker button{font-size:.86rem;padding:0 .8rem;flex-shrink:0;color:#9ff5fb;border-color:#9ff5fb61}
+@media(max-width:420px){header nav{gap:.38rem}.back svg,header button#sound svg{display:none}header button,.back{padding:0 .67rem}#wide{min-width:36px;width:36px}}
+@media(max-width:340px){header button,.back{font-size:.8rem;padding:0 .52rem}header{gap:.25rem}.picker button{padding:0 .56rem}.picker li{font-size:.86rem}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas><canvas id="grove" aria-label="A three-dimensional forest of mouse neurons. Drag to look, tap a tree to play a pulse or select Branch ride to travel along one dendrite."></canvas>
+<div class="vignette"></div>
+<header>
+<a class="back" href="../"><svg viewBox="0 0 24 24"><path d="M12 2Q12 12 2 12Q12 12 12 22Q12 12 22 12Q12 12 12 2Z"/></svg> Laboratory</a>
+<nav><button id="sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path class="waves" d="M16 8Q20 12 16 16 M19 5Q25 12 19 19"/><path class="cross" d="M16 10L21 15M21 10L16 15"/></svg><span>Sound off</span></button><button id="notes">Field notes</button><button id="wide" aria-label="Hide controls" title="Hide controls" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg><svg viewBox="0 0 24 24"><path d="M9 3V9H3M15 3V9H21M21 15H15V21M3 15H9V21"/></svg></button></nav>
+</header>
+<div id="status" role="status"></div>
+<footer>
+<div class="title"><h1>The <em>Electric</em> Forest</h1><p id="hint">Drag to look. Tap a tree to light it.<span id="desktop"> Walk with WASD.</span></p>
+<a href="https://celltypes.brain-map.org/" rel="noopener" target="_blank">Morphology · Allen Cell Types Database</a></div>
+<nav>
+<button id="tour" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M7 5V19 M16 5V19" stroke-width="3.5"/></svg><span>Pause</span></button>
+<button id="walk"><svg viewBox="0 0 24 24"><path d="M3 16Q12 -2 21 16M3 21Q12 3 21 21"/></svg>Hold to walk</button>
+<button id="ride" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 22Q7 11 14 4 M9 13Q17 12 20 7M7 18Q7 10 3 6"/></svg><span>Branch ride</span></button>
+</nav>
+</footer>
+<dialog id="info">
+<button id="done" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+<h2>Look up.</h2>
+<p>That blue sun in the branches is a cell body. The trunk rising from it is a long dendrite. Up in the crown, the branches can be thinner than a micrometer.</p>
+<p>Three reconstructed neurons from mouse visual cortex make up this forest. The next time you pass a familiar tree, look from the other side. A branch you thought ended may have just turned away from you.</p>
+<h3>Find a path</h3>
+<p>Tap to send a wave through the nearest visible tree. Turn on sound to hear the pulse. The three specimens play different notes. A second note rings when the wave reaches the end of the longest path. On a ride, listen for the little chimes at forks. Choose <em>Branch ride</em> to travel beside a dendrite from the cell body to a distant tip.</p>
+<p>Drag to turn. Hold the walk button to move in the direction you’re looking. A keyboard also works with WASD, arrow keys to look, E to rise, Q to descend and Space to pause or glide. Pause freezes the scene. If you leave the grove, glide brings you home.</p>
+<h3>Where the art begins</h3>
+<p>We aligned the dendrites upright, simplified their centerlines, omitted axons, magnified fine branches and repeated the trees in an invented landscape. The light and music are artistic interpretations. They don’t represent measured electrical activity or mapped synapses.</p>
+<h3>Trace a tree to its source</h3>
+<p>Allen Institute for Brain Science. <a href="https://celltypes.brain-map.org/" target="_blank" rel="noopener">Allen Cell Types Database</a>. Each ride follows the longest dendritic route of one cell. Select a specimen number to download its original SWC file.</p>
+<ul class="picker">
+<li><span><a href="https://api.brain-map.org/api/v2/well_known_file_download/496001063">485574832</a> · Layer 5<br>747.6 μm</span><button id="pick0" aria-label="Ride specimen 485574832">Ride this cell</button></li>
+<li><span><a href="https://api.brain-map.org/api/v2/well_known_file_download/500961609">486111903</a> · Layer 5<br>754.6 μm</span><button id="pick1" aria-label="Ride specimen 486111903">Ride this cell</button></li>
+<li><span><a href="https://api.brain-map.org/api/v2/well_known_file_download/491119550">479704527</a> · Layer 4<br>571.1 μm</span><button id="pick2" aria-label="Ride specimen 479704527">Ride this cell</button></li>
+</ul>
+<small>Distances sum the original 3D segments along each longest dendritic route from the center of the soma. This convention includes the initial segment within the soma.</small>
+<p><small>Gouwens et al. (2019). <a href="https://doi.org/10.1038/s41593-019-0417-0" target="_blank" rel="noopener">Classification of electrophysiological and morphological neuron types in the mouse visual cortex.</a> Nature Neuroscience 22, 1182–1195. Data used under the Allen Institute’s <a href="https://alleninstitute.org/legal/terms-of-use" target="_blank" rel="noopener">noncommercial terms</a>.</small></p>
+</dialog>
+<script src="cells.js"></script><script src="grove.js"></script>
+</body></html>

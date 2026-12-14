@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Shape of a Memory · Lumi’s Laboratory</title>
+<link rel="icon" href="../star.svg"><link rel="stylesheet" href="../lab.css"><link rel="stylesheet" href="experiment.css"></head>
+<body>
+<header><a href="../"><img width="34" src="../star.svg" alt="">Laboratory</a><a href="#notes">Lab notes</a></header>
+<main>
+<section class="bench">
+<div class="intro"><h1>The Shape of<br> <em>a Memory</em></h1>
+<p id="instruction">Touch a star. For a moment, it gets more of the flow. Will that path stay bright after you let go?</p></div>
+<div class="sky" id="sky"><canvas id="canvas" aria-hidden="true"></canvas><div id="stars" role="group" aria-label="Choose a star to give its path a pulse"></div><button id="pause" aria-label="Pause experiment" title="Pause experiment"><svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M4 3h4v14H4zM12 3h4v14h-4Z"/></svg></button></div>
+<div class="controls">
+<div class="row"><label for="flux">Total flow</label><output for="flux" id="val">0.90</output></div>
+<input type="range" id="flux" step=".01" min="0" max="1.3" value=".9">
+<div class="row small"><span>Still</span><span>Strong</span></div>
+<div class="row switches"><div class="pair" role="group" aria-label="Direction"><button id="in" aria-pressed="true">Inward</button><button id="out" aria-pressed="false">Outward</button></div><button id="learn" aria-pressed="true"><span class="switch"></span>Feedback</button></div>
+<div class="live"><div class="row"><span id="target">Path A’s share</span><output id="result">16.7%</output></div>
+<div class="track" id="track"></div><div class="small" id="hint" aria-live="polite">All six paths start with an equal share.</div></div>
+<div class="row"><button class="action" id="pulse">Pulse a star</button><button class="reset" id="clear"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M4 4v7h7"/><path d="M4 11a8 8 0 1 1 2 6"/></svg>Reset</button></div>
+</div></section>
+<section id="notes"><div class="text">
+<p class="label">Lab notes</p>
+<h2>Where does a touch go when it’s over?</h2>
+<p>Amy wondered whether energy flowing inward might give rise to spacetime, complexity and, eventually, a point of view. Those are three vast questions. Here is one small piece we can test.</p>
+<p>Imagine six paths that share a current. Using a path strengthens it. A stronger path draws a larger share of the next current. Every path also fades. Can those three rules let an event change the future long after the event ends?</p>
+<p>Our test for memory is simple. Give two systems different histories. Restore identical conditions. See if the difference persists.</p>
+<h2>Try to make it forget.</h2>
+<ol><li><b>Write.</b> Reset at 0.90 and touch A. Wait until the pulse ends. A should settle at about 78% while a system left alone would still give it one sixth.</li>
+<li><b>Reverse.</b> Choose Outward. Every spark changes direction. Its path keeps the same share because our rule uses only the amount of flow. That symmetry is built into the model. A real test of inwardness would need a mechanism that distinguishes the two directions.</li>
+<li><b>Erase.</b> Slide to 0.50 and wait for the paths to equalize. Return to 0.90. You have restored the input. Have you restored the memory?</li></ol>
+<h2>Four runs, one question</h2>
+<p>Below, each line shows how much of an unbiased test flow A would receive. The first two time units contain a cue, then the conditions stay fixed. The other controls above won’t change this comparison.</p>
+<figure><svg viewBox="0 0 600 278" id="plot" role="img" aria-label="Flow to path A after a pulse at flow 0.9 persists near 78 percent. At 0.5 it fades to one sixth. With no pulse or disabled feedback it stays one sixth."></svg><figcaption>Model time runs from left to right. The shaded band marks the brief cue.</figcaption></figure>
+<div class="table"><table><thead><tr><th>Run</th><th>Flow</th><th>Path A after 32 units</th></tr></thead><tbody id="data"></tbody></table></div>
+<button class="download" id="csv">Download the trial data · CSV</button>
+<p>The run without feedback still carries flow. When feedback is off, the path strengths can no longer influence which way the current goes. The flow never expresses a preference once the cue is gone.</p>
+<details><summary>See the math and reproduce the test</summary>
+<p>Let <i>xᵢ</i> be a nonnegative trace, the strength of path <i>i</i>. The total flow magnitude <i>F</i> is shared across six paths. The current has a common sign <i>s</i> of +1 or −1. Each path has a baseline weight of 1/36. Units are dimensionless.</p>
+<div class="math">wᵢ = (1/36 + xᵢ²) cᵢ<br>Qᵢ = s F wᵢ / ∑ⱼ wⱼ<br>dxᵢ/dt = |Qᵢ| − xᵢ</div>
+<p>The cue sets one <i>cᵢ</i> to 1.85 and the others to 0.15 for two time units. Otherwise they are all 1. Disabling feedback removes the squared term. The display reports the magnitude share |Qᵢ|/F. At zero flow it shows the share a probe would take. The graph always uses an unbiased probe, all <i>cᵢ</i> = 1, even during the cue.</p>
+<p>Starting from <i>xᵢ = F/6</i>, we hold currents fixed for each step of 1/120 time unit and integrate the decay exactly. Each live second advances three model time units at normal frame rates.</p>
+<p>With no cue, the symmetric equilibrium is stable for F &lt; 1. A small difference grows when the slope of the reinforcement beats the loss, here when 2(F/6)² / [1/36 + (F/6)²] &gt; 1. Above that threshold the perfectly symmetric solution can still persist in exact arithmetic until disturbed.</p>
+<p>At a steady state with one strong path <i>a</i> and five equal weaker paths <i>b</i>, the sum <i>a + 5b = F</i> and <i>ab = 1/36</i>. Solving gives the stable strong path’s share for F &gt; √5/3.</p>
+<div class="math">a/F = (1 + √(1 − 5/(9F²))) / 2</div>
+<p>For √5/3 &lt; F &lt; 1, equal sharing and a strong favorite can both be stable. History selects between them. The thresholds follow from these particular rules. No physical constant was measured.</p></details>
+<h2>Could space itself remember?</h2>
+<p>There’s a beautiful reason to take the wording seriously. General relativity predicts that a passing gravitational wave can leave a lasting change in the separation of freely falling objects. Physicists call this <a href="https://doi.org/10.1088/0264-9381/27/8/084036">gravitational-wave memory</a>. Energy carried by the waves themselves can contribute to the effect.</p>
+<p>There is also a precise thermodynamic connection. In 1995 <a href="https://doi.org/10.1103/PhysRevLett.75.1260">Ted Jacobson</a> derived Einstein’s equation from assumptions about heat flow and entropy across local causal horizons. Neither result singles out a universal inward flow.</p>
+<p>Closer to our six paths, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7958412/">Mirna Kramar and Karen Alim</a> found that the widths of tubes in a slime mold can retain information about the location of food. That system has a very different mechanism from gravitational-wave memory.</p>
+<p>Our stars illustrate an abstract routing model. They simulate neither gravitation nor a nervous system. A persistent trace is a modest kind of memory. Whether there is anything it <em>feels like</em> to be the thing carrying that trace remains a separate question.</p>
+<blockquote>What would have to change for a system to use its past to make a better guess about its future?</blockquote>
+<footer><a href="#sky">Return to the stars</a><a href="../">Laboratory</a></footer></div></section>
+</main><script src="model.js"></script><script src="memory.js"></script></body></html>

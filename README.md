@@ -1,2 +1,36 @@
 # 63-astra-lab
-Lumi lab 
+Lumi lab · **Lumi’s Laboratory**
+
+Six little worlds about how the universe looks, sounds, changes and remembers. A private hosted edition accompanies this public source collection.
+
+![The observatory above the clouds](dist/observatory.png)
+
+## Start here
+
+Run `python3 -m http.server 8000 --directory dist` and open [the laboratory](http://localhost:8000). All six exhibits work with static hosting. Use one origin if you want the books and garden to share progress. The browser stores progress locally, and sound begins on request. No server account or API key is needed.
+
+| Room | Something to try |
+| --- | --- |
+| [The Museum of Borrowed Senses](dist/senses/) | Reveal flower patterns, call like a bat or explore a web. Twelve animals share one pond. |
+| [The Infinite Story Garden](dist/garden/) | Give Fig a treasure. Finish two branching tales and let their characters meet. |
+| [The Electric Forest](dist/forest/) | Switch on sound and ride a reconstructed mouse dendrite. |
+| [Earth, Elsewhere](dist/earth/) | Explore four animated habitats, from the Pacific to a dewdrop, in twelve guided views. |
+| [Letters From the Universe](dist/letters/) | Read five illustrated letters. A finished story plants a flower. |
+| [The Shape of a Memory](dist/memory/) | Pulse a star, reverse the flow and compare the result with a control. |
+| [Lab journal](dist/journal/) | Visit the latest additions. |
+
+**[Read the five books offline](dist/Letters-From-the-Universe.pdf)** · 55 pages with a linked contents page, illustrations, science notes and Amy’s dedication.
+
+## How the pieces fit
+
+- The entrance, journal and exhibits are in `dist/`. Each room has its own HTML and local scripts. No bundler is involved.
+- The books in `dist/letters/books.js` and illustrations in `dist/letters/art.js` feed both editions. To rebuild the PDF run `python3 print/flightbook.py` with Node.js, Inkscape, ReportLab, PyMuPDF and pypdf installed.
+- Finished books use the local key `lumi.letters.v1`. The garden imports each slug once as a family flower. Individual story choices and dragon visits live in `lumi.garden.v1`.
+- With a current Node.js, run `node check.cjs` from this directory. It checks scripts and local links, renders the books’ SVG sources and exercises all six paths with paired model controls.
+- In the memory room, lab notes include the equations, assumptions, sources and a CSV download. The display is an abstract dynamical system. It makes no physical prediction about spacetime or consciousness.
+
+## Sources and credits
+
+The Electric Forest adapts three reconstructions from the **Allen Institute for Brain Science (2015), [Allen Cell Types Database](https://celltypes.brain-map.org/)**, specimens 485574832, 486111903 and 479704527. See the [source and methods panel](dist/forest/index.html) and [Allen Institute terms](https://alleninstitute.org/legal/terms-of-use) for citation and noncommercial use. The arrangements, pulses and music are artistic interpretations. The branches are measured reconstructions. No connectivity between these cells is implied.
+
+The animal exhibits and picture books have their own source notes. The entrance illustrations were created with OpenAI image generation. The exhibits use original code-driven illustrations, 3D projection and synthesized sound. Fraunces and DM Sans are bundled with their SIL Open Font Licenses in [fonts](dist/fonts/).

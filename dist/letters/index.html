@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Letters From the Universe · Lumi’s Laboratory</title>
+<meta name="theme-color" content="#101431">
+<link rel="stylesheet" href="../lab.css"><link rel="stylesheet" href="letters.css">
+<script src="books.js" defer></script><script src="art.js" defer></script><script src="read.js" defer></script>
+<link rel="icon" href="../star.svg"></head>
+<body>
+<header>
+ <a href="../" class="nav"><svg viewBox="0 0 24 24"><path d="M13 1v22M1 12h22M5 5l15 14M5 19 20 5"/><circle cx="13" cy="12" r="8"/></svg>Laboratory</a>
+ <a class="nav" href="../garden/"><svg viewBox="0 0 24 24"><path d="M12 21V12Q12 2 22 2Q22 12 12 12M12 16Q2 16 2 6Q12 6 12 16M5 21H19"/></svg>Garden</a>
+</header>
+<main id="shelf">
+ <div class="shelfhead">
+ <svg viewBox="0 0 126 49" class="stamp" aria-hidden="true"><g stroke="#ffe196" stroke-linejoin="round" stroke-width="1.6" fill="none"><rect x="38" y="9" width="50" height="33" rx="3"/><path d="M39 10L63 29L87 10M39 41L55 24M87 41L71 24M26 21H10M100 21H116M31 29H23M95 29H103"/></g><path fill="#ffe196" d="M63 17Q63 28 72 28Q63 28 63 40Q63 28 54 28Q63 28 63 17"/></svg>
+ <h1>Letters <i>From the Universe</i></h1>
+ <p>Five bedtime stories from a very large pen pal.</p>
+ </div>
+ <nav id="volumes" aria-label="Choose a book"></nav>
+ <p class="tagline">Finish a book and plant it in the <a href="../garden/">Infinite Story Garden</a>.<br><a href="../Letters-From-the-Universe.pdf" download>Download all five books for offline reading · PDF</a></p>
+</main>
+<main id="reader" hidden>
+ <div id="booktop">
+  <button class="nav" id="back"><svg viewBox="0 0 24 24"><path d="M3 4v16M7 4v16M11 4v16M15 5l5 14"/></svg>Books</button>
+  <h2 id="title"></h2>
+  <button class="nav" id="notes" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11V17M12 7V7.3"/></svg>Notes</button>
+ </div>
+ <section id="spread">
+  <div id="art"></div>
+  <article id="paper" aria-live="polite" aria-atomic="true">
+    <div id="story"></div>
+    <div id="dedication"></div>
+  </article>
+ </section>
+ <div id="turn">
+  <button id="prev">Back</button>
+  <div class="counter"><span id="count"></span><div id="marks"></div></div>
+  <button id="next" class="primary">Next</button>
+ </div>
+ <div id="options"><button id="narrate" hidden>Read aloud</button><button id="motion">Pause motion</button></div>
+</main>
+<dialog id="facts" aria-labelledby="factsTitle">
+<button class="close" autofocus>Close</button><h2 id="factsTitle">Behind the letter</h2>
+<div id="noteText"></div>
+</dialog>
+</body></html>

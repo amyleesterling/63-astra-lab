@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#031926">
+<title>Earth, Elsewhere · Lumi’s Laboratory</title>
+<link rel="stylesheet" href="../lab.css">
+<link rel="stylesheet" href="earth.css">
+<link rel="icon" href="../star.svg"></head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 9V5h4m8 0h4v4m0 6v4h-4m-8 0H4v-4"/><circle cx="12" cy="12" r="2.5"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 10v4m4-7v10m5-14v18m5-14v10m4-7v4"/></symbol>
+<symbol id="notes" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="11" ry="4.4" transform="rotate(-45,12,12)"/><ellipse cx="12" cy="12" rx="11" ry="4.4" transform="rotate(45,12,12)"/></symbol>
+<symbol id="wave" viewBox="0 0 24 24"><path d="M1 9q3-4 6 0t6 0 6 0q2 2 4 1M1 15q3-4 6 0t6 0 6 0q2 2 4 1"/></symbol>
+<symbol id="tree" viewBox="0 0 24 24"><path d="M5 18Q1 6 21 3q-1 19-16 15ZM2 21l13-12"/></symbol>
+<symbol id="snow" viewBox="0 0 24 24"><path d="M12 1v22M2 6l20 12M2 18 22 6M9 3l3 3 3-3M9 21l3-3 3 3M3 10l4-1-1-4m12 14-1-4 4-1M3 14l4 1-1 4M18 5l-1 4 4 1"/></symbol>
+<symbol id="drop" viewBox="0 0 24 24"><path d="M12 2C10 7 5 10 5 15a7 7 0 1 0 14 0c0-5-5-8-7-13ZM9 14a3.5 3.5 0 0 0 3 4"/></symbol>
+</defs></svg>
+<canvas id="earth" aria-label="Animated nature scene. Drag to explore. Zoom with + and −, or use the three views in each habitat."></canvas>
+<div class="veil"></div>
+<header>
+<a class="lab" href="../"><svg><use href="#home"/></svg>Laboratory</a>
+<div class="name">Earth, <em>Elsewhere</em></div>
+<div class="tools">
+<button id="listen" title="Atmospheric music" aria-label="Atmospheric music" aria-pressed="false"><svg><use href="#sound"/></svg></button>
+<button id="animate" title="Pause motion" aria-label="Pause motion"><svg><use href="#pause"/></svg></button>
+<button id="info" title="Field notes and sources" aria-label="Field notes and sources"><svg><use href="#notes"/></svg></button>
+</div>
+</header>
+<aside class="zoom" aria-label="Camera controls">
+<button id="in" title="Zoom in" aria-label="Zoom in"><svg><use href="#plus"/></svg></button>
+<button id="center" title="Recenter camera" aria-label="Recenter camera"><svg><use href="#reset"/></svg></button>
+<button id="out" title="Zoom out" aria-label="Zoom out"><svg><use href="#minus"/></svg></button>
+</aside>
+<main>
+<div id="story" aria-live="polite">
+<div class="caption" id="place"></div>
+<h1 id="title"></h1>
+<p id="text"></p>
+</div>
+<div class="actions">
+<div id="chapters" aria-label="Views"></div>
+<button id="forward">Next view</button>
+<button id="tour" aria-pressed="false"><svg><use href="#play"/></svg><span>Play tour</span></button>
+</div>
+</main>
+<nav aria-label="Habitats">
+<button data-id="0"><svg><use href="#wave"/></svg>Pacific</button>
+<button data-id="1"><svg><use href="#tree"/></svg>Forest</button>
+<button data-id="2"><svg><use href="#snow"/></svg>Sea ice</button>
+<button data-id="3"><svg><use href="#drop"/></svg>Dew</button>
+</nav>
+<span class="hint">Drag to explore</span>
+<dialog id="book" aria-labelledby="bookTitle">
+<button class="close" aria-label="Close notes" id="close">×</button>
+<div class="caption">Earth, Elsewhere</div>
+<h2 id="bookTitle">Field notes</h2>
+<p>Look around by dragging. Use the three views to move closer, or let the tour take you through all twelve scenes. The plus and minus keys change magnification. Arrow keys move between views.</p>
+<p>These are animated field illustrations. The motion, music and changing magnifications are artistic interpretations. The animals and landscapes are drawn in code.</p>
+<section id="refs"></section>
+</dialog>
+<script src="worlds.js"></script>
+<script src="earth.js"></script>
+</body></html>
