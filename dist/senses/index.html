@@ -7,7 +7,7 @@
 <script src="labels.js" defer></script><script src="scotopic.js" defer></script>
 <script src="partners.js" defer></script><script src="puzzles.js" defer></script>
 <script src="ribbon.js" defer></script><script src="chill.js" defer></script>
-<script src="sculptures.js" defer></script><script src="routes.js" defer></script><script src="specimens.js" defer></script>
+<script src="sculptures.js" defer></script><script src="circuit.js" defer></script><script src="routes.js" defer></script><script src="specimens.js" defer></script>
 <script src="skin.js" defer></script><script src="archive.js" defer></script><script src="star.js" defer></script><script src="gallery.js" defer></script></head>
 <body>
 <div class="ceiling"></div>
@@ -71,7 +71,11 @@
 <section id="relay" class="wide">
 <div class="sectionTitle"><div class="tag" id="routeHeading"></div><h2 id="routeName"></h2></div>
 <div class="routeBox">
-<div class="stage2"><canvas class="full" id="pathway" tabindex="0" aria-label="Rotate the pathway by dragging or using left and right keys."></canvas>
+<div id="retinaWalk" hidden>
+<div id="signalName"></div><p id="signalAction"></p>
+<input type="range" min="0" max="1000" value="0" id="seekSignal" aria-label="Move through the visual pathway">
+<button id="walkPlay">Play signal</button> <button id="walkNext">Next cell</button>
+</div><div class="stage2"><canvas class="full" id="pathway" tabindex="0" aria-label="Rotate the pathway by dragging or using left and right keys."></canvas>
 <button class="round" id="centerRoute" aria-label="Reset pathway view">⟲</button></div>
 <div class="directions">
 <div id="transduction"></div>

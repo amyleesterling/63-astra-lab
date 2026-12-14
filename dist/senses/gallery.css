@@ -170,3 +170,10 @@ article{padding:0 1.7rem 2rem}article h2{font-size:2.2rem}article h3{font-size:1
  #relay:has(.station[aria-pressed=true]) .routeControls{align-self:start}
 }
 @media(min-width:438px) and (max-width:750px){#menu button{flex-direction:row;gap:.44rem;padding:.78rem .2rem}}
+#retinaWalk{grid-column:1/-1;text-align:center;max-width:42rem;margin:auto;width:100%}
+#signalName{font:1.45rem Georgia,serif;color:#ffe495}
+#signalAction{margin:.45rem auto;min-height:3em;line-height:1.45}
+#seekSignal{display:block;width:95%;margin:.4rem auto;accent-color:#ffdf83;min-height:30px}
+#retinaWalk button{border:1px solid #94e9ff60;border-radius:2rem;padding:.66rem 1rem;background:#12324b;color:white;font-size:1rem}
+#relay:has(#retinaWalk:not([hidden])) #transduction{order:0}
+#relay:has(#retinaWalk:not([hidden])) .stage2{height:clamp(330px,52svh,520px)}

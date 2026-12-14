@@ -201,7 +201,29 @@ function rotate(c,fn){
 rotate(cell,(dx,dy)=>{yaw-=dx;tilt=clamp(tilt-dy,-1.35,1.35);draw()})
 rotate(road,dx=>{headAngle+=dx;drawPath()})
 let centers=[]
-function drawPath(){const o=ctxOf(road);if(o&&label)centers=drawRoute(...o,id,label.route,at,progress,routeTime,headAngle)}
+const moves=['A flash quiets the rod. Less glutamate crosses the gap.','The bipolar cell responds to the drop. Its terminal releases more glutamate.','The change spreads along the AII’s lower branches to an electrical junction.','Current enters the terminal here. Glutamate carries the message across the next gap.','The ganglion cell fires spikes along its axon toward the brain.','The optic nerve carries spikes to a relay in the thalamus.','The last stretch reaches the visual cortex at the back of your head.']
+function drawPath(){
+ const o=ctxOf(road)
+ if(!o||!label)return
+ $('retinaWalk').hidden=id!=='sight'
+ if(id==='sight'){
+  $('seekSignal').value=Math.round(1000*(at+progress)/7)
+  $('walkPlay').textContent=travel?'Pause signal':at===6&&progress===1?'Replay signal':'Play signal'
+  $('walkNext').textContent=at===6?'Start over':at<4?'Next cell':'Next stop'
+  if($('signalAction').textContent!==moves[at]){
+    $('signalName').textContent=(at+1)+' / 7   ·   '+label.route[at][0]
+    $('signalAction').textContent=moves[at]
+  }
+  if(at<5){centers=[];drawCircuit(...o,'relay',true,progress,headAngle,at);return}
+ }
+ centers=drawRoute(...o,id,label.route,at,progress,routeTime,headAngle)
+}
+$('walkPlay').onclick=()=>{$('playRoute').click();drawPath()}
+$('walkNext').onclick=()=>identify((at+1)%7,!reduced.matches)
+$('seekSignal').oninput=e=>{
+ let n=7*e.target.value/1000
+ identify(min(6,Math.floor(n)));progress=n-at;drawPath()
+}
 function identify(k,moving=false){
  at=k;travel=moving;progress=moving?0:1
  Array.from($('stations').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===at)))
@@ -214,7 +236,7 @@ $('next').onclick=()=>identify((at+1)%label.route.length)
 $('playRoute').onclick=()=>{
  if(travel){travel=false;$('playRoute').textContent='Continue';return}
  if(at===label.route.length-1&&progress>=1)identify(0,true)
- else{if(progress>=1&&at>0)identify(at+1,true);else{if(!at)progress=0;travel=true;$('playRoute').textContent='Pause pathway'}}
+ else{if(progress>=1&&at>0)identify(at+1,true);else{if(!at&&progress>=1)progress=0;travel=true;$('playRoute').textContent='Pause pathway'}}
 }
 $('journey').onclick=()=>{
  $('relay').scrollIntoView({block:'start'});identify(0,!reduced.matches);setFreeze(true)
@@ -370,7 +392,10 @@ for(let i=0;i<3;i++){
 const hash=()=>location.hash.slice(1)
 function navigate(){
  const k=hash()||'sight'
- if(Object.hasOwn(deepLinks,k)){
+ if(k==='signal'){
+   if(id!=='sight')select('sight',false)
+   $('journey').click()
+ }else if(Object.hasOwn(deepLinks,k)){
    if(id!==deepLinks[k])select(deepLinks[k],false)
    $('exchange').scrollIntoView()
  }else if(k==='vanish'){
@@ -389,8 +414,8 @@ document.addEventListener('click',e=>{
  }
 })
 select(ids.includes(hash())?hash():'sight',false);state()
-if(Object.hasOwn(deepLinks,hash()))navigate()
-document.fonts.ready.then(()=>{draw();plot();drawPath();cutaway();if(Object.hasOwn(deepLinks,hash()))navigate()})
+if(hash()==='signal'||Object.hasOwn(deepLinks,hash()))navigate()
+document.fonts.ready.then(()=>{draw();plot();drawPath();cutaway();if(hash()==='signal'||Object.hasOwn(deepLinks,hash()))navigate()})
 const resize=new ResizeObserver(()=>{draw();plot();drawPath()})
 for(let el of [cell,chart,road])resize.observe(el)
 new IntersectionObserver(([e])=>seen=e.isIntersecting).observe(cell)

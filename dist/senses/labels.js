@@ -14,6 +14,7 @@ window.labels = {
       ['Rod', 'A dim flash reduces glutamate release from a rod on the temple side of your right retina.'],
       ['Rod bipolar cell', 'As glutamate falls, channels open in this cell and its voltage rises.'],
       ['AII amacrine cell', 'This small relay shares current through electrical connections with ON cone bipolar cells, which excite ganglion cells.'],
+      ['ON cone bipolar cell', 'Current enters its terminal through a gap junction. It releases glutamate onto an ON ganglion cell.'],
       ['Retinal ganglion cell', 'Its spikes travel along the optic nerve and stay on the right at the optic chiasm for this part of the retina.'],
       ['Lateral geniculate nucleus', 'This relay in the thalamus preserves a map of where the flash fell.'],
       ['Visual cortex', 'In the right occipital lobe, cells in primary visual cortex combine inputs from the left half of your visual world.']

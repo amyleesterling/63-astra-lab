@@ -340,13 +340,14 @@ async function availability(){
  }catch{}
  $('mode').textContent=available?'Web VR':'3D preview'
  $('enter').hidden=!available
+ $('guide').textContent=available?'VR guide':'How to enter VR'
  $('support').textContent=available?'Your browser reports VR support. Choose Enter VR to begin.':
   'This browser has no immersive VR session available. Open this same page in a WebXR headset browser for stereo viewing.'
 }
 function fallback(){
  draw=null
  $('mode').textContent='Web VR';$('status').textContent='This view needs WebGL 2. The standard forest also works without it.'
- $('fallback').hidden=false;$('tools').hidden=true;$('enter').hidden=true
+ $('guide').textContent='How to enter VR';$('fallback').hidden=false;$('tools').hidden=true;$('enter').hidden=true
  $('support').textContent='WebGL 2 is unavailable here. Try the headset browser, or use the regular forest.'
 }
 $('guide').onclick=()=>info.showModal()

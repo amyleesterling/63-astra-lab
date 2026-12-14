@@ -72,9 +72,9 @@ require('node:child_process').execFileSync(process.execPath,[baseDir+'analysis/c
  assert.equal(scotopic[507-380],Math.max(...scotopic))
  const exhibits=Object.values(labels)
  assert.equal(exhibits.length,8)
- assert.equal(exhibits.flatMap(e=>e.route).length,42)
+ assert.equal(exhibits.flatMap(e=>e.route).length,43)
  assert(exhibits.every(e=>e.parts.length===3))
- console.log('Human gallery verified. 24 anatomy labels, 42 pathway stops and the CIE scotopic peak at 507 nm.')
+ console.log('Human gallery verified. 24 anatomy labels, 43 pathway stops and the CIE scotopic peak at 507 nm.')
 }
 
 {

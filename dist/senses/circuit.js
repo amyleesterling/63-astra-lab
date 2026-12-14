@@ -142,11 +142,15 @@
       [!bright,.18,bright?onEnd:offEnd,name+' bipolar'],[bright,.6,axons[gtype][0],name+' ganglion'],[bright,.9,axons[gtype][1],'Axon']]];
     return views[key]||views.bipolar;
   }
-  window.drawCircuit = function(ctx,w,h,key,brighter,phase,yaw) {
-    const [chosen,lit,labels]=settings(key,brighter);
+  window.drawCircuit = function(ctx,w,h,key,brighter,phase,yaw,step) {
+    const relay=['rod','bipolar','aii','plus','on'];
+    const [chosen,lit,labels]=key==='relay'?[relay[step],relay,[
+       [true,.09,[-20,40,0],'Rod'],[true,.355,rb,'Rod bipolar'],[false,.32,aii,'AII'],
+       [false,.12,[97,174,-8],'ON bipolar'],[true,.89,axons.on[0],'ON ganglion']
+    ]]:settings(key,brighter);
     const top=key==='cone'||key==='horizontal',bottom=key==='ganglion'||key==='split';
     const middle=key==='aii', zoom=top?247:bottom?269:middle?322:428;
-    const s=Math.min(h/zoom,w/(top?275:bottom?321:297));
+    const s=Math.min(h/zoom,w/(key==="relay"?386:top?275:bottom?321:297));
     const center=top?119:bottom?278:middle?230:201;
     const c=cos(yaw), t=sin(yaw);
     function point([x,y,z]){
@@ -249,6 +253,31 @@
         p[2]+=cos(i*4.5)*span*.58;
         spark(p,1.6*sin(PI*u),color);
       }
+    }
+    if(key==='relay'){
+      // A travelling highlight traces a change in activity, not the motion of a molecule.
+      const tracks=[
+        [[-20,17,0],[-20,54,0],[-20,63,0],[-23,81,2],rodTip],
+        [rodDend,[-22,118,2],[-22,141,4],rb,[-32,199,5],[-26,235,-5],[-31,278,-8],rbEnd,[-18,315,3],ribbon],
+        [receive,tree,[31,291,3],gap],
+        [gap,[75.66,289,0],onEnd,[97,297,5]],
+        [[97,303,5],[97,306,5],[94,320,8],[105,333,15],...axons.on]
+      ]
+      const pts=tracks[step],len=[0]
+      for(let i=1;i<pts.length;i++)len.push(len[i-1]+Math.hypot(...pts[i].map((x,j)=>x-pts[i-1][j])))
+      function along(u){
+        const p=u*len.at(-1)
+        let j=1
+        while(j<len.length-1&&p>len[j])j++
+        return blend(pts[j-1],pts[j],(p-len[j-1])/(len[j]-len[j-1]))
+      }
+      const u=Math.min(1,phase*1.14)
+      path(pts.map(point),4*s,'#ffd872',.45)
+      for(let i=14;i>0;i--)if(u>i*.016)spark(along(u-i*.016),4-i*.21,'#ffaf41')
+      spark(along(u),6.4,'#ffdf76')
+      if(step===0)release(rodTip,rodDend,phase<.29,'#91f9ff')
+      if(step===1&&phase>.78)release(ribbon,receive,true,'#fffdc4')
+      if(step===3&&phase>.78)release([97,297,5],[97,303,5],true,'#fffdc4')
     }
     if(key==='bipolar'){
       release([-20,106,0],[-20,115,0],!brighter,'#c5f8ff');

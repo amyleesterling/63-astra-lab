@@ -1,7 +1,7 @@
 'use strict';
 const species=[
-['Bumblebee','Ultraviolet gardens','Tap the two matching flowers. Violet marks ultraviolet patterns that bees can see.','A match! Switch to Human clues. Can you still tell those flowers apart?','Bumblebees have receptors sensitive to ultraviolet, blue and green light. On some flowers the base of each petal absorbs ultraviolet light while the tip reflects it. Together the petals form a bull’s-eye that can guide a visitor toward the center.','The violet markings translate ultraviolet contrast for our eyes. These flowers, patterns and matching game are invented. The colors don’t tell us how the world looks to a bee. Choose flowers with the number keys 1, 2 and 3, or tab to each bloom.','12477309','#ffe59b'],
-['Bat','Paint with echoes','Tap the night to call. Watch what answers first.','The closer a moth, the sooner its echo comes home.','A bat measures the wait between its call and each returning echo. An echo from twice as far away takes twice as long to come back.','Your tap plays the role of the bat. The rings are slowed sound waves, and the chime is shifted down into our hearing range.','7285367','#bda9ff'],
+['Bumblebee','Ultraviolet gardens','Tap the two matching flowers. Blue light marks ultraviolet patterns that bees can see.','A match! Switch to Human clues. Can you still tell those flowers apart?','Bumblebees have receptors sensitive to ultraviolet, blue and green light. On some flowers the base of each petal absorbs ultraviolet light while the tip reflects it. Together the petals form a bull’s-eye that can guide a visitor toward the center.','The blue markings translate ultraviolet contrast for our eyes. These flowers, patterns and matching game are invented. The colors don’t tell us how the world looks to a bee. Choose flowers with the number keys 1, 2 and 3, or tab to each bloom.','12477309','#ffe59b'],
+['Bat','Paint with echoes','Tap a moth to aim. Blue goes out. Gold comes back.','Try another moth. Blue call, gold echo. Time runs 100× slower.','A bat measures the wait between its call and each returning echo. An echo from twice as far away takes twice as long to come back.','Tap to steer a bat’s directional call. Curves show selected sound fronts. Echoes scatter in many directions. We show only the part coming back. Beam width and detection threshold are invented. At 343 m/s each round trip takes twice the distance divided by speed. Readouts give unscaled times. Chimes stand in for ultrasound.','7285367','#bda9ff'],
 ['Orb weaver','The singing web','Pluck a strand. Can you feel which way the silk pulls?','Follow the pulse along the spoke to the spider’s feet.','Vibrations reach the legs of an orb weaver through silk. Differences between signals on the spokes can tell it which way to turn.','The bright pulse marks a simplified route through a web. The plucked notes are a musical translation.','6544882','#9bf6ff'],
 ['Knifefish','Electric moonlight','Move a pebble near the fish to bend its electric field.','Move the pebble farther away. The field smooths out.','A weakly electric fish makes an electric field and senses tiny changes along its skin. An object with different electrical properties from water can distort the field.','The moving curves illustrate a disturbance, without solving the full electrical equations.','12239031','#7cfff2'],
 ['European robin','A compass in the dark','Tap the right sky, then the left, to flip the magnetic tilt.','Flip it again. The bird turns with the tilt.','A European robin can use the angle of Earth’s magnetic field to distinguish poleward from equatorward. In experiments, reversing the vertical component reversed the bird’s heading.','The slanted lines show tilt in a vertical slice. The compass and flight path are symbols. We don’t know exactly what a robin experiences.','p11688414','#c3f79c'],
@@ -16,7 +16,7 @@ const species=[
 // Each human exercise isolates a clue or removes a visual translation.
 // None of these scenes is a reconstruction of a creature's subjective view.
 const comparisons=[
-['A yellow invitation','All three flowers look golden. Switch to Animal clues to uncover their ultraviolet patterns.','Your lens filters most ultraviolet light. Switch to Animal clues to see the hidden patterns.','Your eye’s cornea and lens absorb most ultraviolet light before it can reach the retina. These golden flowers illustrate what a person might see. The violet marks in Animal clues make ultraviolet contrast visible on your screen.','sight','https://pmc.ncbi.nlm.nih.gov/articles/PMC4763141/'],
+['A violet invitation','All three flowers look violet. Switch to Animal clues to uncover their ultraviolet patterns.','Your lens filters most ultraviolet light. Switch to Animal clues to see the hidden patterns.','Your eye’s cornea and lens absorb most ultraviolet light before it can reach the retina. These golden flowers illustrate what a person might see. The violet marks in Animal clues make ultraviolet contrast visible on your screen.','sight','https://pmc.ncbi.nlm.nih.gov/articles/PMC4763141/'],
 ['How far is the shore?','Turn on sound. Tap low for a nearby bank or high for a distant one. Listen for the echo.','Double the distance and the echo takes twice as long. Try a new height.','People can learn to judge distance by listening to echoes. Here an invented bank is 20 to 170 meters away. The second chime waits for a round trip at about 343 meters per second in air. The rings mark departure and return. In Animal clues the much shorter delays are stretched out.','hearing','https://pmc.ncbi.nlm.nih.gov/articles/PMC3441954/'],
 ['A fingertip on a string','Pluck the web. Watch the silk wobble. Which leg is closest?','Your fingertips can feel a vibrating string. Switch to Animal clues to follow the signal.','When a string shakes against a fingertip, it moves the skin. Several kinds of touch receptor respond. Pacinian corpuscles are especially sensitive to brisk vibration. Here you see the shake and can turn on sound to hear a musical cue.','touch','https://www.ncbi.nlm.nih.gov/books/NBK542288/'],
 ['A pebble in plain sight','Drag the pebble close to the fish. Can you tell what changed in the water?','Your eyes can track the stone. Switch to Animal clues to reveal the electric field.','Here the moving stone reflects visible light. Photoreceptors at the back of your eyes turn that light into signals. The curved lines in Animal clues give the invisible electric field a visible shape.','sight','https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work'],
@@ -228,7 +228,7 @@ function loadGarden(){
    if(id==='bee')$('tray').children[0].replaceChildren(portrait(0))
    if(mode===0){backdrop();frame()}
   }
-  art.src=id+'.webp'
+  art.src=(id==='bloom'?'violet':id)+'.webp'
  }
 }
 function ready(art){return art&&art.complete&&art.naturalWidth>0}
@@ -247,7 +247,7 @@ function layoutGarden(box,m){
 }
 function nameBlooms(){
  bloomButtons.forEach((b,i)=>{
-  b.setAttribute('aria-label',['Left','Right','Lower'][i]+' flower, '+(human?'golden petals':'violet '+patternNames[patterns[i]]))
+  b.setAttribute('aria-label',['Left','Right','Lower'][i]+' flower, '+(human?'violet petals':'violet '+patternNames[patterns[i]]))
   b.setAttribute('aria-pressed',String(!human&&(pair.includes(i)||first===i)))
   b.setAttribute('aria-keyshortcuts',String(i+1))
  })
@@ -279,33 +279,21 @@ function petalMask(kind){
  else flower(0,0,.97)
  if(kind>=0){
   c.globalCompositeOperation='source-atop'
-  const dye=c.createRadialGradient(0,0,0,0,0,1)
-  for(const [f,col] of [[0,'#33004f00'],[.174,'#33004f14'],[.27,'#5113a6ec'],[.45,'#5028bbdd'],[.64,'#8f58efbe'],[.82,'#bf7fff19'],[1,'#fff8db00']])dye.addColorStop(f,col)
-  dot(0,0,1,dye)
-  for(let j=0;j<72;j++){
-   at(0,0,1,j*tau/72)
-   line(.02,-.24,-.027,-.61-.174*cos(j*.82),'#eab4ff4a',.009)
-   dot(.013,-.339-.298*(sin(j*j)+1)*.5,.007,'#fffaddb8')
-   out()
-  }
-  if(kind===2){
-   for(const r of [.38,.613]){
-    ring(0,0,r,'#311072a0',.112);ring(0,0,r,'#c1afff',.071);ring(0,0,r,'#f4edff',.026)
-   }
-  }
-  const count=kind===1?9:kind===0?12:36
-  for(let j=0;j<count;j++){
-   at(0,0,1,tau*j/count)
+  // Fine, clipped false-color guides leave the real petal texture visible.
+  c.shadowColor='#78eeff';c.shadowBlur=size*.016
+  for(let i=0;i<5;i++){
+   at(0,0,1,tau*i/5+.04)
    if(kind===0){
-    path('M0 -.214 Q-.129 -.448 0 -.808 Q.126 -.464 0 -.214',grad(0,-.22,0,-.81,'#887bfd','#b5e9ff','#f8efff'),'#44188c',.019)
-    line(0,-.33,0,-.664,'#ffffff',.013)
-    dot(0,-.854,.021,'#fff4ff')
+    for(let k=-2;k<=2;k++){
+     at(0,0,1,k*.088)
+     path('M0 -.32 Q.06 -.52 0 -.84',null,k?'#70eaffaa':'#edffff',k?.013:.035)
+     out()
+    }
    }else if(kind===1){
-    dot(0,-.5,.125,'#44149a')
-    dot(0,-.5,.099,'#b6e3ff')
-    dot(-.01,-.51,.055,'#f5f2ff')
-    dot(.125,-.68,.03,'#dfd4ff')
-   }else dot(0,-.49,.015,'#dfceff')
+    for(let j=-1;j<=1;j++)dot(j*.114,-.64+abs(j)*.09,j?.039:.069,'#baffff')
+   }else{
+    for(let r of [.54,.63]){c.beginPath();c.arc(0,0,r,-PI/2-.59,-PI/2+.59);c.strokeStyle='#acffff';c.lineWidth=.032;c.stroke()}
+   }
    out()
   }
  }
@@ -395,7 +383,50 @@ else if(i%3)sparkle(x,y,1.5+q*3,i%2?'#abffe8':'#ffdc65');
 else dot(x,y,.76+q,'#fff9ae');
 c.globalAlpha=1;
 }}
-const moths=[[-.79,-.18],[-.1,-.68],[.77,.3],[.23,.69]];
+const moths=[[-.72,-.32],[.08,-.8],[.69,-.08],[-.23,-.06]]
+// One unit is 2 m. Sound travels at 343 m/s, shown 100 times slower.
+function aimCall(x,y){
+ const [i]=nearest(moths,x,y)
+ const [u,v]=moths[i],angle=Math.atan2(v-.66,u),sx=.095*cos(angle),sy=.66+.095*sin(angle)
+ const targets=moths.map(([a,b],j)=>{
+  const theta=Math.atan2(b-sy,a-sx),d=hypot(b-sy,a-sx)
+  return {a,b,j,theta,d,gain:Math.exp(-(((theta-angle)/.49)**2))}
+ }).filter(m=>m.gain>.18).sort((a,b)=>a.d-b.d)
+ return {sx,sy,angle,targets,t:T}
+}
+function front(x,y,angle,r,width,color,weight){
+ if(r<.01)return
+ c.beginPath();c.arc(x,y,r,angle-width,angle+width)
+ c.strokeStyle=color;c.lineWidth=weight;c.stroke()
+}
+function sonar(){
+ const e=events[0]||aimCall(0,-.8),{sx,sy,angle,targets}=e
+ const r=events.length?(T-e.t)*1.715:-1
+ at(sx,sy,1,angle)
+ let g=c.createLinearGradient(0,0,1.6,0);g.addColorStop(0,'#8bffff52');g.addColorStop(1,'#5789ee00')
+ c.beginPath();c.moveTo(0,0);c.arc(0,0,1.78,-.645,.645);c.fillStyle=g;c.fill();out()
+ for(let k=0;k<4;k++)if(r<1.92)front(sx,sy,angle,r-k*.046,.64,k?'#77eaff88':'#cbffff',k?.007:.015)
+ moths.forEach(([a,b],j)=>{
+  const m=targets.find(m=>m.j===j)
+  c.globalAlpha=m?1:.55
+  if(m&&r>=m.d&&r<2*m.d+.1)halo(a,b,.31,'#ffc467',.96)
+  creature(6,a,b,.183,.96,T);outAlpha()
+ })
+ for(const {a,b,theta,d,gain} of targets){
+  if(r>d&&r<2*d){
+   c.globalAlpha=.52+.48*gain
+   for(let k=0;k<3;k++)front(a,b,theta+PI,r-d-k*.036,.27,k?'#ffb34295':'#ffef96',k?.008:.016)
+   outAlpha()
+  }
+  if(r>=2*d&&r<2*d+.34)halo(sx,sy,.4,'#ffd971',1-(r-2*d)/.34)
+ }
+ creature(1,0,.66,.35,angle+PI/2,T)
+ if(events.length){
+  const hit=targets.filter(m=>r>=2*m.d)
+  const title=hit.length?hit.map(m=>(4000*m.d/343).toFixed(1)+' ms').join(' · ')+'  returned':r<targets[0].d?'Call traveling out':'Echo traveling back'
+  if($('readout').textContent!==title)$('readout').textContent=title
+ }
+}
 function mouse(x,y,s,hot){at(x,y,s);let col=hot?'#ffbd62':'#112942';if(hot){halo(0,0,2,'#ff4a57',.87);halo(0,0,1.28,'#ff9545',.95)}
 path('M-.41 .1 C-.7 .32 -1 .02 -.89 -.25',null,col,.039);oval(-.07,.013,.502,.316,col);oval(.37,-.065,.32,.224,col,.25);dot(.256,-.294,.148,col);dot(.25,-.293,.078,hot?'#f8f691':'#284866');dot(.689,0,.046,ink);eye(.463,-.127,.046);if(hot)halo(-.095,-.014,.427,'#fffed3',.91);out()}
 function arc(x,y,r,color){if(r<=0||r>3)return;ring(x,y,r,color,.009)}
@@ -411,23 +442,11 @@ let dt=T-last,h=T-flash,gl=species[mode][7],x=px,y=py,w=W*.54/R,dr=.025*sin(T*1.
 switch(mode){
 case 0:gardenFlight(dt);break
 case 1:{
-for(let [x1,y1] of moths){
-let lit=!human&&events.some(e=>(T-e.t)*1.58>=hypot(x1-e.x,y1-e.y)&&(T-e.t)*1.58<hypot(x1-e.x,y1-e.y)*2+.6);
-c.globalAlpha=lit?1:.41;if(lit)halo(x1,y1,.315,gl,.8);creature(6,x1,y1,.19,.96,T);outAlpha()
+if(!human)sonar()
+else if(taps)for(const [time,col] of [[dt,'#cbfcff'],[dt-echoDelay,'#ffe594']]){
+ if(time>=0&&time<.45){c.globalAlpha=1-time/.45;arc(x,y,time*.95+.04,col);outAlpha()}
 }
-if(human&&taps){
-for(const [time,col] of [[dt,'#cbfcff'],[dt-echoDelay,'#ffe594']]){
-if(time>=0&&time<.45){c.globalAlpha=1-time/.45;arc(x,y,time*.95+.04,col);outAlpha()}
-}
-}
-if(!human)for(let e of events){
-let rad=(T-e.t)*1.58;for(let j=0;j<3;j++)arc(e.x,e.y,rad-j*.045,j?'#96d7ff59':'#caedffdb');
-for(let [x1,y1] of moths){
-let d=hypot(e.x-x1,e.y-y1),phase=(rad-d)/max(.0001,d);
-if(phase>0&&phase<1){let u=mix(x1,e.x,phase),v=mix(y1,e.y,phase);line(x1,y1,u,v,'#fee396b0',.005);sparkle(u,v,.049,'#ffa65e')}
-}}
-creature(1,dt<3?x:0,dt<3?y:dr,.346,0,T);
-if(!human&&dt>=3)arc(0,dr,.36+.17*(1+sin(T*2)),'#aff7ff89');break}
+break}
 case 2:{
 let n=19,turn=j=>j*tau/n+.19,pt=(j,r)=>[r*cos(turn(j)),r*sin(turn(j))];
 for(let j=0;j<n;j++){let [u,v]=pt(j,2.6);line(0,0,u,v,'#cdfffab8',.006)}
@@ -514,7 +533,7 @@ let [mx,my]=dart(T);sparkle(mx,my,.113,'#ffed72');dot(mx,my,.039,'white');
 let u=clamp(dt/.5),dx=-.513,dy=.34+dr;if(dt<1.43){let q=dt<.5?u:1-clamp((dt-.67)/.76);dx=mix(dx,x,q);dy=mix(dy,y,q);ring(x,y,.101,'#ffe388',.009)}
 creature(11,dx,dy,.303,atan2(my-dy,mx-dx)+PI*.5,T);break}
 }
-if(h<.92&&!human&&(mode!==0||!gentle)){
+if(mode!==1&&h<.92&&!human&&(mode!==0||!gentle)){
 for(let i=0;i<24;i++){let a=i*tau/24;sparkle((.44+h*.62)*cos(a),(.44+h*.62)*sin(a),.052*(1-h),gl)}
 }
 out()
@@ -699,9 +718,10 @@ case 0:{
  nameBlooms();break
 }
 case 1:{
-quiet();events=[{x,y,t:T}];freq=988;
-let distances=moths.map(([u,v])=>hypot(x-u,y-v));label='First echo from the '+['left','top','right','bottom'][distances.indexOf(min(...distances))]+' moth';
-distances.forEach((d,i)=>tone(587*2**(i/12),.23,2*d/1.58,moths[i][0]));break}
+quiet();const e=aimCall(x,y);events=[e];freq=988
+label='Call traveling out'
+for(const m of e.targets)tone(587,.17,2*m.d/1.715,m.a,.035*m.gain)
+break}
 case 2:events.push({x,y,t:T});freq=196*2**(Math.floor((atan2(y,x)+PI)*19/tau)/12);break;
 case 3:freq=220+530*exp(-2*(x*x+y*y));label=hypot(x,y)>.72?'Small disturbance':'Stronger disturbance';break;
 case 4:flip=x<0?1:-1;hits|=flip===1?1:2;ok=hits===3;hint=x<0?'Now touch the right sky. Watch the bird.':'Now touch the left sky. Watch the bird.';label=flip===1?'Field slopes down to the right':'Field slopes down to the left';freq=flip===1?659:494;break;
@@ -747,8 +767,8 @@ let previous=0;function update(ms){
 requestAnimationFrame(update);let delta=ms-previous;if(delta<(gentle?48:24))return;previous=ms;
 if(document.hidden||guide.open)return;
 if(gentle&&T-last>3.2&&mode!==11)return;
-T+=min(delta*.001,.082);
-events=events.filter(e=>T-e.t<3.1);frame()
+T+=min(delta*.001,mode===1?.25:.082);
+if(mode!==1)events=events.filter(e=>T-e.t<3.1);frame()
 }
 window.addEventListener('resize',()=>{fit();frame()});document.fonts.ready.then(()=>{fit();frame()});
 function openSpecies(){

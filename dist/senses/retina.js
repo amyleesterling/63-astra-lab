@@ -74,7 +74,7 @@ function draw(){
  if(k==='pigment')drawPigment(g,w,h,phase,a,pocket,bright)
  else if(k==='rod')drawSense(g,w,h,'sight',a,.18,1,phase*3.77,bright?.92:.14,'#86f8ff',0)
  else if(k==='lgn'||k==='v1'){
-   drawRoute(g,w,h,'sight',[],k==='lgn'?4:5,min(1,phase*1.6),phase*3.5,a)
+   drawRoute(g,w,h,'sight',[],k==='lgn'?5:6,min(1,phase*1.6),phase*3.5,a)
  }else{
    g.save();g.translate(0,46)
    drawCircuit(g,w,h-46,k,bright,phase,max(-.5,min(.5,a)))

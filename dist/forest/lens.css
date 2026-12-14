@@ -25,7 +25,7 @@
 footer .title .forest-label .vr{font-size:.94rem;color:#eef7ff}
 .forest-label .source{display:grid;line-height:1.45;font-size:.925rem;text-shadow:0 1px 4px #031329}
 .forest-label strong{font-weight:400;color:#dcf5ff}
-body.wide .forest-label .vr,body.wide .forest-label strong{display:none}
+body.wide .forest-label strong{display:none}
 .branchTools{display:flex;align-items:center;gap:1rem;justify-content:center}
 #switchBranch{font-size:.9rem;color:#b4fff0;flex:none}
 .guidePanel{width:min(100%,940px);align-self:center;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1.1rem;align-items:center;border:1px solid #a9d4ff40;background:#06142bd9;border-radius:1.25rem;padding:.9rem 1rem}
