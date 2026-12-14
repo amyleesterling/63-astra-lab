@@ -55,6 +55,7 @@
 <div id="chapters" role="group" aria-label="Views"></div>
 <button id="forward">Next view</button>
 <button id="tour" aria-pressed="false"><svg><use href="#play"/></svg><span>Play tour</span></button>
+<button id="identifyButton" hidden>Match this whale</button>
 </div>
 </main>
 <nav aria-label="Habitats">
@@ -73,7 +74,28 @@
 <p>Choose <strong>Illustration</strong> to see the original moving drawings. The motion, music and changing magnifications are artistic interpretations. The sources below describe real animals and natural processes.</p>
 <section id="refs"></section>
 </dialog>
+<dialog id="identify" aria-labelledby="identifyTitle">
+<button class="close" aria-label="Close whale identification station" id="closeIdentify">×</button>
+<div class="caption">Pacific field station</div>
+<h2 id="identifyTitle">Whose flukes?</h2>
+<p>Researchers compare the underside of a humpback’s tail. Find the catalog card with the same trailing edge, pale patches and scars.</p>
+<div class="idHero">
+<img src="flukes.webp" alt="Teaching image of a humpback whale’s raised tail, showing its patterned underside">
+<span class="idMark notch">Trailing edge</span>
+<span class="idMark patch">Pale patch</span>
+<span class="idMark scar">Scars</span>
+</div>
+<div class="idChoices" role="group" aria-label="Three invented whale catalog candidates">
+<button data-match="false" aria-label="Catalog card A"><canvas width="420" height="210" aria-hidden="true"></canvas><span>A</span></button>
+<button data-match="false" aria-label="Catalog card B"><canvas width="420" height="210" aria-hidden="true"></canvas><span>B</span></button>
+<button data-match="true" aria-label="Catalog card C"><canvas width="420" height="210" aria-hidden="true"></canvas><span>C</span></button>
+</div>
+<p id="idResult" class="idResult" role="status">Choose the card that belongs to this fluke.</p>
+<p class="modelNote"><strong>Observed science.</strong> Researchers use fluke pigmentation, shape and scars to identify whales across sightings. <strong>Teaching model.</strong> This is an AI-generated scene, and cards A and B are edited versions made for this puzzle. It does not identify a real whale.</p>
+<a class="sourceLink" href="https://www.fisheries.noaa.gov/species/humpback-whale" target="_blank" rel="noopener">NOAA Fisheries · Humpback photo-identification</a>
+</dialog>
 <script src="worlds.js"></script>
 <script src="pictures.js"></script>
+<script src="id-model.js"></script>
 <script src="earth.js"></script>
 </body></html>

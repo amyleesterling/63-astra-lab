@@ -4,7 +4,7 @@ const worlds=[
   ['A little giant','The smaller humpback is a calf. At birth she was already about 13 to 16 feet long. Imagine trying to tuck that baby into bed.',1,0,0],
   ['Within reach','Look at the gap between the two whales. Humpback mothers often touch their calves with a flipper. The little one may stay close for a year before weaning.',1.97,-159,91],
   ['A name in the water','The two halves of a humpback’s tail are called flukes. The outline, scars and patches underneath can help researchers recognize a whale when it returns.',1.96,311,-76]
- ],sources:[['NOAA Fisheries · Humpback whales and their calves','https://www.fisheries.noaa.gov/species/humpback-whale']]},
+ ],sources:[['NOAA Fisheries · Humpback whales, calves and photo-identification','https://www.fisheries.noaa.gov/species/humpback-whale']]},
  {name:'Cloud forest',loc:'Costa Rica',accent:'#c7ffcf',views:[
   ['Cloud catchers','The mountain has put its treetops inside a cloud. Wind pushes beads of fog onto leaves. The beads gather, grow heavier and drip to the forest floor.',1,0,0],
   ['Dressed for flight','Meet a male resplendent quetzal. The two long green ribbons grow above his tail. In breeding season they can trail nearly three feet behind him.',1.47,78,7],
@@ -50,6 +50,7 @@ function show(i,j,force=false){
  Array.from($('chapters').children).forEach((b,k)=>{
   b.setAttribute('aria-current',String(k===j));b.setAttribute('aria-label','View '+(k+1)+' of 3, '+world.views[k][0]);b.title=world.views[k][0]
  });
+ $('identifyButton').hidden=!(i===0&&j===2);
  if(!reduced&&$('story').animate)$('story').animate([{opacity:.1,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:420});
  if(!photo&&fresh&&!reduced&&canvas.animate)canvas.animate([{opacity:.15},{opacity:1}],{duration:690});
  if(tour&&paused)setPause(false);
@@ -114,6 +115,44 @@ $('film').onclick=()=>switchStyle(true);$('drawing').onclick=()=>switchStyle(fal
 $('info').onclick=()=>$('book').showModal();$('close').onclick=()=>$('book').close();
 $('animate').onclick=()=>setPause(!paused);
 $('tour').onclick=()=>setTour(!tour);$('forward').onclick=()=>next(1);
+$('identifyButton').onclick=()=>{$('identify').showModal();drawCatalog()};
+$('closeIdentify').onclick=()=>$('identify').close();
+$('identify').addEventListener('click',e=>{if(e.target===$('identify'))$('identify').close()});
+const catalogImage=new Image();
+catalogImage.src='flukes.webp';
+catalogImage.onload=drawCatalog;
+function drawCatalog(){
+ if(!catalogImage.complete||!catalogImage.naturalWidth)return;
+ const modes=WHALE_ID.cards.map(card=>card.mode);
+ document.querySelectorAll('.idChoices canvas').forEach((canvas,k)=>{
+  const g=canvas.getContext('2d'),mode=modes[k],w=canvas.width,h=canvas.height;
+  g.clearRect(0,0,w,h);
+  g.drawImage(catalogImage,0,185,1024,525,0,0,w,h);
+  if(mode===0){
+   g.save();g.globalAlpha=.9;g.fillStyle='#071019';
+   g.beginPath();g.ellipse(w*.25,h*.48,w*.16,h*.11,-.16,0,Math.PI*2);g.fill();
+   g.fillStyle='#d7d9cf';g.beginPath();g.ellipse(w*.72,h*.39,w*.08,h*.06,.2,0,Math.PI*2);g.fill();g.restore()
+  }
+  if(mode===2){
+   g.save();g.globalAlpha=.88;g.fillStyle='#d9dacf';
+   g.beginPath();g.ellipse(w*.68,h*.47,w*.2,h*.1,.08,0,Math.PI*2);g.fill();
+   g.fillStyle='#071019';for(let n=0;n<5;n++){g.beginPath();g.arc(w*(.18+n*.13),h*(.33+(n%2)*.08),8+n,0,Math.PI*2);g.fill()}g.restore()
+  }
+ })
+}
+document.querySelectorAll('.idChoices button').forEach((button,index)=>button.onclick=()=>{
+ if($('identify').classList.contains('solved'))return;
+ document.querySelectorAll('.idChoices button').forEach(b=>b.classList.remove('wrong'));
+ const result=WHALE_ID.choose(index);
+ if(result.ok){
+  button.classList.add('correct');$('identify').classList.add('solved');
+  $('idResult').textContent=result.message;
+  $('identifyButton').textContent='Whale ID matched'
+ }else{
+  button.classList.add('wrong');
+  $('idResult').textContent=result.message
+ }
+});
 nav.forEach((b,k)=>b.onclick=()=>show(k,0));
 for(let j=0;j<3;j++){
  let btn=document.createElement('button');btn.onclick=()=>show(habitat,j);$('chapters').append(btn)
