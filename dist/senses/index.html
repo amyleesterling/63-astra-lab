@@ -1,76 +1,99 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#06101f">
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#040f20"><meta name="description" content="Explore eight human senses, turn a real human retinal cell in your hand and borrow the superpowers of twelve animals.">
 <title>The Museum of Borrowed Senses · Lumi’s Laboratory</title>
-<link rel="stylesheet" href="../lab.css">
-<style>
-*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}body{--light:#fff4dc;--muted:#c4d6e4;--hair:#d0ffff29;color:var(--light);background:#040b15;font:16px Body,system-ui,sans-serif;color-scheme:dark;min-height:100svh}
-button,a{color:inherit;cursor:pointer;font:inherit;text-decoration:none;touch-action:manipulation}button{padding:0;border:0;background:none}
-button:focus-visible,a:focus-visible,#pond:focus-visible{outline:2px solid #a7ffff;outline-offset:3px}
-main{position:relative;isolation:isolate;display:flex;height:100dvh;min-height:520px;flex-direction:column;overflow:hidden}
-#pond{position:absolute;inset:0;width:100%;height:100%;z-index:-1;cursor:crosshair;touch-action:none;outline-offset:-4px!important}
-header{background:linear-gradient(#030913dc,transparent);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(22px + env(safe-area-inset-top)) clamp(12px,4vw,72px) 22px;gap:10px}
-header a,header aside,header button,#close{display:flex;gap:.55em;align-items:center;justify-self:start;font-size:14px}header aside{justify-self:end;gap:18px}
-header svg,#close svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-header button,header a,#close{min-height:40px;min-width:40px}
-header button:hover,header a:hover,#close:hover{color:#98f5ee}header button{justify-content:center}
-h1{font:400 clamp(21px,2.1vw,35px)/1.03 Display,Georgia,serif;letter-spacing:-.025em;text-align:center}h1 i{font-weight:400}
-#field{flex:1;pointer-events:none;position:relative}
-#readout{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:14px;padding:.35em .9em;background:#02101dcc;border:1px solid var(--hair);border-radius:16px}#readout:empty{display:none}
-footer{position:relative;background:linear-gradient(transparent,#03101e90 12%,#040e1bfa 63%);text-align:center;padding:12px 0 calc(17px + env(safe-area-inset-bottom));pointer-events:none}
-footer button,nav{pointer-events:auto}
-.kicker{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--accent,#b7ffff);font-weight:600;font-size:12px;letter-spacing:.17em;text-transform:uppercase;text-shadow:0 1px 8px #000,0 1px 20px #001}
-.kicker small{color:#d2e6f2;font-size:12px;letter-spacing:.1em;font-weight:400}.kicker span+small{border-left:1px solid #dfecfa66;padding-left:12px}
-h2,h3{font:400 clamp(30px,4vw,54px)/1.12 Display,Georgia,serif;letter-spacing:-.03em;margin:.08em 0;color:#fffaf0;text-shadow:0 2px 22px #00142d}
-#task{font-size:clamp(16px,1.35vw,20px);line-height:1.35;color:#e6f5ff;text-shadow:0 1px 5px #000;max-width:49em;padding:3px 17px 0;margin:auto;text-wrap:balance}
-nav{overflow-x:auto;scrollbar-width:none;padding:15px 0 3px}nav::-webkit-scrollbar{display:none}
-#tray{margin:auto;width:max-content;display:flex;gap:clamp(9px,1.3vw,23px);padding:0 20px}
-#tray button{position:relative;width:clamp(48px,5.5vw,79px);aspect-ratio:1;background:radial-gradient(#1b3b4b,#0d1d2a);border-radius:50%;border:1px solid #adcdd850;transition:.22s transform,.22s border-color}
-#tray button:is(:hover,[aria-pressed=true]){border-color:var(--glow);transform:translateY(-4px);box-shadow:0 0 15px color-mix(in srgb,var(--glow) 22%,transparent)}
-#tray button[aria-pressed=true]::before{position:absolute;content:"";inset:-5px;border:1px solid var(--glow);border-radius:50%;opacity:.75}
-#tray button.done:after{content:"";position:absolute;right:2%;bottom:2%;width:9px;height:9px;transform:rotate(45deg);background:var(--glow);box-shadow:0 0 10px currentColor}
-#tray canvas{width:100%;display:block;border-radius:100%}
-dialog{color:var(--light);padding:0;max-width:min(600px,95vw);max-height:88dvh;background:#0b1c2c;border:1px solid #8dbcbc5e;border-radius:24px;overflow:auto}
-dialog::backdrop{background:#000912a8;backdrop-filter:blur(5px)}
-#notebar{display:flex;position:sticky;top:0;justify-content:space-between;align-items:center;background:#0b1c2c;padding:11px 20px 9px 27px;border-bottom:1px solid var(--hair);z-index:1}
-#close{justify-content:center;border-radius:50%;background:#18344c}
-article{padding:24px 28px}article p{line-height:1.48;margin-bottom:.75em;text-wrap:pretty}article a{color:#92eee6;text-decoration:underline;text-underline-offset:4px;font-size:15px}
-h3{font-size:36px;margin-bottom:.4em}
-.sub{color:var(--muted);font-size:15px;margin:1em 0}
-#list{border-top:1px solid var(--hair);margin-top:20px}
-#list button{display:flex;text-align:left;width:100%;border-bottom:1px solid var(--hair);align-items:center;gap:15px;padding:10px 0}#list button:hover{background:#13334a}#list small{display:block;color:#b5cad9;font-size:14px}#list canvas{width:50px}#list b{margin-left:auto;font-size:12px;letter-spacing:.08em;color:#acdcd3}
-@media(max-width:810px){
-header{padding-top:calc(env(safe-area-inset-top) + 14px);padding-bottom:10px}header aside{gap:0}header button span{display:none}header a{gap:1px;font-size:13px}header a svg{width:16px}
-h1{font-size:clamp(18px,4vw,25px);max-width:250px;text-wrap:balance}
-nav{mask-image:linear-gradient(90deg,transparent,#000 5% 95%,transparent)}#tray{gap:13px}#tray button{width:53px}#task{min-height:3em}
-}
-@media(max-width:520px){h1 i{display:block}header{grid-template-columns:84px 1fr 80px;gap:0;padding-inline:7px}.kicker{font-size:11px;gap:8px;letter-spacing:.12em}.kicker small{font-size:11px}footer{padding-bottom:calc(10px + env(safe-area-inset-bottom))}h2{font-size:32px}}
-@media(max-height:620px) and (orientation:landscape){main{min-height:340px}header{padding-block:4px}footer{padding:0}#task{min-height:0;font-size:15px}h2{font-size:25px;display:inline}.kicker{display:inline-flex;vertical-align:text-top;margin-right:15px}nav{padding:8px 0}#tray button{width:38px}#tray{gap:12px}#readout{bottom:2%;font-size:12px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
-<link rel="icon" href="../star.svg"></head>
+<link rel="icon" href="../star.svg"><link rel="stylesheet" href="../lab.css"><link rel="stylesheet" href="gallery.css">
+<script src="labels.js" defer></script><script src="scotopic.js" defer></script>
+<script src="sculptures.js" defer></script><script src="routes.js" defer></script><script src="specimens.js" defer></script>
+<script src="skin.js" defer></script><script src="archive.js" defer></script><script src="star.js" defer></script><script src="gallery.js" defer></script></head>
 <body>
+<div class="ceiling"></div>
+<header class="wide"><a class="home" aria-label="Laboratory" href="../"><img src="../star.svg" alt="" width="38"><span>Laboratory</span></a>
+<a class="brand" href="./">Museum of <em>Borrowed Senses</em></a>
+<div class="navlinks"><a href="#archive">Real cells</a><a class="animal" href="pond.html">Animal pond</a></div></header>
 <main>
-<header>
-<a href="../"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg>Laboratory</a>
-<h1>The Museum of <i>Borrowed Senses</i></h1>
-<aside>
-<button id="sound" title="Sound" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="m16 10 5 5m0-5-5 5"/></svg></button>
-<button id="notes" aria-label="Field guide"><svg viewBox="0 0 24 24"><path d="M12 6q-4-3-10-2v15q6-1 10 2 4-3 10-2V4q-6-1-10 2zm0 0v15"/></svg><span>Field guide</span></button>
-</aside>
-</header>
-<div id="field"><div id="readout"></div></div>
-<footer><div class="kicker"><span id="animal"></span><small id="score"></small></div><h2 id="ability"></h2><p id="task" aria-live="polite"></p>
-<nav aria-label="Choose a creature"><div id="tray"></div></nav></footer>
-<canvas id="pond" tabindex="0" aria-describedby="task" aria-label="Interactive pond. Use left and right for creatures. Press Enter to try their senses."></canvas>
+<nav aria-label="Human senses" class="wide"><div id="menu"></div></nav>
+<noscript>Turn on JavaScript to explore the interactive museum.</noscript>
+<section id="human" class="wide">
+<div class="headline"><div class="tag" id="physical"></div>
+<h1 id="title">A star lands<br><em>in your eye.</em></h1></div>
+<div class="stage">
+<div class="lens" id="lens">
+<canvas class="full" id="sculpture" tabindex="0" aria-label="Rotate the sensory model by dragging or using the arrow keys."></canvas>
+<div id="pins"></div>
+<div id="magnify" class="buttons"><button aria-label="Zoom out" data-zoom="-1">−</button><button aria-label="Reset model" data-zoom="0">⟲</button><button aria-label="Zoom in" data-zoom="1">+</button></div>
+</div>
+<div class="caption"><div><h2 id="cell"></h2><p id="where"></p></div>
+<button id="still" aria-label="Pause movement" title="Pause movement"></button></div>
+<div class="inspect" id="inspect" aria-live="polite"></div>
+</div>
+<div class="experiment">
+<p id="invitation"></p>
+<div id="instrument">
+<label for="slider"><span id="quantity"></span><output id="unit" for="slider"></output></label>
+<span id="chartLabel"></span><canvas id="chart" aria-hidden="true"></canvas>
+<input type="range" id="slider"><div id="bounds"></div>
+<div class="observation"><p id="read"></p><button id="try"></button></div>
+</div>
+<div class="actions"><button id="journey" class="primary">Follow the signal</button><button id="openNotes">Curator’s notes</button></div>
+</div>
+</section>
+<section id="relay" class="wide">
+<div class="sectionTitle"><div class="tag" id="routeHeading"></div><h2 id="routeName"></h2></div>
+<div class="routeBox">
+<div class="stage2"><canvas class="full" id="pathway" tabindex="0" aria-label="Rotate the pathway by dragging or using left and right keys."></canvas>
+<button class="round" id="centerRoute" aria-label="Reset pathway view">⟲</button></div>
+<div class="directions">
+<div id="transduction"></div>
+<div id="stations" aria-label="Signal stops"></div>
+<div class="routeControls"><button class="primary" id="playRoute">Play pathway</button><button id="next">Next stop</button></div>
+</div>
+</div>
+<p class="footnote">An anatomical sketch of one route. Nearby relays are spread apart. The light marks the order of events, with timing slowed for viewing. Other branches and feedback loops are omitted.</p>
+<div class="explore"><a class="sister" id="pair" href="pond.html#0"></a><button id="backToCell">Return to the cell</button></div>
+</section>
+<section id="vanish" class="wide">
+<div class="tag">Try it with your own eyes</div>
+<h2>Make a star <em>disappear.</em></h2>
+<div class="optics">
+<div><p id="gaze"></p><p class="footnote">Try it at arm’s length and come closer, or adjust the gap while you keep looking at the plus. On a phone, try landscape. When the star disappears, add the line. Does the gap in the line disappear too?</p></div>
+<div id="darkroom">
+<div id="window" role="img"><span id="fixed">+</span><svg id="targetStar" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M9 0Q10 8 18 9Q10 10 9 18Q8 10 0 9Q8 8 9 0Z"/></svg></div>
+<label for="space">Star spacing<input id="space" type="range" min="22" max="77" value="58"></label>
+<div class="actions"><button id="eyeSide">Use left eye</button><button id="ribbon">Add a line</button></div></div>
+</div>
+<details id="reveal"><summary>Where did the star go?</summary>
+<p>It’s still on the screen. Axons from ganglion cells leave your eye in a bundle called the optic nerve. At their exit, the optic disc, there are no rods or cones. When the star’s image lands in this blind spot, there’s no signal there to tell you about the star. Your visual system can fill in a continuous line using the pieces on either side.</p>
+<p>The crossing in our visual pathway depends on which side of the retina received the light. The pathway above follows one example from the temporal retina. The optic disc is on the nasal side.</p>
+<a href="https://www.exploratorium.edu/snacks/blind-spot" target="_blank" rel="noopener">Exploratorium · Blind spot activities</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK11145/" target="_blank" rel="noopener">Neuroscience · Optic disc</a></details>
+</section>
+<section id="archive" class="wide">
+<div class="tag">The study collection &nbsp; / &nbsp; Human retina &amp; skin</div>
+<h2>The original <em>tracings.</em></h2>
+<p class="dec">Four neurons from human retinas and 138 nerve filaments in a patch of skin. Turn a cell on its edge to see just how thin an enormous tree can be.</p>
+<div class="picks" id="picks"></div>
+<div class="archiveBody">
+<div id="stage3"><canvas class="full" id="trace" tabindex="0" aria-label="3D reconstruction. Use left and right or up and down to turn the tracing."></canvas>
+<div class="buttons"><button aria-label="Shrink trace" id="smaller">−</button><button aria-label="Restore trace" id="fit">⟲</button><button aria-label="Enlarge trace" id="larger">+</button></div>
+<div class="scale"><span></span><b></b></div></div>
+<div class="catalog">
+<div class="tag" id="source"></div><h3 id="who"></h3><p id="details"></p>
+<div class="actions"><button id="edge">Edge view</button><button id="revolve">Turn slowly</button></div>
+<dl id="dimensions"></dl>
+<p id="anatomy"></p><p class="footnote" id="credit"></p>
+<a id="compare" href="specimen-credits.html">Compare all four retinal cells at the same scale</a>
+</div></div>
+<p class="footnote">Drag to turn. The scale bar tracks centerline distances in the image plane. Colors, glow and fine branch thicknesses are illustrative. The traced cells come from different samples and are displayed separately. The teaching models above enlarge and simplify the anatomy.</p>
+</section>
+<section class="wide" id="crossings">
+<div class="finale"><h2>Borrow <em>another world.</em></h2><p>One pond, twelve ways to find dinner, a mate or the way home. Switch to human clues to discover what slips past you.</p><a class="primary" href="pond.html">Visit the animal pond</a></div>
+<div class="booklink"><div class="tag">Letters from the Universe</div><blockquote>“So when you look up, I get to look at myself.”</blockquote><a href="../letters/#eyes">Read the letter to Bea</a></div>
+</section>
 </main>
-<dialog id="guide" aria-labelledby="species"><div id="notebar"><div class="kicker">Field guide</div><button id="close" aria-label="Close field guide"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
-<article><h3 id="species"></h3><p id="fact"></p><p id="model" class="sub"></p><a id="paper" target="_blank" rel="noopener">Read the research</a>
-<p class="sub">This imaginary pond brings animals from different places together. Colors, sounds and timing translate their signals into something we can explore. How the world feels to them is still their secret.</p>
-<div id="list"></div><p class="sub" id="saved">Diamonds mark discoveries on this device. Use the left and right keys to switch creatures and Enter to try an interaction.</p></article></dialog>
-<script src="pond.js"></script>
-</body>
-</html>
+<dialog id="notes"><div class="bar"><span>Curator’s notes</span><button class="round" aria-label="Close notes" id="close">×</button></div>
+<article><h2 id="about"></h2><p id="method"></p>
+<h3>Anatomy</h3><dl id="allParts"></dl>
+<h3>Sources &amp; further reading</h3><div id="refs"></div>
+<p class="footnote">Eight examples from a much larger sensory world. These moving models use invented geometry to explain cell types. Counts, relative sizes, colors, rates and bending are illustrative. The study collection uses measured reconstructions.</p></article></dialog>
+<footer class="wide"><a class="home" href="../"><img src="../star.svg" alt="" width="31">Lumi’s Laboratory</a><a href="specimen-credits.html">Specimen credits</a><a href="../forest/">The Electric Forest</a></footer>
+</body></html>

@@ -1,0 +1,42 @@
+#lens{width:100vw;height:100dvh;max-width:none;max-height:none;inset:0;margin:0;border:0;padding:0;border-radius:0;background:radial-gradient(ellipse 45% 80% at 73% 40%,#112750,#07152b88),radial-gradient(ellipse 55% 85% at 24% 43%,#083753,#040c20);color:#edf8ff;user-select:none}
+#lens::backdrop{background:#030b1c}
+#lens .panel{width:min(100%,1260px);height:100%;min-height:480px;margin:auto;display:flex;flex-direction:column;padding:max(1.25rem,env(safe-area-inset-top)) 4vw max(1rem,env(safe-area-inset-bottom));gap:.6rem}
+.lensHead,.lensTools,.lesson,.stages,.liveTrace{display:flex;align-items:center;gap:.8rem}
+.lensHead{justify-content:space-between}
+#lensTitle{font-size:clamp(1.75rem,4vw,3.5rem);margin:0;color:#f0fbff}
+.specimen{position:relative}
+.specimen:after{content:'';width:.5rem;height:.5rem;border-bottom:1.5px solid;border-right:1.5px solid;position:absolute;right:1rem;top:36%;transform:rotate(45deg);pointer-events:none}
+.specimen select{font:inherit;min-height:44px;font-size:1rem;cursor:pointer;color:#e4f5ff;border:1px solid #bcdaff59;border-radius:4rem;background:#09183b;padding:.45rem 2.1rem .45rem 1rem;appearance:none}
+.specimen select:focus-visible,#progress:focus-visible,#cellView:focus-visible{outline:2px solid #ffe2a3;outline-offset:2px}
+#leaveLens,#go,#rewind{padding:0;width:44px;flex-shrink:0}
+#leaveLens svg,#go svg,#rewind svg{width:21px;height:21px}
+.lensArt{position:relative;flex:1;min-height:185px}
+#cellView{position:absolute;inset:0}
+.lesson{gap:2.5rem;width:min(100%,850px);align-self:center}
+.stages{gap:.42rem}.stages button{padding:0 1.15rem}
+.stages #axon[aria-pressed=true]{background:#ffdf95;color:#12213a;border-color:#fff1be}
+.stages #soma[aria-pressed=true]{background:#e6eaff;color:#12213a;border-color:white}
+.liveTrace{flex:1;min-width:0}
+#progress{cursor:pointer;flex:1;min-width:10px;margin:0;accent-color:#9df6e6;height:44px;touch-action:pan-y}
+#lens p{text-align:center;font-size:1rem;margin:0;color:#e1f1ff;line-height:1.42}
+#lens #explain{width:min(100%,780px);align-self:center;min-height:2.9em;text-wrap:balance}
+#lens .traceCredit{font-size:.88rem;color:#b3cce7}
+.traceCredit span{margin:0 .25em}
+@media(max-width:740px){
+ #lens .panel{gap:.5rem;padding:max(.8rem,env(safe-area-inset-top)) 3.6vw max(.8rem,env(safe-area-inset-bottom))}
+ #lensTitle{font-size:clamp(1.15rem,5vw,1.85rem);max-width:9em}
+ .specimen select{font-size:.88rem;padding:0 1.62rem 0 .7rem}.specimen:after{right:.74rem}
+ .lensHead,.lensTools{gap:.4rem}
+ .lesson{display:grid;gap:.28rem}
+ .stages{justify-content:center}.stages button{flex:1;font-size:.94rem;padding:0 .62rem}
+ #lens #explain{min-height:5.68em;font-size:1rem}
+ .traceCredit span{margin:0}.liveTrace{gap:.6rem}
+}
+@media(max-height:480px){
+ #lens .panel{min-height:330px;padding:.3rem 3vw;gap:.12rem}
+ #lensTitle{font-size:1.44rem}
+ .lesson{display:flex;gap:.65rem}
+ .stages button,.liveTrace button{font-size:.875rem;padding:0 .65rem;min-height:40px}
+ .liveTrace{gap:.35rem}#lens #explain{font-size:.94rem;min-height:2.9em}
+ #lens .traceCredit{display:none}.lensArt{min-height:140px}
+}

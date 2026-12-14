@@ -34,6 +34,35 @@ function colors(rgb){
  return {str,core,soma,star,cloud,dark:str(0),bright:str(.48),white:str(.89)};
 }
 const ink=paints.map(colors);
+const AMBER=colors([255,170,59]),MINT=colors([116,255,232]);
+const specimens=[485574832,486111903,479704527];
+// Model time is illustrative. Spread the input over each arbor's path-length
+// range so the top and sides converge together even on a small display.
+const arrival=4,departure=4.55,finish=5.95;
+function prepareSignal(n){
+ const reach=[0,0,0,0,0];
+ for(const a of n)reach[a.type]=max(reach[a.type],a.path);
+ for(const a of n){
+  a.when=a.type===1?arrival:a.type===2?departure+(finish-departure)*a.path/reach[2]:arrival*(1-a.path/reach[a.type]);
+ }
+ // A segment is entered at the child on dendrites, at the parent on axons.
+ // Keep the soma's integration interval separate from the first axon edge.
+ for(const a of n)if(a.parent>=0){
+  const parent=n[a.parent];
+  a.start=a.type===2?(parent.type===1?departure:parent.when):a.when;
+  a.stop=a.type===2?a.when:parent.when;
+ }
+ return reach;
+}
+function onSegment(a,clock){return clock>=a.start&&clock<a.stop}
+function front(a,clock){
+ const u=clamp((clock-a.start)/(a.stop-a.start),0,1);
+ return a.type===2?u:1-u;
+}
+function flare(clock){
+ return sCurve(arrival-.25,arrival,clock)*(1-sCurve(departure,departure+.35,clock));
+}
+
 function sprite(image,x,y,r,a=1,ry=r){
  if(!(r>0&&a>.005)||x< -r||x>W+r||y< -ry||y>H+ry)return;
  ctx.globalAlpha=min(a,1);ctx.drawImage(image,x-r,y-ry,r*2,ry*2);
@@ -43,14 +72,16 @@ function tree(i,x,y,z,rotation,hue){
  const shape=cells[i],ca=cos(rotation)*.078,sa=sin(rotation)*.078;
  const n=shape.map(([u,v,w,r,p,length,type])=>({
    x:x+.01*(ca*u-sa*w),y:y+v*.00078,z:.01*(sa*u+ca*w),radius:r*.000078,parent:p,path:length*.1,
-   type,px:0,py:0,d:0,nchild:0,spice:rand(),shine:rand()
+   type,px:0,py:0,d:0,nchild:0,spice:type===2?.6:rand(),shine:type===2?.4:rand()
  }));
  n.forEach(k=>{if(k.parent>=0)n[k.parent].nchild++});
- let end=n.reduce((a,b)=>a.path>b.path?a:b),seq=[];
+ const reach=prepareSignal(n);
+ let end=n.filter(a=>a.type===4).reduce((a,b)=>a.path>b.path?a:b),seq=[];
+ const axon=[n[0],...n.filter(a=>a.type===2)];
  for(let k=end;k;k=n[k.parent])seq.push(k);
  seq.reverse();
- trees.push({i,x,y,z,n,seq,tip:end.path,hue,paint:ink[hue],phase:rand()*7,period:6+rand()*4.6,amplitude:0,
-   beat:-1,manual:-100,nodegroups:Array.from({length:10},()=>[]),marks:n.filter(k=>k.nchild!==1||k.spice<.035)});
+ trees.push({i,x,y,z,n,seq,axon,reach,tip:end.path,hue,paint:ink[hue],phase:rand()*7,period:6+rand()*4.6,amplitude:0,
+   beat:-1,manual:-100,heads:[],nodegroups:Array.from({length:11},()=>[]),marks:n.filter(k=>k.type!==2&&(k.nchild!==1||k.spice<.035))});
 }
 for(let j=0;j<9;j++){
  let z=11+j*16;
@@ -133,11 +164,11 @@ function drawTree(b){
  let alpha=focused?1:scale*(ride ? .25 : 1);
  if(alpha<(lightweight ? .18 : .012))return;
  const n=b.n;
- const phase=(t+b.phase)%b.period;
- const pulse=(t-b.manual<5.7?t-b.manual:phase)*154;
- const route=focused?ride.length:-1;
- if(!focused&&b.beat>phase&&t-b.manual>5.7&&gap<34&&Math.abs(spin(Math.atan2(b.x-cam.x,dz)-cam.yaw))<1.4)noteTree(b,.62*alpha);
- b.beat=phase;
+ const clock=focused?ride.clock:b.manual>=0?(t-b.manual)%b.period:(t+b.phase)%b.period;
+ if(!focused&&!ride&&b.beat>=0&&gap<34&&Math.abs(spin(Math.atan2(b.x-cam.x,dz)-cam.yaw))<1.4){
+  notePass(b,b.beat,clock,.62*alpha);
+ }
+ b.beat=clock;b.heads.length=0;
  for(let a of b.nodegroups)a.length=0;
  let count=0;
  for(let k=0;k<n.length;k++){
@@ -156,14 +187,16 @@ function drawTree(b){
   if(!inside&&((X<0&&prev.px<0)||(Y<0&&prev.py<0)||(X>W&&prev.px>W)||(Y>H&&prev.py>H)))continue;
   let r=(.007+1.1*a.radius)*f/D;
   let group=clamp(floor(Math.log2(max(.3,r/dpr))*1.3+2.25),0,5);
-  b.nodegroups[group].push(a);count++;
-  const delta=pulse-a.path;
-  if(delta> -4&&delta<49)b.nodegroups[delta<8?6:delta<22?7:8].push(a);
+  b.nodegroups[a.type===2?9:group].push(a);count++;
+  const delta=clock-a.stop;
+  if(delta>=0&&delta<(a.type===2?.33:.21))b.nodegroups[a.type===2?10:delta<.05?6:delta<.12?7:8].push(a);
+  if(onSegment(a,clock))b.heads.push(a);
  }
  if(!count)return;
  ctx.lineCap='round';ctx.lineJoin='round';
- const sizes=[.68,.97,1.43,2.23,3.75,6.2,2.9,2,1.55],strength=[.46,.62,.75,.8,.88,.9,1,.72,.48];
- for(let i=0;i<9;i++){
+ const sizes=[.68,.97,1.43,2.23,3.75,6.2,2.9,2,1.55,1.55,3.7],strength=[.46,.62,.75,.8,.88,.9,1,.72,.48,.8,1];
+ for(let i=0;i<11;i++){
+  const tint=i>=9?AMBER:i>=6?MINT:color;
   let batch=b.nodegroups[i];
   if(!batch.length)continue;
   ctx.beginPath();
@@ -171,18 +204,21 @@ function drawTree(b){
    let p=n[v.parent];ctx.moveTo(p.px,p.py);ctx.lineTo(v.px,v.py);
   }
   const w=sizes[i]*dpr;
-  ctx.globalAlpha=alpha*(i>5?.15:.075);ctx.lineWidth=w*3.35;ctx.strokeStyle=color.dark;ctx.stroke();
-  ctx.globalAlpha=alpha*strength[i];ctx.lineWidth=w;ctx.strokeStyle=i===6?color.white:i>2?color.bright:color.dark;ctx.stroke();
+  ctx.globalAlpha=alpha*(i>5?.15:.075);ctx.lineWidth=w*3.35;ctx.strokeStyle=tint.dark;ctx.stroke();
+  ctx.globalAlpha=alpha*strength[i];ctx.lineWidth=w;ctx.strokeStyle=i===6||i===10?tint.white:i===9?tint.dark:i>2?tint.bright:tint.dark;ctx.stroke();
   if(i===4||i===5){ctx.globalAlpha=alpha*.72;ctx.strokeStyle=color.white;ctx.lineWidth=w*.31;ctx.stroke()}
  }
- // A wave reaches each sampled branch point after traveling its actual path length.
- for(let k=1;k<n.length;k++){
-  let v=n[k];
-  if(v.d<=.24)continue;
-  const fall=abs(v.path-pulse);
-  if(fall>7.2)continue;
-  let z=clamp(f/v.d*.5,3*dpr,35*dpr);
-  sprite(color.core,v.px,v.py,z,alpha*(1-fall/7.2));
+ // Interpolate between samples. The leading edge moves from the end of
+ // the segment toward its parent on both dendrites, and away on the axon.
+ for(const a of b.heads){
+  const p=n[a.parent],u=front(a,clock),tint=a.type===2?AMBER:MINT;
+  const x=mix(p.px,a.px,u),y=mix(p.py,a.py,u);
+  const bright=a.type===2?1.75:1;
+  let z=clamp(f/mix(p.d,a.d,u)*.51,5*dpr,33*dpr)*bright;
+  ctx.globalAlpha=alpha;ctx.lineWidth=2.1*dpr;ctx.strokeStyle=tint.white;
+  ctx.beginPath();ctx.moveTo(a.type===2?p.px:a.px,a.type===2?p.py:a.py);ctx.lineTo(x,y);ctx.stroke();
+  sprite(tint.core,x,y,z,alpha);
+  if(a.type===2)sprite(AMBER.star,x,y,z*.56,alpha);
  }
  for(let v of b.marks){
   if(v.d<.24||v===n[0])continue;
@@ -190,23 +226,27 @@ function drawTree(b){
   sprite(v.shine>.95?color.star:color.core,v.px,v.py,r,alpha*(v.nchild===1?.54:.96)*lum);
  }
  if(focused){
-  const seq=b.seq;
+  const seq=clock>=departure?b.axon:b.seq;
   for(let j=1;j<seq.length;j++){
    const p=seq[j-1],a=seq[j];
    if(p.d<.2||a.d<.2)continue;
-   ctx.strokeStyle='#fff3bc';ctx.globalAlpha=.72;ctx.lineWidth=2.1*dpr;
+   ctx.strokeStyle=clock>=departure?'#ffc868':'#a4fff5';ctx.globalAlpha=.65;ctx.lineWidth=2.1*dpr;
    ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(a.px,a.py);ctx.stroke();
-   if(Math.abs(a.path-route)<9)sprite(ink[6].core,a.px,a.py,23*dpr,.93);
+   if(onSegment(a,clock)){
+    const u=front(a,clock),x=mix(p.px,a.px,u),y=mix(p.py,a.py,u),tint=a.type===2?AMBER:MINT;
+    sprite(tint.core,x,y,49*dpr,1);sprite(tint.star,x,y,22*dpr,.85);
+   }
   }
  }
  const s=n[0];
  if(s.d>.3){
   const R=clamp(s.radius*f/s.d,1,160*dpr);
-  let A=alpha*sCurve(.3,2.1,s.d),p=.97+.055*sin(t*2+b.phase)+.28*exp(-pulse/32);
+  let A=alpha*sCurve(.3,2.1,s.d),p=.97+.055*sin(t*2+b.phase)+.39*flare(clock);
   sprite(color.core,s.px,s.py,9*R*p,A*.69);
   sprite(color.soma,s.px,s.py,R*1.1*p,A*.81,R*1.24*p);
   sprite(color.cloud,s.px,s.py,R*4.7*p,A*.20,R*.15);
   sprite(color.star,s.px,s.py,R*2.5*p,A*.67);
+  sprite(AMBER.core,s.px,s.py,R*6*p,A*flare(clock)*.85);
  }
 }
 function draw(){
@@ -232,9 +272,12 @@ function chime(pitch,level,offset=0,length=3){
   os.connect(env);env.connect(master);env.connect(echo);os.start(at);os.stop(at+length*tail+.05);
  }
 }
-function noteTree(b,gain){
+function notePass(b,before,now,gain){
  if(!music)return;
- const pitch=[0,7,12][b.i];chime(pitch,gain,0,4.9);chime(pitch+12,gain*.57,b.tip/154,2.8);
+ const pitch=[0,7,12][b.i];
+ if(before<0||before>now)chime(pitch+12,gain*.8,0,3.6);
+ if(before<arrival&&now>=arrival)chime(pitch,gain,0,4.6);
+ if(before<departure&&now>=departure)chime(pitch+7,.7*gain,0,2.1);
 }
 $('sound').onclick=async()=>{
  if(!audio){
@@ -298,11 +341,11 @@ function nearest(x=W/2,y=H/2,all=false){
  return best;
 }
 function pulseTree(x,y){
- if(mode==='pause')manual();
  if(mode==='ride')return;
+ manual();
  let b=nearest(x*dpr,y*dpr,true);recent=b;
- b.manual=t;noteTree(b,1);
- showHint('Light sent · Layer '+[5,5,4][b.i]+' · '+[485574832,486111903,479704527][b.i],2.3);
+ b.manual=t;b.beat=0;notePass(b,-1,0,1);
+ showHint('Dendrites inward · Gold axon outward',2.8);
 }
 function launchRide(chosen=null){
  if(!chosen&&mode==='ride'){glide();return}
@@ -310,9 +353,8 @@ function launchRide(chosen=null){
  let dz=wrap(tree.z-cam.z);
  const heading=Math.atan2(tree.x-cam.x,dz);
  mode='ride';keys.clear();walk=false;
- ride={tree,from:{...cam},s:0,z:cam.z+dz,heading,length:0,note:-1,step:-1,fork:1,nextChime:0};
- updateControls();showHint('From the cell body to a distant tip',2.7);
- noteTree(tree,.82);
+ ride={tree,from:{...cam},s:0,z:cam.z+dz,heading,clock:0,length:tree.tip,note:-1,step:-1,fork:tree.seq.length-1,nextChime:0};
+ updateControls();showHint('From the crown toward the cell body',2.5);
 }
 $('ride').onclick=()=>launchRide();
 for(let i=0;i<3;i++)$('pick'+i).onclick=()=>{
@@ -335,36 +377,45 @@ function sample(seq,d){
  return {x:mix(p.x,q.x,r),y:mix(p.y,q.y,r),z:mix(p.z,q.z,r)};
 }
 function advanceRide(dt){
- let r=ride,b=r.tree;r.s+=dt;
- const length=22,progress=clamp((r.s-2.5)/length,0,1);
- // A sliding centroid smooths the motion along the irregular measured trace.
- let d=r.length=b.tip*progress,point=sample(b.seq,d),v={x:0,y:0,z:0};
+ const r=ride,b=r.tree,old=r.clock;
+ r.s+=dt;
+ const progress=clamp((r.s-2.5)/19,0,1),out=clamp((r.s-23)/4.5,0,1);
+ r.clock=r.s>=27.5?finish+(r.s-27.5)/4:r.s<21.5?progress*arrival:r.s<23?mix(arrival,departure,(r.s-21.5)/1.5):departure+out*(finish-departure);
+ const ax=r.s>=23,seq=ax?b.axon:b.seq;
+ const d=r.length=ax?out*b.reach[2]:b.tip*(1-progress);
+ // A moving centroid smooths the path. Tighten the camera for short axon fragments.
+ const v={x:0,y:0,z:0};
  for(let k=-4;k<=4;k++){
-  let p=sample(b.seq,d+k*7);
-  for(let a in v)v[a]+=p[a]/9;
+  const p=sample(seq,d+k*(ax?min(2,b.reach[2]/28):7));
+  for(const a in v)v[a]+=p[a]/9;
  }
- let yaw=r.heading+.58*sin(progress*PI*2),distance=6.3+2*cos(progress*2*PI),rise=progress<.83?2:2+3.2*sCurve(.83,1,progress);
- const goal={x:v.x-sin(yaw)*distance,y:v.y-rise,z:r.z+v.z-cos(yaw)*distance,yaw,pitch:Math.atan2(rise+.36,distance)};
+ const yaw=r.heading+.58*sin(progress*PI*2);
+ const zoom=sCurve(20,23,r.s),distance=mix(6.3+2*cos(progress*2*PI),clamp(b.reach[2]*.06,2.85,6),zoom);
+ const goal={x:v.x-sin(yaw)*distance,y:v.y+distance*.23,z:r.z+v.z-cos(yaw)*distance,yaw,pitch:-.25};
  moveCamera(r.from,goal,smooth(r.s/2.5));
- let step=progress>=1?round(b.tip):floor(d);
- if(r.s>2.5&&step!==r.step){
-  r.step=step;showHint(step+' of '+Math.round(b.tip)+' μm · '+(progress>=1?'At the tip':'Along the dendrite'),0);
+ const step=round(d);
+ if(r.s>=2.5&&r.s<21.5&&step!==r.step){
+  r.step=step;showHint(step+' µm to the soma · Dendrite',0);
  }
- while(r.fork<b.seq.length&&b.seq[r.fork].path<=d){
-  let fork=b.seq[r.fork++];
+ if(r.s>=21.5&&r.s-dt<21.5)showHint('Soma · Inputs combine',0);
+ if(ax&&r.s<27.5&&step!==r.step){
+  r.step=step;showHint('Axon · '+step+' µm from the soma',0);
+ }
+ if(r.s>=27.5&&r.s-dt<27.5)showHint('The axon tracing stops here',3.4);
+ if(r.s>=2.5&&r.s<27.5)notePass(b,r.s-dt<2.5?-1:old,r.clock,.84);
+ while(!ax&&r.fork>0&&b.seq[r.fork].path>=d){
+  const fork=b.seq[r.fork--];
   if(fork.nchild>1&&r.s>=r.nextChime){
-   chime([19,21,24,28][(r.fork+b.i)%4],.35,0,1.8);
-   r.nextChime=r.s+.19;
+   chime([19,21,24,28][(r.fork+b.i)%4],.35,0,1.8);r.nextChime=r.s+.19;
   }
  }
- let n=floor(progress*12);
- if(r.s>2.5&&r.note!==n){r.note=n;chime([0,4,7,12,14,16,19,16,19,21,24,26,24][n],.54)}
- if(r.s>length+4.7){
-  // Pull back to a view of the whole cell before returning to the path.
+ const note=floor(progress*12);
+ if(r.s>2.5&&note!==r.note){r.note=note;chime([24,26,24,21,19,16,19,16,14,12,7,4,0][note],.45)}
+ if(r.s>29){
   const lookBack={x:b.x-sin(r.heading)*33,z:r.z-cos(r.heading)*33,y:b.y+15,yaw:r.heading,pitch:.17};
-  moveCamera(goal,lookBack,smooth((r.s-length-4.7)/5));
+  moveCamera(goal,lookBack,smooth((r.s-29)/5));
  }
- if(r.s>length+11){glide();showHint('Back to the forest floor',2.4)}
+ if(r.s>34){b.manual=t-finish;b.beat=finish;glide();showHint('Back to the forest floor',2.4)}
 }
 function advance(dt){
  if(mode==='pause')return;
@@ -389,7 +440,7 @@ function advance(dt){
 }
 function frame(now){
  raf=requestAnimationFrame(frame);
- if(document.hidden||$('info').open){lastFrame=now;return}
+ if(document.hidden||$('info').open||$('lens').open){lastFrame=now;return}
  if(mode==='pause'&&!needFrame){lastFrame=now;return}
  if(now-lastFrame<21&&!needFrame)return;
  const elapsed=now-lastFrame;
@@ -425,7 +476,7 @@ $('walk').onpointerdown=e=>{
 $('walk').onlostpointercapture=$('walk').onpointerup=$('walk').onpointercancel=()=>{walk=false};
 $('walk').onclick=e=>{if(!e.detail){manual();walk=true;setTimeout(()=>walk=false,580)}};
 window.addEventListener('keydown',e=>{
- if($('info').open||e.altKey||e.metaKey||e.ctrlKey)return;
+ if($('info').open||$('lens').open||e.altKey||e.metaKey||e.ctrlKey)return;
  if(e.code==='Space'&&!e.repeat&&!e.target.closest('button,a')){e.preventDefault();pause();return}
  if(e.code==='Escape'){if(document.body.classList.contains('wide'))wide(false);else glide();return}
  if(!/^(Key[ADWSEQ]|Arrow(Up|Down|Left|Right)|ShiftLeft)$/.test(e.code))return;

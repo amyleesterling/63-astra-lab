@@ -12,9 +12,9 @@ Run `python3 -m http.server 8000 --directory dist` and open [the laboratory](htt
 | Room | Something to try |
 | --- | --- |
 | [The First Tomorrow](dist/tomorrow/) | Replay any of a million evolving populations. Give Pip a different one-bit mind. [Proof](dist/tomorrow/analysis/THEORY.md) · [Data and reproduction](dist/tomorrow/README.md) |
-| [The Museum of Borrowed Senses](dist/senses/) | Reveal flower patterns, call like a bat or explore a web. Twelve animals share one pond. |
+| [The Museum of Borrowed Senses](dist/senses/) | Experiment with eight human senses, trace signals into the brain, turn human [retina and skin reconstructions](dist/senses/#archive) in 3D, then explore the [animal pond](dist/senses/pond.html). |
 | [The Infinite Story Garden](dist/garden/) | Give Fig a treasure. Finish two branching tales and let their characters meet. |
-| [The Electric Forest](dist/forest/) | Switch on sound and ride a reconstructed mouse dendrite. |
+| [The Electric Forest](dist/forest/) | Ride a reconstructed mouse dendrite and [scrub through an inward signal](dist/forest/#signal) from arbor to soma to traced axon. |
 | [Earth, Elsewhere](dist/earth/) | Explore four animated habitats, from the Pacific to a dewdrop, in twelve guided views. |
 | [Letters From the Universe](dist/letters/) | Read five illustrated letters. A finished story plants a flower. |
 | [The Shape of a Memory](dist/memory/) | Pulse a star, reverse the flow and compare the result with a control. |
@@ -27,11 +27,13 @@ Run `python3 -m http.server 8000 --directory dist` and open [the laboratory](htt
 - The entrance, journal and exhibits are in `dist/`. Each room has its own HTML and local scripts. No bundler is involved.
 - The books in `dist/letters/books.js` and illustrations in `dist/letters/art.js` feed both editions. To rebuild the PDF run `python3 print/flightbook.py` with Node.js, Inkscape, ReportLab, PyMuPDF and pypdf installed.
 - Finished books use the local key `lumi.letters.v1`. The garden imports each slug once as a family flower. Individual story choices and dragon visits live in `lumi.garden.v1`.
-- With a current Node.js, run `node check.cjs` from this directory. It checks scripts and local links, renders the books’ SVG sources and exercises all six paths with paired model controls.
+- With a current Node.js, run `node check.cjs` from this directory. It checks scripts and local links, renders the books’ SVG sources and exercises all six paths with paired model controls. It also checks sensory pathways, retinal and skin geometry, and dendritic and axonal signal direction on each specimen.
 - In the memory room, lab notes include the equations, assumptions, sources and a CSV download. The display is an abstract dynamical system. It makes no physical prediction about spacetime or consciousness.
 
 ## Sources and credits
 
 The Electric Forest adapts three reconstructions from the **Allen Institute for Brain Science (2015), [Allen Cell Types Database](https://celltypes.brain-map.org/)**, specimens 485574832, 486111903 and 479704527. See the [source and methods panel](dist/forest/index.html) and [Allen Institute terms](https://alleninstitute.org/legal/terms-of-use) for citation and noncommercial use. The arrangements, pulses and music are artistic interpretations. The branches are measured reconstructions. No connectivity between these cells is implied.
+
+The human gallery pairs enlarged teaching models and schematic pathways with separate measured specimens. See [human retina](dist/senses/specimen-credits.html) and [human skin](dist/senses/skin-credits.html) for the investigators, specimen records, transformations and attribution for NeuroMorpho.Org data (CC BY 4.0). The [CIE scotopic efficiency curve](https://doi.org/10.25039/CIE.DS.gr6w4b5g) is redistributed as [scotopic.js](dist/senses/scotopic.js) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The gallery’s notes link the scientific sources for each sense.
 
 The animal exhibits and picture books have their own source notes. The entrance illustrations were created with OpenAI image generation. The exhibits use original code-driven illustrations, 3D projection and synthesized sound. Fraunces and DM Sans are bundled with their SIL Open Font Licenses in [fonts](dist/fonts/).

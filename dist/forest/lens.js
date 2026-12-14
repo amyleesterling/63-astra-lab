@@ -1,0 +1,196 @@
+// The two orthographic views use the same coordinates and the same clock.
+// Distances on the scale bars refer to the projection plane. Branch diameters
+// and moving light are exaggerated in both views.
+(()=>{
+'use strict'
+const dialog=$('lens'),cell=$('cellView'),c=cell.getContext('2d')
+const stages=['dendrites','soma','axon'],swc=[496001063,500961609,491119550]
+let item,angle=0,time=0,playing=false,frameID=0,last=0,dragStart,stage=-1
+const full=6.6,progress=$('progress')
+function turnTo(i){
+ const n=cells[i].map(([x,y,z,r,parent,d,type])=>({x:x*.01,y:y*.01,z:z*.01,r:r*.001,parent,path:d*.1,type}))
+ const reach=prepareSignal(n)
+ for(const a of n)a.children=0
+ for(let j=1;j<n.length;j++)n[n[j].parent].children++
+ item={i,n,reach,top:max(...n.map(a=>a.y)),bottom:min(...n.map(a=>a.y)),radius:max(...n.map(a=>hypot(a.x,a.z)))}
+ angle=.06;time=0;stage=-1;last=0
+ $('sample').value=String(i)
+ $('specimenLink').href='https://api.brain-map.org/api/v2/well_known_file_download/'+swc[i]
+ $('specimenLink').title='Download Allen SWC '+specimens[i]
+}
+function paint(){
+ const w=cell.clientWidth,h=cell.clientHeight
+ if(!w||!h)return
+ const d=min(devicePixelRatio||1,2.2)
+ if(cell.width!==round(w*d)||cell.height!==round(h*d)){
+  cell.width=round(w*d);cell.height=round(h*d)
+ }
+ c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h)
+ const tight=h<220
+ const {n,top,bottom,radius,reach}=item
+ const mid=(top+bottom)*.5,xa=w*.2375,xb=w*.747,cy=h*.5
+ const rad=min(w*.234,h*.42,h*.5-(tight?2:25)),s=min((h-(tight?12:52))/(top-bottom),w*.44/(radius*2))
+ const ends=n.at(-1),sy=ends.y*.408,s2=rad/max(-sy+n[0].r*3,(sy-ends.y)*1.18)
+ const cs=cos(angle),sn=sin(angle)
+ for(const a of n){a.u=a.x*cs-a.z*sn;a.v=a.z*cs+a.x*sn}
+ c.lineCap='round';c.lineJoin='round'
+ function dot(x,y,r,col){c.beginPath();c.arc(x,y,r,0,2*PI);c.fillStyle=col;c.fill()}
+ function sprite(tex,x,y,r,alpha=1){
+  c.globalAlpha=alpha;c.drawImage(tex,x-r,y-r,2*r,2*r);c.globalAlpha=1
+ }
+ function ring(x,y,r,col){c.beginPath();c.arc(x,y,r,0,2*PI);c.strokeStyle=col;c.lineWidth=1;c.stroke()}
+ function rule(x,y,X,Y,col,line=1){
+  c.strokeStyle=col;c.lineWidth=line;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()
+ }
+ function caption(str,x,y,col='#d2edff',align='center'){
+  c.font='14px Body,sans-serif'; c.fillStyle=col;c.textAlign=align;c.textBaseline='middle'
+  c.fillText(str,x,y)
+ }
+ // A halo around the area shown under the magnifier.
+ const r=rad*s/s2,focusY=cy+(mid-sy)*s
+ c.setLineDash([2,4]);ring(xa,focusY,r,'#9dedeaaf')
+ c.beginPath();c.moveTo(xa+r,focusY);c.bezierCurveTo(xa+r+min(72,w*.13),focusY,xb-rad-w*.06,cy,xb-rad,cy)
+ c.strokeStyle='#b9ffff91';c.stroke();c.setLineDash([])
+ dot(xb,cy,rad,'#061127bf')
+ const g=c.createRadialGradient(xb,cy,0,xb,cy,rad)
+ g.addColorStop(0,'#30649c3d');g.addColorStop(.8,'#1444761b');g.addColorStop(1,'#4caefa33')
+ dot(xb,cy,rad,g)
+ function view(ox,oy,sc,close){
+  const base=close?.95:.51
+  c.save()
+  if(close){c.beginPath();c.arc(xb,cy,rad,0,2*PI);c.clip()}
+  for(const a of n){
+   a.px=ox+a.u*sc;a.py=oy-a.y*sc
+   a.visible=!close||hypot(a.px-xb,a.py-cy)<rad+sc*18
+  }
+  c.globalCompositeOperation='lighter'
+  // Depth shading and tiny branch-point lights let the tree turn in the hand.
+  for(let j=1;j<n.length;j++){
+   const a=n[j],p=n[a.parent]
+   if(!a.visible&&!p.visible||a.type===2)continue
+   const color=a.type===3?ink[3]:ink[0],depth=clamp(.66+.0023*a.v,.34,.97)
+   const width=clamp(a.r*sc*(close?2:2.4),base,close?10:3)
+   c.globalAlpha=.15*depth;rule(p.px,p.py,a.px,a.py,color.dark,width*4.2)
+   c.globalAlpha=depth;rule(p.px,p.py,a.px,a.py,color.bright,width)
+   if(a.children!==1)sprite(color.core,a.px,a.py,close?9:4.2,.53)
+  }
+  for(const a of n)if(a.type===2){
+   const p=n[a.parent],width=clamp(a.r*sc*2,close?2.15:1.48,7)
+   c.globalAlpha=.09;rule(p.px,p.py,a.px,a.py,AMBER.dark,width*2.7)
+   c.globalAlpha=.64;rule(p.px,p.py,a.px,a.py,AMBER.dark,width)
+  }
+  const belly=flare(time),sz=clamp(n[0].r*sc,close?7:3.5,rad*.5)
+  sprite(ink[1].core,ox,oy,sz*4.3,.5)
+  sprite(ink[0].soma,ox,oy,sz,1)
+  sprite(AMBER.core,ox,oy,sz*4.6,belly*.84)
+  sprite(AMBER.star,ox,oy,sz*2.3,belly)
+  for(let j=1;j<n.length;j++){
+   const a=n[j],p=n[a.parent]
+   if((!a.visible&&!p.visible)||time<a.start||time-a.stop>.4)continue
+   const along=front(a,time),ax=a.type===2,tint=ax?AMBER:MINT
+   const x=mix(p.px,a.px,along),y=mix(p.py,a.py,along),b=ax?p:a
+   const active=onSegment(a,time)
+   c.globalAlpha=active?1:max(0,1-(time-a.stop)/.4)**2
+   rule(b.px,b.py,x,y,tint.white,ax?3.25:close?2.5:1.65)
+   if(active){
+    sprite(tint.core,x,y,ax?39:close?18:12)
+    sprite(tint.star,x,y,ax?18:7,.84)
+   }
+  }
+  c.restore()
+ }
+ view(xa,cy+mid*s,s,false)
+ view(xb,cy+sy*s2,s2,true)
+ ring(xb,cy,rad,'#b4deff85')
+ // Tick marks make the outline of the lens read as a physical instrument.
+ for(let j=0;j<120;j++){
+  const a=j*PI/60,k=j%5===0?6:2.5,x=cos(a),y=sin(a)
+  rule(xb+x*(rad-k),cy+y*(rad-k),xb+x*rad,cy+y*rad,'#acddff60',.9)
+ }
+ function scaleBar(x,y,sc,microns){
+  const width=microns*sc
+  rule(x-width/2,y,x+width/2,y,'#cde6f6',1.6)
+  for(const sign of [-1,1])rule(x+sign*width/2,y-3,x+sign*width/2,y+3,'#cde6f6')
+  caption(microns+' µm',x,y+14)
+ }
+ if(!tight){
+  const space=cy-rad,sh=space>69
+  caption('Whole cell',xa,Math.max(10,cy-(top-bottom)*.5*s-24))
+  caption('Soma and axon',xb,sh?space-30:10)
+  scaleBar(xa,Math.min(h-21,cy+(top-bottom)*.5*s+18),s,100)
+  scaleBar(xb,sh?cy+rad+19:h-21,s2,[50,20,10,5,2,1].find(q=>q*s2<rad*1.02)||1)
+  if(space>102){
+   caption((s2/s).toFixed(1)+'× detail',xb,space-54,'#a4f2f0')
+   caption(reach[2].toFixed(1)+' µm traced',xb,cy+rad+61,'#ffe19f')
+  }
+ }
+ const pos=time<arrival?0:time<departure?1:2
+ if(pos!==stage){
+  stage=pos
+  stages.forEach((id,k)=>$(id).setAttribute('aria-pressed',k===stage))
+  $('explain').textContent=[
+   'Watch the crown and the side branches. Changes in voltage spread inward along both sets of dendrites toward the cell body.',
+   'At the soma, the cell body, the incoming signals combine. Some inputs make a spike more likely. Others hold it back.',
+   'Here the inputs reach threshold. A spike starts near the base of the gold axon and travels outward. The tracing ends '+reach[2].toFixed(1)+' µm from the soma along this path.'
+  ][stage]
+ }
+ progress.value=round(time*100)
+ progress.setAttribute('aria-valuetext',['Dendrites inward','At the soma','Out along the axon'][pos])
+}
+function tick(now){
+ frameID=0
+ if(!playing||!dialog.open)return
+ const before=time
+ time=(time+min(.15,(now-(last||now))*.001)*.58)%full;last=now
+ notePass(item,before,time,.8)
+ paint();frameID=requestAnimationFrame(tick)
+}
+function play(on){
+ playing=on;last=0
+ const name=on?'Pause signal':'Play signal'
+ $('go').setAttribute('aria-label',name);$('go').title=name
+ $('go').querySelector('path').setAttribute('d',on?'M7 5V19 M17 5V19':'M6 4L18 12L6 20Z')
+ cancelAnimationFrame(frameID);if(on)frameID=requestAnimationFrame(tick)
+}
+function seek(t){
+ play(false);time=t;paint()
+}
+$('trace').onclick=()=>{
+ const tree=ride?.tree||recent||trees[0]
+ turnTo(tree.i);keys.clear();walk=false;look=null
+ dialog.showModal();paint();play(!lowMotion)
+ if(playing)notePass(item,-1,0,.72)
+}
+$('leaveLens').onclick=()=>dialog.close()
+dialog.addEventListener('close',()=>{
+ play(false);needFrame=true
+ if(location.hash==='#signal')history.replaceState(null,'',location.pathname+location.search)
+})
+$('go').onclick=()=>play(!playing)
+$('rewind').onclick=()=>{time=0;play(true);paint();notePass(item,-1,0,.7)}
+$('sample').onchange=()=>{turnTo(+$('sample').value);paint()}
+progress.oninput=()=>seek(+progress.value/100)
+stages.forEach((id,i)=>$(id).onclick=()=>seek([2.65,4.24,5.28][i]))
+cell.onpointerdown=e=>{
+ if(e.button!==0||dragStart)return
+ cell.setPointerCapture(e.pointerId);dragStart={x:e.clientX,angle,id:e.pointerId}
+}
+cell.onpointermove=e=>{
+ if(dragStart?.id!==e.pointerId)return
+ angle=dragStart.angle+(e.clientX-dragStart.x)*.015;paint()
+}
+cell.onlostpointercapture=()=>dragStart=null
+cell.onkeydown=e=>{
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  e.preventDefault();angle+=e.key==='ArrowRight'?.16:-.16;paint()
+ }
+}
+new ResizeObserver(()=>{if(dialog.open)paint()}).observe(cell)
+function handleLink(){
+ if(location.hash==='#signal'&&!dialog.open)$('trace').onclick()
+}
+if(typeof location!=='undefined'){
+ window.addEventListener('hashchange',handleLink)
+ handleLink()
+}
+})()

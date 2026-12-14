@@ -13,8 +13,25 @@ const species=[
 ['Swallowtail','Taste with your feet','Tap each leaf to find a good nursery for a caterpillar.','Citrus! This swallowtail has found a nursery.','A female Asian swallowtail drums her front feet on leaves. Taste receptors there pick up a mixture of chemicals that can tell her the plant is suitable for her eggs.','Only the citrus leaf here has the right combination. The bright dots stand for chemicals.','6704861','#ffa9d2'],
 ['Dragonfly','Meet me up ahead','Tap a little ahead of the darting light to meet it in flight.','An interception! Try a different place along the path.','Dragonflies can steer to meet a moving insect in midair. Sensory neurons carry information about the direction of a small moving target to the flight system.','The dotted arc reveals the target’s path for this game. The dragonfly is playing tag with a light.','3545807','#adf6ff']
 ];
+// Each human exercise isolates a clue or removes a visual translation.
+// None of these scenes is a reconstruction of a creature's subjective view.
+const comparisons=[
+['A yellow invitation','Touch a flower. Switch to Animal clues to uncover the pattern on that very bloom.','Your lens filters most ultraviolet light. Look for the landing guide in Animal clues.','Your eye’s cornea and lens absorb most ultraviolet light before it can reach the retina. The yellow flowers are a drawing in visible colors. Switch back to see a violet code for ultraviolet contrast.','sight','https://pmc.ncbi.nlm.nih.gov/articles/PMC4763141/'],
+['How far is the shore?','Turn on sound. Tap low for a nearby bank or high for a distant one. Listen for the echo.','Double the distance and the echo takes twice as long. Try a new height.','People can learn to judge distance by listening to echoes. Here an invented bank is 20 to 170 meters away. The second chime waits for a round trip at about 343 meters per second in air. The rings mark departure and return. In Animal clues the much shorter delays are stretched out.','hearing','https://pmc.ncbi.nlm.nih.gov/articles/PMC3441954/'],
+['A fingertip on a string','Pluck the web. Watch the silk wobble. Which leg is closest?','Your fingertips can feel a vibrating string. Switch to Animal clues to follow the signal.','When a string shakes against a fingertip, it moves the skin. Several kinds of touch receptor respond. Pacinian corpuscles are especially sensitive to brisk vibration. Here you see the shake and can turn on sound to hear a musical cue.','touch','https://www.ncbi.nlm.nih.gov/books/NBK542288/'],
+['A pebble in plain sight','Drag the pebble close to the fish. Can you tell what changed in the water?','Your eyes can track the stone. Switch to Animal clues to reveal the electric field.','Here the moving stone reflects visible light. Photoreceptors at the back of your eyes turn that light into signals. The curved lines in Animal clues give the invisible electric field a visible shape.','sight','https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work'],
+['A landmark in the sky','Tap the side with the moon to turn the robin toward it. Now try the other side.','A familiar landmark can help you get your bearings. How does the robin navigate?','We can recognize landmarks and use them to choose a direction. Here you use a fixed moon as your landmark for a moment. Animal clues replaces your steering with a demonstration of the bird’s response to magnetic inclination.','sight','https://pmc.ncbi.nlm.nih.gov/articles/PMC3866451/'],
+['The shape in the reeds','Find the little mouse by its silhouette. Drag to search with a beam of visible light.','You found the mouse by sight. Switch to Animal clues to compare its heat signature.','Your skin can sense a change in temperature. Try resting one hand on your cheek. Ordinary vision gives you the outline of a mouse, while a heat map requires a different detector. The torch here brightens the visible scene.','cold','https://www.ncbi.nlm.nih.gov/books/NBK390/'],
+['Where is the perfume?','Try to find the scented bloom by looks alone. Touch one to make a guess.','Odor molecules reach receptors inside your nose. Switch to Animal clues to see their trail.','An airborne molecule can reach a sensory neuron high in your nose. Many different receptors help us distinguish odors. There’s no actual perfume coming from the screen. The drifting specks in Animal clues make the invisible plume visible.','smell','https://health.nih.gov/health-topics-a-z/smell-and-taste-disorders'],
+['Read the drifting specks','Drag the stone and watch the tiny specks. Where does the current bend?','You could also feel the push of water on your hand. Look for the trout’s sensors in Animal clues.','You can watch particles move with the water or feel water deform the skin of a submerged hand. Here the drifting flecks give the current away. The trout has specialized sensors distributed along its body.','touch','https://www.ncbi.nlm.nih.gov/books/NBK541068/'],
+['A swimmer’s eyes','Tap below the surface to dip your eyes underwater. Tap above to bring them back into air.','Water and your cornea bend light similarly. Air inside goggles can bring the scene back into focus.','In air the front of your eye does much of the work of bending light. Underwater the difference between the two materials shrinks, and many swimmers see a blur. The soft fish represents this loss of focus. The beetle has separate fields for air and water.','sight','https://www.ncbi.nlm.nih.gov/books/NBK11079/'],
+['Your two ears','Turn on stereo sound. Tap on the left, then on the right. Where does the chime seem to come from?','Your brain compares timing and loudness at both ears. Try a tap in the middle.','A sound to one side usually reaches the nearer ear earlier and louder. Here stereo panning emphasizes the difference in level. Switch to Animal clues for a greatly slowed timing cue. Playback depends on your speakers or headphones.','hearing','https://pmc.ncbi.nlm.nih.gov/articles/PMC4172152/'],
+['A question of taste','Which leaf is citrus? Make a guess by color. Tap a leaf to see its name.','Taste cells sample dissolved chemicals. Switch to Animal clues to watch a butterfly try this with its feet.','You have taste cells in taste buds on your tongue and elsewhere in your mouth and throat. Smell contributes to flavor too. The leaf names are clues in an imaginary garden. Leave unfamiliar leaves to the butterflies.','taste','https://www.nidcd.nih.gov/sites/default/files/taste-disorders.pdf'],
+['Catch half a second','Tap where the spark will be half a second from now. Try without a guide line.','You predicted a future position from motion. Switch to Animal clues to see the path.','Catching a ball involves using motion to predict where it will go. Here you have half a second to lead the spark. Animal clues draws its path for practice. The dragonfly has no such painted path in nature.','sight','https://pmc.ncbi.nlm.nih.gov/articles/PMC12011126/']
+];
+let human=false,echoDelay=0;
 const $=id=>document.getElementById(id),screen=$('pond'),ctx=screen.getContext('2d'),scene=document.createElement('canvas'),guide=$('guide');
-let c=ctx,W,H,Y,R,D,T=0,mode=0,key='lumi.senses.v1',got=new Set(),sound=null,playing=false,touch=false,px=0,py=0,events=[],taps=0,hits=0,last=-10,flash=-10,flip=1,found=0,selection=0,flight=0,beeX=0,beeY=-.406,startX=0,startY=-.406,pinned=0;
+let c=ctx,W,H,Y,R,D,T=0,mode=0,key='lumi.senses.v1',got=new Set(),sound=null,playing=false,touch=false,px=0,py=0,events=[],taps=0,hits=0,last=-10,flash=-10,flip=1,found=0,selection=0,flight=-1,beeX=0,beeY=-.406,startX=0,startY=-.406,pinned=0;
 const {sin,cos,PI,sqrt,atan2,exp,abs,hypot,floor,min,max}=Math, tau=2*PI, clamp=(x,a=0,b=1)=>min(b,max(a,x)),mix=(a,b,f)=>a+(b-a)*f;
 let seed=33;function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
 function at(x,y,s=1,a=0){c.save();c.translate(x,y);c.scale(s,s);c.rotate(a)}
@@ -107,7 +124,7 @@ out()}
 // A single lake, seen from shore, in moonlight, or just beneath the surface.
 function fit(){
 const box=$('field').getBoundingClientRect(),m=screen.getBoundingClientRect();
-W=m.width;H=m.height;D=min(2,window.devicePixelRatio||1);Y=box.y-m.y+box.height*.508;R=min(.47*W,.49*box.height);
+W=m.width;H=m.height;D=min(2,window.devicePixelRatio||1);Y=box.y-m.y+box.height*.476;R=max(1,min(.47*W,.455*box.height));
 scene.width=screen.width=Math.round(W*D);scene.height=screen.height=Math.round(H*D);backdrop()
 }
 function backdrop(){
@@ -196,7 +213,7 @@ if(mode===0){
 for(let [index,[x,y,z]] of blooms().entries()){
 at(W/2+x*R,Y+y*R,R);path('M0 0 q-.14 .6 .2 1.52',null,'#106166',.057);
 leaf(-.02,z*.92,.48,-.98,'#2e9583');leaf(-.016,z*.8,.42,1.15,'#6fc09c');
-flower(0,0,z,hits&(1<<index),x);out()
+flower(0,0,z,!human&&(hits&(1<<index)),x);out()
 }}
 c=ctx
 }
@@ -229,7 +246,7 @@ let dt=T-last,h=T-flash,gl=species[mode][7],x=px,y=py,w=W*.54/R,dr=.025*sin(T*1.
 switch(mode){
 case 0:{
 let target=selection===-1?[0,-.42]:blooms()[selection],z=clamp(dt*1.8);
-if(dt<1.1&&selection>=0)for(let j=0;j<13;j++){
+if(!human&&dt<1.1&&selection>=0)for(let j=0;j<13;j++){
 let v=j*tau/13;sparkle(target[0]+sin(v)*dt*.7,target[1]+cos(v)*dt*.7,(1-dt/1.1)*.05,'#fffc91')
 }
 let bx=selection<0?sin(T*1.1)*.108:target[0]*(.95+.08*sin(T)),by=selection<0?-.406+dr*2:target[1]-.147+dr;
@@ -238,17 +255,22 @@ beeX=mix(startX,bx,u);beeY=mix(startY,by,u)-.177*sin(u*PI);
 halo(beeX,beeY,.52,'#ffe48a',.25);creature(0,beeX,beeY,selection<0?.407:.35,.355+.31*cos(T),T);break}
 case 1:{
 for(let [x1,y1] of moths){
-let lit=events.some(e=>(T-e.t)*1.58>=hypot(x1-e.x,y1-e.y)&&(T-e.t)*1.58<hypot(x1-e.x,y1-e.y)*2+.6);
+let lit=!human&&events.some(e=>(T-e.t)*1.58>=hypot(x1-e.x,y1-e.y)&&(T-e.t)*1.58<hypot(x1-e.x,y1-e.y)*2+.6);
 c.globalAlpha=lit?1:.41;if(lit)halo(x1,y1,.315,gl,.8);creature(6,x1,y1,.19,.96,T);outAlpha()
 }
-for(let e of events){
+if(human&&taps){
+for(const [time,col] of [[dt,'#cbfcff'],[dt-echoDelay,'#ffe594']]){
+if(time>=0&&time<.45){c.globalAlpha=1-time/.45;arc(x,y,time*.95+.04,col);outAlpha()}
+}
+}
+if(!human)for(let e of events){
 let rad=(T-e.t)*1.58;for(let j=0;j<3;j++)arc(e.x,e.y,rad-j*.045,j?'#96d7ff59':'#caedffdb');
 for(let [x1,y1] of moths){
-let d=hypot(e.x-x1,e.y-y1),phase=(rad-d)/d;
+let d=hypot(e.x-x1,e.y-y1),phase=(rad-d)/max(.0001,d);
 if(phase>0&&phase<1){let u=mix(x1,e.x,phase),v=mix(y1,e.y,phase);line(x1,y1,u,v,'#fee396b0',.005);sparkle(u,v,.049,'#ffa65e')}
 }}
 creature(1,dt<3?x:0,dt<3?y:dr,.346,0,T);
-if(dt>=3)arc(0,dr,.36+.17*(1+sin(T*2)),'#aff7ff89');break}
+if(!human&&dt>=3)arc(0,dr,.36+.17*(1+sin(T*2)),'#aff7ff89');break}
 case 2:{
 let n=19,turn=j=>j*tau/n+.19,pt=(j,r)=>[r*cos(turn(j)),r*sin(turn(j))];
 for(let j=0;j<n;j++){let [u,v]=pt(j,2.6);line(0,0,u,v,'#cdfffab8',.006)}
@@ -261,8 +283,8 @@ for(let e of events){
 let j=Math.round((atan2(e.y,e.x)-.19)*n/tau),r=min(1,hypot(e.x,e.y)),k=T-e.t;
 if(k<1.65){
 c.globalAlpha=1-k/1.65;let [ox,oy]=pt(j,r);
-vectorPath(v=>{let [u,z]=pt(j,v*r);return [u+.019*sin(28*v+23*k)*sin(PI*v),z]},42,'#ffef9d',.013);
-sparkle(ox,oy,.055,gl);sparkle(...pt(j,r*max(0,1-k*1.7)),.086,'#fffcb8');outAlpha()
+vectorPath(v=>{let [u,z]=pt(j,v*r);return [u+.019*sin(28*v+23*k)*sin(PI*v),z]},42,human?'#f9ffff':'#ffef9d',.013);
+if(!human){sparkle(ox,oy,.055,gl);sparkle(...pt(j,r*max(0,1-k*1.7)),.086,'#fffcb8')}outAlpha()
 }}
 creature(2,0,0,.296,dt<2?atan2(y,x)+PI*.5:0,T);break}
 case 3:case 7:{
@@ -270,18 +292,19 @@ if(!taps){x=.51*cos(.7*T);y=-.411+.093*sin(T)}
 let electric=mode===3;
 function distort(px,py){let dx=px-x,dy=py-y,r=sqrt(dx*dx+dy*dy)+.001,f=(electric?.208:.165)*exp(-5*r*r)/r;return [px+dx*f,py+dy*f]}
 for(let j=-10;j<=10;j++){
-if(electric&&j===0)continue;
+if(electric&&(human||j===0))continue;
 let a=abs(j),r=j*.108;
 let fn=v=>electric?distort(cos(v*PI)*(.48+.052*a),sin(v*PI)*r):distort(-w+2*w*v,r+.034*sin(v*w*11+T*2+j*.197));
-vectorPath(fn,electric?70:128,electric?'#6efff5af':'#a5ddff9e',.0054);
-let u=(T*.287+a*.8)%1;sparkle(...fn(u),.029,gl)
+if(!human)vectorPath(fn,electric?70:128,electric?'#6efff5af':'#a5ddff9e',.0054);
+let u=(T*.287+a*.8)%1;if(!human)sparkle(...fn(u),.029,gl);else for(let k=0;k<5;k++)dot(...fn((u+k*.2+j*.013+1)%1),.008,'#e1fffdc4')
 }
-if(electric)halo(0,0,.811,'#3effef',.245);
+if(!human&&electric)halo(0,0,.811,'#3effef',.245);
 creature(mode,0,dr,.785,0,T);
-if(!electric)for(let j=0;j<18;j++){let l=-.467+j*.054;let p=exp(-6*((x-l)**2+y*y));dot(l,dr+.042,.015,'#e5ffff');if(p>.1)halo(l,dr+.039,.11,'#fff58b',p)}
+if(!human&&!electric)for(let j=0;j<18;j++){let l=-.467+j*.054;let p=exp(-6*((x-l)**2+y*y));dot(l,dr+.042,.015,'#e5ffff');if(p>.1)halo(l,dr+.039,.11,'#fff58b',p)}
 halo(x,y,.281,'#bffff7',.36);oval(x,y,.143,.139,grad(x-.11,y-.127,x+.105,y+.123,'#dcfdec','#4b899b','#14344f'),.48);oval(x-.028,y-.062,.058,.027,'#f6fbfa77',-.42);ring(x,y,.186,'#b5fffdad',.006);break}
 case 4:{
 const sign=flip;
+if(human){at(0,dr,.6);c.scale(-sign,1);creature(4,0,0,1);out();break}
 for(let j=-6;j<=6;j++){
 let slope=sign*.381,fn=t=>[mix(-w,w,t),j*.184+mix(-w,w,t)*slope];
 vectorPath(fn,2,'#a8fce071',.004);sparkle(...fn((T*.14+(j+6)*.087)%1),.025,gl)
@@ -293,48 +316,60 @@ case 5:{
 let x1=-.411,y1=.141,r=taps?.437:.315;
 if(!taps){x=.433;y=-.271+dr}
 mouse(x1,y1,.426,false);creature(5,.57,.262,.39,0,T);
-c.save();c.beginPath();c.arc(x,y,r,0,tau);c.clip();rect(x-r,y-r,2*r,2*r,'#340d67ad');mouse(x1,y1,.426,true);out();
+c.save();c.beginPath();c.arc(x,y,r,0,tau);c.clip();
+if(human){halo(x,y,r,'#fffde6',.36);mouse(x1,y1,.426,false)}
+else{rect(x-r,y-r,2*r,2*r,'#340d67ad');mouse(x1,y1,.426,true)}out();
 ring(x,y,r,'#ffc0a9',.01);for(let k=0;k<4;k++)line(x+r*.95*cos(k*PI/2),y+r*.95*sin(k*PI/2),x+r*1.066*cos(k*PI/2),y+r*1.066*sin(k*PI/2),gl,.012);break}
 case 6:{
 const source=[-.58,.31],fn=p=>[source[0]+p*1.51,source[1]-.68*p+.145*sin(p*9+T*.65)];
 for(let [x1,y1] of [source,[.715,.475],[-.277,-.525]]){
 at(x1,y1,.334);path('M0 0 Q0 2 .7 4',null,'#367b64',.095);flower(0,0,.89);out()
 }
-seed=32;for(let i=0;i<133;i++){let u=(T*.24+rand())%1,[x1,y1]=fn(u);sparkle(x1,y1+(.05+.33*u)*(rand()-.5),.015+.014*rand(),'#ffdb69')}
-let travel=found?clamp(1-(T-flight)/2.16,.027,.941):.771+.11*sin(T*1.5),[mx,my]=fn(travel);
+seed=32;if(!human)for(let i=0;i<133;i++){let u=(T*.24+rand())%1,[x1,y1]=fn(u);sparkle(x1,y1+(.05+.33*u)*(rand()-.5),.015+.014*rand(),'#ffdb69')}
+let travel=flight>=0?clamp(1-(T-flight)/2.16,.027,.941):.771+.11*sin(T*1.5),[mx,my]=fn(travel);
 creature(6,mx,my+dr,.312,-1.76,T);break}
 case 8:{
 let y1=.482;line(-w,0,w,0,'#c6fffe',.012);
 for(let k=0;k<2;k++){
-let f=!!(hits&(1<<k));c.globalAlpha=f?1:.48;
+let f=!human&&!!(hits&(1<<k));c.globalAlpha=human?(taps&&(y>=0)===(k===1)?1:.58):f?1:.48;
 if(f){halo(0,k?y1:-y1,.55,gl,.435);ring(0,k?y1:-y1,.369,'#c0fffbbb',.009,.309)}
-creature(k?7:11,.11*sin(T),k?y1:-y1,.392,k?0:1.18,T);outAlpha()
+if(human&&taps&&y>=0&&k){
+// A small set of shifted copies also works in browsers without canvas filters.
+c.globalAlpha=.092;
+for(let j=0;j<11;j++){let d=.021*sqrt(j);creature(7,.11*sin(T)+d*sin(j*2.4),y1+d*cos(j*2.4),.392,0,T)}
+}else creature(k?7:11,.11*sin(T),k?y1:-y1,.392,k?0:1.18,T);outAlpha()
 }
 creature(8,0,0,.212);break}
 case 9:{
 creature(9,0,-.158,.65,0,T);
-for(let j of [-1,1]){let r=.319*j,d=hypot(x-r,y+.146),f=dt>=d/1.5&&dt<d/1.5+.581;
+if(!human)for(let j of [-1,1]){let r=.319*j,d=hypot(x-r,y+.146),f=dt>=d/1.5&&dt<d/1.5+.581;
 dot(r,-.146,.039,f?gl:'#915f42');if(f)halo(r,-.146,.246,gl,.86)
 }
-if(dt<2.55){mouse(x,y,.238,false);for(let j=0;j<3;j++)arc(x,y,1.5*dt-j*.041,j?'#fff5a543':'#fffed5')}else mouse(-.575,.427,.204,false);break}
+if(dt<2.55){mouse(x,y,.238,false);if(!human)for(let j=0;j<3;j++)arc(x,y,1.5*dt-j*.041,j?'#fff5a543':'#fffed5')}else mouse(-.575,.427,.204,false);break}
 case 10:{
 for(let j=0;j<3;j++){let [lx,ly]=leaves[j];at(lx,ly,1);line(0,.211,0,1.23,'#356252',.039);leaf(0,.427,.89,(j-1)*.136,['#4f9e92','#5aad56','#82c56a'][j]);
-if(hits&(1<<j)){for(let l=0;l<j+2;l++)dot(.082*sin(l*2),-.125+l*.114,.037,j===1?'#fffe8e':'#9efff5');if(j===1)star(.161,-.263,.073,'#fffab3')}
+if(!human&&(hits&(1<<j))){for(let l=0;l<j+2;l++)dot(.082*sin(l*2),-.125+l*.114,.037,j===1?'#fffe8e':'#9efff5');if(j===1)star(.161,-.263,.073,'#fffab3')}
 out()}
 let [bx,by]=taps?leaves[selection]:[0,-.355];creature(10,bx,by-.126+dr,.349,.104*cos(T*1.5),T);break}
 case 11:{
-for(let i=0;i<96;i++){let [u,v]=dart(i*2*PI/1.22/96);dot(u,v,.008,'#bdfdf87e')}
+if(!human)for(let i=0;i<96;i++){let [u,v]=dart(i*2*PI/1.22/96);dot(u,v,.008,'#bdfdf87e')}
 let [mx,my]=dart(T);sparkle(mx,my,.113,'#ffed72');dot(mx,my,.039,'white');
 let u=clamp(dt/.5),dx=-.513,dy=.34+dr;if(dt<1.43){let q=dt<.5?u:1-clamp((dt-.67)/.76);dx=mix(dx,x,q);dy=mix(dy,y,q);ring(x,y,.101,'#ffe388',.009)}
 creature(11,dx,dy,.303,atan2(my-dy,mx-dx)+PI*.5,T);break}
 }
-if(h<.92){
+if(h<.92&&!human){
 for(let i=0;i<24;i++){let a=i*tau/24;sparkle((.44+h*.62)*cos(a),(.44+h*.62)*sin(a),.052*(1-h),gl)}
 }
 out()
 }
 function outAlpha(){c.globalAlpha=1}
 
+// Cancel queued echoes when changing species, muting, or leaving a comparison.
+const queued=new Set();
+function quiet(){
+for(const oscillator of queued){try{oscillator.stop()}catch{}}
+queued.clear()
+}
 let temporary=false,read='',gentle=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 try{got=new Set(JSON.parse(localStorage.getItem(key)||'[]').filter(i=>Number.isInteger(i)&&i>=0&&i<12))}catch{temporary=true}
 function tone(f=440,d=.32,wait=0,pan=0,vol=.043){
@@ -342,13 +377,13 @@ if(!sound||!playing||sound.state!=='running')return;
 let a=sound.currentTime+wait,s=sound.createOscillator(),env=sound.createGain();s.frequency.value=f;
 env.gain.setValueAtTime(.0001,a);env.gain.exponentialRampToValueAtTime(vol,a+.014);env.gain.exponentialRampToValueAtTime(.0001,a+d);s.connect(env);
 if(sound.createStereoPanner){let p=sound.createStereoPanner();p.pan.value=clamp(pan,-1,1);env.connect(p);p.connect(sound.destination)}else env.connect(sound.destination);
-s.start(a);s.stop(a+d+.04)
+queued.add(s);s.onended=()=>queued.delete(s);s.start(a);s.stop(a+d+.04)
 }
 $('sound').onclick=async()=>{
 try{if(!sound)sound=new (window.AudioContext||window.webkitAudioContext)();playing=!playing;
-if(playing){await sound.resume();tone(523,.4);tone(784,.45,.132)}else await sound.suspend();
+if(playing){await sound.resume();tone(523,.4);tone(784,.45,.132)}else{quiet();await sound.suspend()}
 $('waves').setAttribute('d',playing?'M16 9q3 3 0 6m3-9q6 6 0 12':'m16 10 5 5m0-5-5 5');$('sound').setAttribute('aria-pressed',playing)
-}catch{$('readout').textContent='Sound unavailable on this device'}
+}catch{playing=false;$('sound').setAttribute('aria-pressed','false');$('readout').textContent='Sound unavailable on this device'}
 };
 function portrait(id){
 let a=document.createElement('canvas');a.width=a.height=168;c=a.getContext('2d');c.translate(84,84);c.lineCap='round';creature(id,0,0,[0,2,5,8,9].includes(id)?91:78,0,0);c=ctx;return a
@@ -358,17 +393,41 @@ $('score').textContent=got.size===12?'All senses explored':got.size+' of 12 expl
 [...$('tray').children].forEach((el,j)=>{el.classList.toggle('done',got.has(j));el.setAttribute('aria-pressed',mode===j)})
 }
 function pick(i){
-mode=(i+12)%12;px=py=0;taps=0;hits=0;last=flash=-10;found=0;selection=-1;flip=1;events=[];touch=false;
-let [name,title,instruction]=species[mode];
-$('animal').textContent=name;$('ability').textContent=title;$('task').textContent=instruction;$('readout').textContent='';document.body.style.setProperty('--accent',species[mode][7]);mark();
+mode=(i+12)%12;px=py=0;taps=0;hits=0;last=flash=-10;found=0;selection=-1;flip=1;events=[];touch=false;flight=-1;
+document.body.style.setProperty('--accent',species[mode][7]);mark();
+document.title=species[mode][0]+' · The Animal Pond · Lumi’s Laboratory';
+quiet();
+renderLabels();
+if(location.hash!=='#'+mode){try{history.replaceState(null,'','#'+mode)}catch{}}
 let el=$('tray').children[mode],rail=el.parentNode.parentNode;
 rail.scrollTo({left:el.offsetLeft-(rail.clientWidth-el.clientWidth)/2,behavior:gentle?'instant':'smooth'});fit();frame();
 }
+function renderLabels(){
+const [name,title,instruction]=species[mode], [ours,tryThis,result,fact,sense]=comparisons[mode];
+$('animal').textContent=name;
+$('ability').textContent=human?ours:title;
+$('task').textContent=human?tryThis:instruction;
+$('readout').textContent='';
+document.body.classList.toggle('compareHuman',human);
+$('human').setAttribute('aria-pressed',String(human));
+$('borrow').setAttribute('aria-pressed',String(!human));
+$('cellLink').href=$('humanModel').href='index.html#'+sense;
+$('cellLink').textContent='Explore '+({cold:'temperature',sight:'vision'}[sense]||sense);
+}
+function switchLens(next){
+if(next===human)return;
+human=next;quiet();events=[];touch=false;last=flash=-10;
+renderLabels();fit();frame()
+}
+$('human').onclick=()=>switchLens(true);
+$('borrow').onclick=()=>switchLens(false);
 species.forEach(([name,title],id)=>{
 let b=document.createElement('button');b.title=name+' · '+title;b.setAttribute('aria-label',b.title);b.style.setProperty('--glow',species[id][7]);b.append(portrait(id));b.onclick=()=>{pick(id);tone(330*2**(id/12))};$('tray').append(b)
 });
 function fieldGuide(){
 let [name,title,task,result,science,model,paper]=species[mode];
+$('humanFact').textContent=comparisons[mode][3];$('humanPaper').href=comparisons[mode][5];
+$('humanModel').textContent=$('cellLink').textContent+' in the human gallery';
 $('species').textContent=name;$('fact').textContent=science;$('model').textContent=model;
 $('paper').href=paper[0]==='p'?'https://pubmed.ncbi.nlm.nih.gov/'+paper.slice(1)+'/':'https://pmc.ncbi.nlm.nih.gov/articles/PMC'+paper+'/';
 $('list').replaceChildren();species.forEach(([n,a],id)=>{
@@ -379,24 +438,84 @@ b.onclick=()=>{guide.close();pick(id);screen.focus({preventScroll:true})};$('lis
 if(temporary)$('saved').textContent='Discoveries last for this visit only. Use the left and right keys to switch creatures and Enter to try an interaction.';
 guide.showModal();guide.scrollTop=0
 }
-$('notes').onclick=fieldGuide;$('close').onclick=()=>guide.close();
+$('details').onclick=$('notes').onclick=fieldGuide;$('close').onclick=()=>guide.close();
 guide.addEventListener('click',e=>{if(e.target===guide){let b=guide.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)guide.close()}});
 function nearest(arr,x,y){let best=Infinity,i=0;arr.forEach(([u,v],j)=>{let d=hypot(x-u,y-v);if(d<best){best=d;i=j}});return [i,best]}
+function humanTurn(x,y,moving,repeat){
+const [name,instruction,result]=comparisons[mode];
+let hint=result,label='',freq=385,pan=x*.74,ok=true;
+switch(mode){
+case 0:
+label='Visible light · '+['Left bloom','Right bloom','Lower bloom'][selection];
+freq=440*2**([0,4,7][selection]/12);break
+case 1:{
+// The virtual bank is 20 to 170 m away. Atmospheric conditions are fixed.
+quiet();const distance=Math.round(20+150*(.82-y)/1.64);
+echoDelay=2*distance/343;
+label=distance+' m to bank · '+Math.round(1000*echoDelay)+' ms round trip';
+freq=784;pan=0;tone(freq,.17,echoDelay,0,.026);break}
+case 2:
+events.push({x,y,t:T});freq=196*2**(Math.floor((atan2(y,x)+PI)*19/tau)/12);
+label='Vibration · '+(x<0?'left':'right');break
+case 3:label=hypot(x,y)>.72?'Far from the fish':'Near the fish';break
+case 4:flip=x<0?1:-1;label=x<0?'Facing away from the moon':'Facing the moon';break
+case 5:ok=hypot(x+.411,y-.141)<.48;label=ok?'Mouse in the light':'Visible light';freq=ok?740:260;break
+case 6:
+ok=hypot(x+.58,y-.31)<.38;label=ok?'The scented bloom':'No scent here';freq=ok?750:290;
+if(ok){flight=T}
+else hint='Try another bloom. Or switch to Animal clues to find the scent.'
+break
+case 7:label=y<0?'Above the trout':'Below the trout';break
+case 8:label=y<0?'Eyes in air':'Eyes underwater · blur';break
+case 9:
+label=(abs(x)<.12?'Center':x<0?'Left':'Right')+(playing?' · stereo cue':' · sound off');freq=570;pan=clamp(x*1.7,-1,1);break
+case 10:
+ok=selection===1;label=['Mint','Citrus','Willow'][selection];if(!ok)hint='Try another leaf. Which one is citrus?';freq=ok?740:305;break
+case 11:{
+const [a,b]=dart(T+.5),miss=hypot(a-x,b-y);ok=miss<.245;
+label=ok?'You caught it!':'Just missed';freq=ok?784:370;
+if(ok){px=a;py=b}else hint='Lead the spark by half a second. Try another spot on the curve.';break}
+}
+if(!ok&&hint===result)hint=instruction;
+if(!moving||repeat>.14)tone(freq,.19,0,pan);
+events=events.filter(e=>T-e.t<3.1).slice(-5);
+showResult(label,hint)
+}
+function showResult(label,hint){
+if($('readout').textContent!==label)$('readout').textContent=label;
+if($('task').textContent!==hint){
+$('task').textContent=hint;
+requestAnimationFrame(()=>{
+const bb=$('field').getBoundingClientRect(),q=screen.getBoundingClientRect();
+if(abs(Y-(bb.y-q.y+bb.height*.476))>1){fit();frame()}
+})
+}
+}
 function play(x,y,moving=false){
 if(moving&&![0,2,3,5,7,8,10].includes(mode))return;
 if(moving&&mode===2&&T-last<.12)return;
-x=clamp(x,-.9,.9);y=clamp(y,-.82,.82);let pre=selection,repeat=T-last;
+if(mode===0||mode===10||mode===5||mode===6||mode===11){
+if(abs(x)>1.08||abs(y)>1.06){
+if(!moving)showResult('Try closer to the center',human?comparisons[mode][1]:species[mode][2]);
+return
+}}
+x=clamp(x,-.96,.96);y=clamp(y,-.82,.82);let pre=selection,repeat=T-last;
 if(mode===0||mode===10){
-let [ix,d]=nearest(mode===0?blooms():leaves,x,y);if(moving&&(d>.45||ix===pre))return;
+const choices=mode===0?blooms():leaves;
+let [ix,d]=nearest(choices,x,y);
+const [u,v,r]=choices[ix];
+const outside=mode===0?d>r+.048:hypot((u-x)/.325,(v-y)/.512)>1;
+if(outside){if(!moving)showResult(mode===0?'Touch a flower':'Touch a leaf',human?comparisons[mode][1]:species[mode][2]);return}
+if(moving&&ix===pre)return;
 selection=ix;
-if(mode===0){startX=beeX;startY=beeY;hits^=1<<selection;backdrop()}else hits|=1<<selection
+if(mode===0){startX=beeX;startY=beeY;hits|=1<<selection;if(!human)backdrop()}else hits|=1<<selection
 }
-px=x;py=y;taps++;last=T;let ok=true,label='',hint=species[mode][2],freq=392,already=!!found;
+px=x;py=y;taps++;last=T;if(human){humanTurn(x,y,moving,repeat);return}let ok=true,label='',hint=species[mode][2],freq=392,already=!!found;
 switch(mode){
-case 0:freq=440*2**([0,4,7][selection]/12);label=(hits&(1<<selection))?'Hidden pattern revealed':'Visible light';break;
+case 0:freq=440*2**([0,4,7][selection]/12);label=hits===7?'All three landing guides revealed':'Hidden pattern revealed';break;
 case 1:{
-events.push({x,y,t:T});freq=988;
-let distances=moths.map(([u,v])=>hypot(x-u,y-v));label='Echoes return in order of distance';
+quiet();events=[{x,y,t:T}];freq=988;
+let distances=moths.map(([u,v])=>hypot(x-u,y-v));label='First echo from the '+['left','top','right','bottom'][distances.indexOf(min(...distances))]+' moth';
 distances.forEach((d,i)=>tone(587*2**(i/12),.23,2*d/1.58,moths[i][0]));break}
 case 2:events.push({x,y,t:T});freq=196*2**(Math.floor((atan2(y,x)+PI)*19/tau)/12);break;
 case 3:freq=220+530*exp(-2*(x*x+y*y));label=hypot(x,y)>.72?'Small disturbance':'Stronger disturbance';break;
@@ -406,7 +525,7 @@ case 6:ok=hypot(x+.58,y-.31)<.38;label=ok?'Scent source found':'Try the bloom on
 case 7:label=y>0?'Below the fish':'Above the fish';freq=260+55*y;break;
 case 8:hits|=y<0?1:2;ok=hits===3;label=y<0?'In the air':'Underwater';hint=y<0?'Now touch below the waterline.':'Now touch above the waterline.';freq=y<0?880:330;break;
 case 9:{
-let a=hypot(x+.319,y+.146),b=hypot(x-.319,y+.146);
+quiet();let a=hypot(x+.319,y+.146),b=hypot(x-.319,y+.146);
 label=abs(a-b)<.018?'Both ears together':a<b?'Left ear first':'Right ear first';
 tone(830,.168,a/1.5,-1);tone(830,.168,b/1.5,1);freq=247;break}
 case 10:ok=selection===1;label=['Mint · keep looking','Citrus · a match','Willow · keep looking'][selection];freq=ok?740:311;hint='Try another leaf. Does it taste like citrus?';break;
@@ -415,15 +534,16 @@ let [a,b]=dart(T+.5);ok=hypot(a-x,b-y)<.38;
 label=ok?'Flight path matched':'A little further ahead!';freq=ok?784:311;
 if(ok){px=a;py=b}break}
 }
-if(!moving||repeat>.12)tone(freq,.38,0,x*.67);
+if(mode!==9&&(!moving||repeat>.12))tone(freq,.38,0,x*.67);
 if(ok&&!already){
 found=1;flash=T;got.add(mode);mark();try{localStorage.setItem(key,JSON.stringify([...got]))}catch{temporary=true}
 if(mode!==1&&mode!==9){tone(freq*1.5,.42,.14);tone(freq*2,.5,.29)}
 }
 events=events.filter(e=>T-e.t<3.1).slice(-5);
-if((found&&mode!==10)||ok)hint=species[mode][3];
-if($('readout').textContent!==label)$('readout').textContent=label;
-if($('task').textContent!==hint){$('task').textContent=hint;requestAnimationFrame(()=>{let bb=$('field').getBoundingClientRect();if(abs(Y-bb.y-bb.height*.508)>1)fit()})}
+if(ok)hint=species[mode][3];
+if(mode===0&&hits===7)hint='Switch to Human clues to compare the same three blooms.';
+
+showResult(label,hint)
 }
 function pointer(e,moving=false){
 let q=screen.getBoundingClientRect();play((e.clientX-q.left-W/2)/R,(e.clientY-q.top-Y)/R,moving)
@@ -433,6 +553,7 @@ screen.addEventListener('pointermove',e=>{if(touch===e.pointerId)pointer(e,true)
 screen.addEventListener('lostpointercapture',()=>{touch=false});
 window.addEventListener('keydown',e=>{
 if(guide.open||e.altKey||e.metaKey||e.ctrlKey)return;
+if(e.key.toLowerCase()==='h'&&!e.repeat){switchLens(!human);return}
 if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pick(mode+(e.key==='ArrowRight'?1:-1));screen.focus({preventScroll:true})}
 else if(['Enter',' '].includes(e.key)&&(e.target===screen||e.target===document.body)){
 e.preventDefault();let alternate=taps%2===0,p=alternate?[-.5,.48]:[.53,-.24];if(mode===0)p=blooms()[taps%3];if(mode===5)p=[-.411,.14];if(mode===6)p=[-.58,.31];if(mode===4)p=taps%2?[-.61,-.32]:[.61,-.32];if(mode===10)p=leaves[taps%3];if(mode===11)p=dart(T+.5);play(p[0],p[1])
@@ -445,4 +566,9 @@ T+=min(delta*.001,.082);
 events=events.filter(e=>T-e.t<3.1);frame()
 }
 window.addEventListener('resize',()=>{fit();frame()});document.fonts.ready.then(()=>{fit();frame()});
-pick(0);requestAnimationFrame(update);
+function openSpecies(){
+const h=location.hash.slice(1);
+pick(/^(?:[0-9]|1[01])$/.test(h)?Number(h):0)
+}
+window.addEventListener('hashchange',openSpecies);
+openSpecies();requestAnimationFrame(update);

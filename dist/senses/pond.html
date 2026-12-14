@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06101f">
+<title>The Animal Pond · Lumi’s Laboratory</title>
+<link rel="stylesheet" href="../lab.css">
+<style>
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}body{--light:#fff4dc;--muted:#c4d6e4;--hair:#d0ffff29;color:var(--light);background:#040b15;font:16px Body,system-ui,sans-serif;color-scheme:dark;min-height:100svh}
+button,a{color:inherit;cursor:pointer;font:inherit;text-decoration:none;touch-action:manipulation}button{padding:0;border:0;background:none}
+button:focus-visible,a:focus-visible,#pond:focus-visible{outline:2px solid #a7ffff;outline-offset:3px}
+main{position:relative;isolation:isolate;display:flex;height:100dvh;min-height:520px;flex-direction:column;overflow:hidden}
+#pond{position:absolute;inset:0;width:100%;height:100%;z-index:-1;cursor:crosshair;touch-action:none;outline-offset:-4px!important}
+header{background:linear-gradient(#030913dc,transparent);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(22px + env(safe-area-inset-top)) clamp(12px,4vw,72px) 22px;gap:10px}
+header a,header aside,header button,#close{display:flex;gap:.55em;align-items:center;justify-self:start;font-size:14px}header aside{justify-self:end;gap:18px}
+header svg,#close svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+header button,header a,#close{min-height:40px;min-width:40px}
+header button:hover,header a:hover,#close:hover{color:#98f5ee}header button{justify-content:center}
+h1{font:400 clamp(21px,2.1vw,35px)/1.03 Display,Georgia,serif;letter-spacing:-.025em;text-align:center}h1 i{font-weight:400}
+#field{flex:1;pointer-events:none;position:relative}
+#readout{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:14px;padding:.35em .9em;background:#02101dcc;border:1px solid var(--hair);border-radius:16px}#readout:empty{display:none}
+footer{position:relative;background:linear-gradient(transparent,#03101e90 12%,#040e1bfa 63%);text-align:center;padding:12px 0 calc(17px + env(safe-area-inset-bottom));pointer-events:none}
+footer button,nav{pointer-events:auto}
+.kicker{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--accent,#b7ffff);font-weight:600;font-size:12px;letter-spacing:.17em;text-transform:uppercase;text-shadow:0 1px 8px #000,0 1px 20px #001}
+.kicker small{color:#d2e6f2;font-size:12px;letter-spacing:.1em;font-weight:400}.kicker span+small{border-left:1px solid #dfecfa66;padding-left:12px}
+h2,h3{font:400 clamp(30px,4vw,54px)/1.12 Display,Georgia,serif;letter-spacing:-.03em;margin:.08em 0;color:#fffaf0;text-shadow:0 2px 22px #00142d}
+#task{font-size:clamp(16px,1.35vw,20px);line-height:1.35;color:#e6f5ff;text-shadow:0 1px 5px #000;max-width:49em;padding:3px 17px 0;margin:auto;text-wrap:balance}
+nav{overflow-x:auto;scrollbar-width:none;padding:15px 0 3px}nav::-webkit-scrollbar{display:none}
+#tray{margin:auto;width:max-content;display:flex;gap:clamp(9px,1.3vw,23px);padding:0 20px}
+#tray button{position:relative;width:clamp(48px,5.5vw,79px);aspect-ratio:1;background:radial-gradient(#1b3b4b,#0d1d2a);border-radius:50%;border:1px solid #adcdd850;transition:.22s transform,.22s border-color}
+#tray button:is(:hover,[aria-pressed=true]){border-color:var(--glow);transform:translateY(-4px);box-shadow:0 0 15px color-mix(in srgb,var(--glow) 22%,transparent)}
+#tray button[aria-pressed=true]::before{position:absolute;content:"";inset:-5px;border:1px solid var(--glow);border-radius:50%;opacity:.75}
+#tray button.done:after{content:"";position:absolute;right:2%;bottom:2%;width:9px;height:9px;transform:rotate(45deg);background:var(--glow);box-shadow:0 0 10px currentColor}
+#tray canvas{width:100%;display:block;border-radius:100%}
+dialog{color:var(--light);padding:0;max-width:min(600px,95vw);max-height:88dvh;background:#0b1c2c;border:1px solid #8dbcbc5e;border-radius:24px;overflow:auto}
+dialog::backdrop{background:#000912a8;backdrop-filter:blur(5px)}
+#notebar{display:flex;position:sticky;top:0;justify-content:space-between;align-items:center;background:#0b1c2c;padding:11px 20px 9px 27px;border-bottom:1px solid var(--hair);z-index:1}
+#close{justify-content:center;border-radius:50%;background:#18344c}
+article{padding:24px 28px}article p{line-height:1.48;margin-bottom:.75em;text-wrap:pretty}article a{color:#92eee6;text-decoration:underline;text-underline-offset:4px;font-size:15px}
+h3{font-size:36px;margin-bottom:.4em}
+.sub{color:var(--muted);font-size:15px;margin:1em 0}
+#list{border-top:1px solid var(--hair);margin-top:20px}
+#list button{display:flex;text-align:left;width:100%;border-bottom:1px solid var(--hair);align-items:center;gap:15px;padding:10px 0}#list button:hover{background:#13334a}#list small{display:block;color:#b5cad9;font-size:14px}#list canvas{width:50px}#list b{margin-left:auto;font-size:12px;letter-spacing:.08em;color:#acdcd3}
+@media(max-width:810px){
+header{padding-top:calc(env(safe-area-inset-top) + 14px);padding-bottom:10px}header aside{gap:0}header button span{display:none}header a{gap:1px;font-size:13px}header a svg{width:16px}
+h1{font-size:clamp(18px,4vw,25px);max-width:250px;text-wrap:balance}
+nav{mask-image:linear-gradient(90deg,transparent,#000 5% 95%,transparent)}#tray{gap:13px}#tray button{width:53px}#task{min-height:3em}
+}
+@media(max-width:520px){h1 i{display:block}header{grid-template-columns:84px 1fr 80px;gap:0;padding-inline:7px}.kicker{font-size:11px;gap:8px;letter-spacing:.12em}.kicker small{font-size:11px}footer{padding-bottom:calc(10px + env(safe-area-inset-bottom))}h2{font-size:32px}}
+@media(max-height:620px) and (orientation:landscape){main{min-height:340px}header{padding-block:4px}footer{padding:0}#task{min-height:0;font-size:15px}h2{font-size:25px;display:inline}.kicker{display:inline-flex;vertical-align:text-top;margin-right:15px}nav{padding:8px 0}#tray button{width:38px}#tray{gap:12px}#readout{bottom:2%;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#lens{align-self:center;display:flex;gap:3px;padding:3px;border:1px solid #c4ebfa55;background:#030d1ebe;border-radius:28px;margin-top:-7px;position:relative;z-index:2}
+#lens button{color:#d9edfc;font-size:15px;min-width:123px;min-height:42px;line-height:1.1;padding:.6em 1em;border-radius:24px}
+#lens [aria-pressed=true]{color:#03152a;background:var(--accent,#91f6eb);font-weight:600}
+#lens #human[aria-pressed=true]{background:#ecf5ff}
+#extras{display:flex;align-items:center;justify-content:center;gap:24px}
+#extras button,#extras a{pointer-events:auto;font-size:15px;color:var(--accent);text-underline-offset:4px;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent),transparent 55%);min-height:40px;display:inline-flex;align-items:center}
+#extras button:hover,#extras a:hover{color:#fff}
+#lens button:focus-visible{outline-offset:1px}
+#tray{position:relative}nav{padding-top:10px;position:relative}
+#field{margin-top:10px}
+#task{max-width:50em}
+#readout{max-width:96%;white-space:normal;text-align:center;width:max-content;bottom:0;line-height:1.3}
+#animal{max-width:56%;text-wrap:balance}
+#pond{outline-offset:-6px!important}
+.compare{border-top:1px solid var(--hair);margin-top:1.2rem;padding-top:1.2rem}
+.compare h4{font:400 1.55rem Display,Georgia,serif;margin:0 0 .45rem}
+.compare a{display:inline-block;margin:0 1rem .65rem 0}
+#list button span{min-width:0}
+header a{gap:.4rem}
+#list button b{font-size:11px}
+@media(max-width:810px){
+h1 i{display:inline}
+header{grid-template-columns:84px 1fr 84px;gap:0;padding-bottom:15px}header a{font-size:14px}header img{width:21px}
+#task{min-height:2.9em}
+article{padding:1rem 1.1rem}
+#tray{gap:15px}
+#lens button{font-size:14px;min-width:116px}
+}
+@media(max-width:520px){.compareHuman #task{min-height:4.1em}.compareHuman h2{font-size:clamp(25px,7vw,32px)}h1{font-size:clamp(17px,5vw,22px)}.kicker,.kicker small{font-size:12px;letter-spacing:.08em}
+#list button{gap:10px}#list canvas{width:43px}
+#extras button,#extras a{font-size:14px}
+#readout{font-size:14px}
+}
+@media(max-height:700px){header{padding-block:calc(env(safe-area-inset-top) + 4px) 9px}#lens button{min-height:35px;padding:.38em .9em}footer{padding-top:3px}nav{padding-top:7px}#tray button{width:44px}h2{font-size:29px}#extras button,#extras a{min-height:34px}}
+@media(max-height:620px) and (orientation:landscape){h1{display:none}header{display:flex;justify-content:space-between}#lens{position:absolute;top:calc(env(safe-area-inset-top) + 5px)}#field{margin:0}#extras{position:absolute;top:-42px;width:100%;justify-content:space-between;padding-inline:12px}#readout{max-width:47%}#task{min-height:0}#extras button,#extras a{font-size:14px}h2{font-size:24px}#tray button{width:40px}#tray{gap:8px}}
+</style>
+<link rel="icon" href="../star.svg"></head>
+<body>
+<main>
+<header>
+<a href="index.html" aria-label="Museum, human senses gallery"><img src="../star.svg" width="26" height="26" alt="">Museum</a>
+<h1>The <i>Animal Pond</i></h1>
+<aside>
+<button id="sound" title="Sound" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="m16 10 5 5m0-5-5 5"/></svg></button>
+<button id="notes" aria-label="Field guide"><svg viewBox="0 0 24 24"><path d="M12 6q-4-3-10-2v15q6-1 10 2 4-3 10-2V4q-6-1-10 2zm0 0v15"/></svg><span>Field guide</span></button>
+</aside>
+</header>
+<div id="lens" role="group" aria-label="Choose a comparison">
+<button id="borrow" aria-pressed="true">Animal clues</button><button id="human" aria-keyshortcuts="H" aria-pressed="false">Human clues</button>
+</div>
+<div id="field"><div id="readout" role="status"></div></div>
+<footer><div class="kicker"><span id="animal"></span><small id="score"></small></div><h2 id="ability"></h2><p id="task" aria-live="polite"></p><p id="extras"><button id="details">How it works</button><a id="cellLink" href="index.html#sight">Human sight</a></p>
+<nav aria-label="Choose a creature"><div id="tray"></div></nav></footer>
+<canvas id="pond" tabindex="0" role="application" aria-describedby="task" aria-label="Interactive pond. Use left and right for creatures. Press Enter to try their senses. Press H to compare with humans."></canvas>
+</main>
+<dialog id="guide" aria-labelledby="species"><div id="notebar"><div class="kicker">Field guide</div><button id="close" aria-label="Close field guide"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<article><h3 id="species"></h3><p id="fact"></p><p id="model" class="sub"></p><a id="paper" target="_blank" rel="noopener">Read the research</a>
+<p class="sub">This imaginary pond brings animals from different places together. Colors, sounds and timing translate their signals into something we can explore. How the world feels to them is still their secret.</p>
+<section class="compare"><h4>What about us?</h4><p id="humanFact"></p><a id="humanPaper" target="_blank" rel="noopener">Human senses research</a><a id="humanModel" href="index.html">Visit the human gallery</a></section>
+<div id="list"></div><p class="sub" id="saved">Diamonds mark discoveries on this device. Use left and right to switch creatures, H to compare with humans and Enter to try an interaction. Discoveries count in Animal clues.</p></article></dialog>
+<script src="pond.js"></script>
+</body>
+</html>

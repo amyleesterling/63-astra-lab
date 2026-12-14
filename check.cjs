@@ -39,3 +39,178 @@ for (const line of read(baseDir+'data/sha256.txt').trim().split(/\r?\n/)){
 }
 assert.equal(read(baseDir+'data/atlas.csv').trim().split('\n').length,10001)
 require('node:child_process').execFileSync(process.execPath,[baseDir+'analysis/crosscheck.cjs','0','199999','200000','501208','511208','999999'],{stdio:'inherit'})
+
+{
+ const context={window:{}}
+ for(const file of ['labels','scotopic'])vm.runInNewContext(read('dist/senses/'+file+'.js'),context)
+ const {labels,scotopic}=context.window
+ assert.equal(scotopic.length,401)
+ assert.equal(scotopic[507-380],Math.max(...scotopic))
+ const exhibits=Object.values(labels)
+ assert.equal(exhibits.length,8)
+ assert.equal(exhibits.flatMap(e=>e.route).length,42)
+ assert(exhibits.every(e=>e.parts.length===3))
+ console.log('Human gallery verified. 24 anatomy labels, 42 pathway stops and the CIE scotopic peak at 507 nm.')
+}
+
+{
+// Retinal geometry and source attribution.
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict')
+const root='dist/senses'
+const read=f=>fs.readFileSync(path.join(root,f),'utf8')
+const plate=read('specimen-credits.html'),ctx={window:{}}
+vm.runInNewContext(read('specimens.js'),ctx)
+const expectations={NMO_87059:[38,34,572.37],NMO_53289:[19,14,72.37],NMO_53280:[52,47,53.83],NMO_110415:[41,40,99.7]}
+for(const {id,name,points,url,swc,papers,tips,branches,span} of ctx.window.specimens){
+ if(!Object.hasOwn(expectations,id))continue
+ const counts=new Uint16Array(points.length)
+ for(const [k,p] of points.entries()){
+  const [x,y,z,r,parent,kind]=p
+  assert(p.length===6&&p.every(Number.isFinite)&&r>0)
+  if(k===0){assert(x===0&&y===0&&z===0&&kind===1&&parent===-1);continue}
+  assert(parent>=0&&Number.isInteger(parent)&&parent<k&&(kind===2||kind===3))
+  counts[parent]++
+ }
+ assert.equal(counts.slice(1).filter(n=>n===0).length,tips)
+ assert.equal(counts.slice(1).filter(n=>n>1).length,branches)
+ for(let a=0;a<3;a++){
+  const v=points.slice(1).map(p=>p[a])
+  assert(Math.abs(span[a]-(Math.max(...v)-Math.min(...v)))<.0001)
+ }
+ assert.deepEqual([tips,branches,span[0]],expectations[id])
+ for(const text of [url,swc,id,name,...papers.map(a=>a[1]),tips+' traced tips',Math.round(span[0])+' µm wide'])assert(plate.includes(text),text)
+ delete expectations[id]
+}
+assert.equal(Object.keys(expectations).length,0)
+console.log('Four retinal specimens verified. Topology, projected widths, neurite spans and source links passed.')
+}
+
+{
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict')
+const root='dist/senses'
+const read=f=>fs.readFileSync(path.join(root,f),'utf8')
+const plate=read('skin-credits.html'),ctx={window:{specimens:[]}}
+vm.runInNewContext(read('skin.js'),ctx)
+const s=ctx.window.specimens[0]
+assert(s.skin&&s.id==='NMO_149567'&&s.samples===13706)
+for(const y of [s.url,s.ims,s.id,...s.papers.map(z=>z[1])])assert(plate.includes(y))
+const counts=new Uint16Array(s.points.length),g=new Uint16Array(s.points.length),roots=[],sizes=[],lengths=[]
+let f=-1
+for(const [k,p] of s.points.entries()){
+ const [x,y,z,r,parent,kind]=p
+ assert(p.length===6&&p.every(Number.isFinite)&&r>0&&kind===3)
+ assert(Number.isInteger(parent)&&parent<k&&parent>=-1)
+ if(parent===-1){f++;roots.push(k);sizes.push(0);lengths.push(0)}
+ g[k]=f;sizes[f]++
+ if(parent!==-1){
+  const q=s.points[parent];assert.equal(g[k],g[parent]);counts[k]++;counts[parent]++
+  lengths[f]+=Math.hypot(x-q[0],y-q[1],z-q[2])
+ }
+}
+assert(sizes.every(n=>n>1))
+assert.equal(roots.length,138);assert.equal(s.filaments,138)
+assert.equal(s.closures.length,14)
+for(const [i,j] of s.closures){
+ assert.equal(g[i],g[j])
+ assert.deepEqual([...s.points[i].slice(0,4)],[...s.points[j].slice(0,4)])
+ counts[j]+=counts[i];counts[i]=0
+}
+assert.equal(counts.filter(n=>n===1).length,750)
+assert.equal(counts.filter(n=>n>=3).length,488)
+assert.equal(s.ends.length,s.tips);assert.equal(s.tips,750)
+assert.equal(s.forks.length,s.branches);assert.equal(s.branches,488)
+assert(s.ends.every(j=>counts[j]===1));assert(s.forks.every(j=>counts[j]>=3))
+assert.equal(lengths.indexOf(Math.max(...lengths)),115)
+assert(Math.abs(lengths.reduce((m,x)=>m+x,0)/s.lengthUm-1)<.02)
+for(let i=0;i<3;i++){
+ const u=s.points.map(p=>p[i])
+ assert(Math.abs(Math.max(...u)-Math.min(...u)-s.span[i])<.002)
+}
+console.log('138 epidermal filaments verified, 14 loop closures retained, 750 endpoints and 488 junctions checked.')
+}
+
+{
+// Electric Forest.
+// Exercise the actual renderer clocks, compartment topology, camera and controls.
+'use strict'
+const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),assert=require('node:assert/strict')
+const dir=path.join(__dirname,fs.existsSync(path.join(__dirname,'dist/forest'))?'dist/forest':'forest')
+const html=fs.readFileSync(path.join(dir,'index.html'),'utf8')
+const sprites=[],ctx={
+ createRadialGradient:()=>({addColorStop(){}}),clearRect(){},fillRect(){},moveTo(){},lineTo(){},beginPath(){},stroke(){},fill(){},arc(){},setLineDash(){},save(){},restore(){},bezierCurveTo(){},setTransform(){},clip(){},fillText(){},
+ drawImage(img,...p){assert(p.every(Number.isFinite));sprites.push(1)},
+ putImageData(){},createImageData(w,h){return {data:new Uint8ClampedArray(w*h*4)}}
+}
+function element(){
+ const handlers={}
+ return {getContext:()=>ctx,open:false,querySelector:element,clientWidth:860,clientHeight:540,
+  setAttribute(k,v){this[k]=String(v)},addEventListener(k,v){handlers[k]=v},showModal(){this.open=true},close(){this.open=false;handlers.close?.()}}
+}
+const ids=new Map(Array.from(html.matchAll(/id="([a-zA-Z0-9]+)"/g),m=>[m[1],element()]))
+function el(id){assert(ids.has(id),'Missing '+id);return ids.get(id)}
+const world={location:{hash:''},innerWidth:720,innerHeight:480,devicePixelRatio:1,requestAnimationFrame:()=>1,cancelAnimationFrame(){},ResizeObserver:class{observe(){}},setTimeout(){},clearTimeout(){},matchMedia:()=>({matches:false}),window:{addEventListener(){}},document:{getElementById:el,createElement:element,addEventListener(){}},assert}
+vm.createContext(world)
+for(const file of ['cells.js','grove.js','lens.js'])vm.runInContext(fs.readFileSync(path.join(dir,file),'utf8'),world,{filename:file})
+vm.runInContext(`
+for(let i=0;i<3;i++){
+ const b=trees.find(x=>x.i===i)
+ assert.equal(b.axon.length-1,[80,13,101][i])
+ assert.equal(round(10*b.tip),[7476,7546,5711][i])
+ assert.equal(round(10*b.reach[2]),[960,210,1209][i])
+ for(let k=1;k<b.n.length;k++){
+  const a=b.n[k],p=b.n[a.parent],out=a.type===2
+  assert(a.parent>=0&&a.parent<k&&a.path>p.path)
+  assert(p.type===1||p.type===a.type)
+  assert(a.start<a.stop)
+  assert(out?a.start>=departure:a.stop<=arrival)
+  assert.equal(front(a,a.start),out?0:1)
+  assert.equal(front(a,a.stop),out?1:0)
+  assert.equal(onSegment(a,a.start),true)
+  assert.equal(onSegment(a,a.stop),false)
+  if(p.type!==1)assert.equal(out?p.stop:p.start,out?a.start:a.stop)
+ }
+ for(let j=0;j<1200;j++){
+  const t=j/200,at=b.n.filter(a=>onSegment(a,t))
+  if(t<arrival){assert(at.some(a=>a.type===3));assert(at.some(a=>a.type===4));assert(!at.some(a=>a.type===2))}
+  if(t>=arrival&&t<departure){assert.equal(at.length,0);assert(flare(t)>.999)}
+  if(t>=departure&&t<finish){assert.equal(at.length,1);assert.equal(at[0].type,2)}
+ }
+}
+for(const [w,h] of [[360,740],[960,640],[720,360]]){
+ innerWidth=w;innerHeight=h;resize()
+ for(let i=0;i<3;i++){
+  launchRide(trees.find(b=>b.i===i))
+  let prev=0
+  for(let j=0;j<680;j++){
+   advance(.05)
+   if(!ride)break
+   assert(ride.clock>=prev)
+   prev=ride.clock
+   if(ride.s<2.5||ride.s>27.5)continue
+   basis()
+   const p=sample(ride.clock<departure?ride.tree.seq:ride.tree.axon,ride.length)
+   project(p.x,p.y,p.z+ride.z-cam.z)
+   assert(abs(X/W-.5)<.17&&abs(Y/H-.5)<.17)
+  }
+  advance(.5);assert.equal(mode,'tour')
+ }
+ const c=$('cellView');c.clientWidth=w;c.clientHeight=h*.64
+ $('trace').onclick()
+ for(let i=0;i<3;i++){
+  $('sample').value=i;$('sample').onchange()
+  for(const id of ['soma','axon','dendrites']){
+   $(id).onclick();assert.equal($(id)['aria-pressed'],'true')
+   assert($('explain').textContent.length>50)
+  }
+  $('progress').value=530;$('progress').oninput();assert.equal($('axon')['aria-pressed'],'true')
+  $('rewind').onclick();assert.equal($('dendrites')['aria-pressed'],'true')
+ }
+ $('leaveLens').onclick();assert(!$('lens').open)
+}
+pause();const then=t;advance(.5);assert.equal(then,t)
+pulseTree(innerWidth/2,innerHeight/2);assert.equal(recent.manual,t)
+advance(.1);draw()
+`,world)
+assert(sprites.length>100)
+console.log('Electric Forest passed · 194 axon points, dendritic convergence, soma timing, outward propagation, nine camera rides and viewer controls.')
+}

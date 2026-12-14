@@ -110,6 +110,7 @@ function route(){
   b=found;chosen=b.slug;page=0;reader.hidden=false;shelf.hidden=true;
   document.title=b.title+' · Letters From the Universe';$('title').textContent=b.title;
   $('noteText').innerHTML='<p>'+b.note+'</p>'+b.refs.map(([label,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>').join('');
+  if(b.slug==='eyes')$('noteText').insertAdjacentHTML('afterbegin','<a href="../senses/#sight">Follow starlight into a human eye</a>');
   showPage(0);$('next').focus({preventScroll:true});
 }
 function showPage(to){
@@ -135,6 +136,7 @@ function showPage(to){
     spoken='The end. '+note;
     art.innerHTML=picture(b.slug==='eyes'?'portrait':b.slug==='water'?'bath':b.slug==='atom'?'orbit':b.slug==='yesterday'?'today':'orbiting');
     story.innerHTML='<div class="end"><h3>The end</h3><p>'+note+'</p><a href="../garden/" class="plant">'+(done?'See what grew':'Visit the garden')+'</a><a id="again" href="#'+b.slug+'">Read again</a></div>';
+    if(b.slug==='eyes')$('again').insertAdjacentHTML('beforebegin','<a href="../senses/#sight">Follow the starlight</a>');
     $('again').onclick=e=>{e.preventDefault();showPage(0);$('next').focus({preventScroll:true})}
   }
   settings();if(!stopped){

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Under the skin · The Museum of Borrowed Senses</title>
+<link rel="icon" href="../star.svg"><link rel="stylesheet" href="../lab.css">
+<style>
+:root{color-scheme:dark;--line:#a6cce43b;--sea:#8bebff;--gold:#ffe3a6}
+*{box-sizing:border-box}body{margin:0;font:400 1.06rem/1.6 Body,system-ui,sans-serif;background:radial-gradient(ellipse 80vw 690px at 78% 5%,#113452,transparent),#030d1c;color:#d8e6f2}
+main{width:min(90%,880px);margin:auto;padding:1.9rem 0 4rem}
+h1,h2{font:400 2.25rem/1.12 Display,Georgia,serif;color:white;letter-spacing:-.03em;margin:1.3rem 0}
+h1{font-size:clamp(2.75rem,7.2vw,5rem);margin-top:2.8rem;letter-spacing:-.05em}h1 i{color:#bce2ff}
+a{color:var(--sea);text-underline-offset:.26em;text-decoration-color:#a4eeff70}
+a img{margin-right:.6rem;vertical-align:middle}a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+a:hover{color:var(--gold)}nav a,footer a{color:white;text-decoration:none}
+p{max-width:71ch;margin:.85rem 0}figure{margin:2rem 0}canvas{display:block;width:100%;height:auto}
+figcaption{font-size:.95rem;color:#aecbdb}section{border-top:1px solid var(--line);padding:1rem 0 1.7rem}
+.controls{display:flex;align-items:center;gap:1rem;margin:1rem 0}
+.controls input{width:100%;flex:1;min-width:70px;accent-color:var(--sea);height:40px;cursor:pointer}
+output{display:inline-block;min-width:2.5em;font-variant-numeric:tabular-nums;text-align:right;color:var(--sea)}
+label{white-space:nowrap}
+footer{border-top:1px solid var(--line);padding-top:1.8rem}.links{display:flex;gap:1.3rem;flex-wrap:wrap;font-size:.98rem;margin:1rem 0 0}.links a{min-height:36px}
+@media(max-width:520px){.links{gap:.6rem 1rem}.controls{gap:.5rem}main{padding-top:1.2rem}h1{margin-top:2.1rem}}
+</style>
+</head><body><main>
+<nav><a href="index.html#archive"><img src="../star.svg" alt="" width="34">Back to the gallery</a></nav>
+<h1>Under the <i>skin</i></h1>
+<p>Follow the gold thread. A single traced filament fits into a space just 115 micrometers across. Add up all its branches and the length comes to more than 1.3 millimeters.</p>
+<figure><canvas id="patch" width="1800" height="636" role="img" aria-label="Human epidermal nerve fibers, viewed from above. One filament is gold. Its many branches are packed into a small space near the right side."></canvas>
+<div class="controls"><label for="turn">Tilt the sample</label><input type="range" id="turn" min="0" max="90" value="0"><output id="value" for="turn">0°</output></div>
+<figcaption>One filament in gold, the remaining 137 in blue. The bar marks 200 µm. Tilt the trace to see how depth changes which branches appear to cross. The viewing angle changes while the scale stays fixed.</figcaption>
+</figure>
+<section><h2>When paths cross</h2>
+<p>These nerve endings lie in the epidermis, the outer layer of human skin. The researchers labeled fibers, made the tissue optically clear and imaged it in three dimensions. A crossing in one view can separate in another. Even at a close approach, a trace alone cannot tell us whether two fibers communicate.</p>
+<p>The field spans about 1.73 mm along its long axis. The 138 traced filaments contain <strong>18.34 mm</strong> of paths altogether. A filament is a connected set of lines in the reconstruction. Two filaments might belong to the same neuron outside the imaged tissue. No cell bodies appear in this field.</p>
+<p>Shape alone also leaves a mystery. We cannot tell which sensation any one of these endings reports.</p></section>
+<section><h2>Reading the original map</h2>
+<p>This is the H07 scene from Tan and colleagues. We used the native Imaris graph, which keeps the 138 filaments separate and records coordinates in micrometers. The source contains 13,706 sampled points joined by 13,582 segments. The gold filament has the greatest total traced length, Imaris object 100000115.</p>
+<p>We summed the three-dimensional distances between joined points in the source file and checked each filament against its stored length. Every total agreed within 0.0001 µm. That agreement checks our arithmetic. The microscope has a much coarser resolution.</p>
+<p>For the exhibit, we rotated the long axis horizontally and centered the field. We simplified centerlines while preserving junctions, endpoints and loops. Every source point lies within 0.221 µm of its displayed path before projection. The original graph has 750 one-neighbor endpoints and 488 junctions with at least three neighbors. These counts include the starts of traces.</p>
+<p>The colors and line widths make the filaments easier to follow. They convey neither activity nor fiber diameter.</p></section>
+<section><h2>Specimen and sources</h2>
+<p>Tan Y, Zhang YN, Xia Y, Lee BTK, Ng LG and Tey HL (2020). <a href="https://doi.org/10.1111/bjd.18924">Three-dimensional neuroanatomy of the intraepidermal nervous system</a>. <i>British Journal of Dermatology</i> 183, 174–176.</p>
+<div class="links"><a href="https://neuromorpho.org/neuron_info.jsp?neuron_id=149567">NMO_149567</a><a href="https://neuromorpho.org/dableFiles/tan_ng/Source-Version/H07_NM_scene.ims">Imaris source · 6.4 MB</a></div>
+<p>Adapted from <a href="https://neuromorpho.org/useterm.jsp">NeuroMorpho.Org</a> (RRID:SCR_002145), under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International</a>. Cite the source study, the repository and the following paper when reusing these data.</p>
+<p>Tecuatl C, Ljungquist B, Ascoli GA (2024). <a href="https://doi.org/10.1096/fba.2024-00048">Accelerating the continuous community sharing of digital neuromorphology data</a>. <i>FASEB BioAdvances</i> 6, 207–221.</p></section>
+<footer><a href="index.html#archive">Return to the 3D collection</a></footer>
+<script>window.specimens=[]</script><script src="skin.js"></script>
+<script>
+(function(){
+ const cv=document.getElementById('patch'),ctx=cv.getContext('2d'),turn=document.getElementById('turn')
+ const lines=[],points=window.specimens[0].points
+ for(const point of points){
+   if(point[4]===-1)lines.push([])
+   else lines.at(-1).push([points[point[4]],point])
+ }
+ const selected=115
+ function plot(){
+   const angle=turn.value*Math.PI/180, c=Math.cos(angle),s=Math.sin(angle)
+   document.getElementById('value').textContent=turn.value+'°'
+   ctx.clearRect(0,0,1800,636)
+   ctx.save();ctx.translate(900,269)
+   ctx.lineJoin=ctx.lineCap='round'
+   const y=p=>c*p[1]+s*p[2]
+   function draw(spot){
+     ctx.beginPath()
+     lines.forEach((segs,k)=>{
+       if((k===selected)!==spot)return
+       for(const [a,b] of segs){ctx.moveTo(a[0],-y(a));ctx.lineTo(b[0],-y(b))}
+     })
+     ctx.strokeStyle=spot?'#ffdd88':'#80dafb'
+     for(const [alpha,width] of [[.05,20],[.13,9],[spot?1:.87,spot?5:3]]){
+       ctx.globalAlpha=alpha;ctx.lineWidth=width;ctx.stroke()
+     }
+   }
+   draw(false);draw(true);ctx.restore()
+   ctx.fillStyle='#f1faff';ctx.fillRect(800,542,200,5)
+   ctx.font='44px Body,sans-serif';ctx.textAlign='center';ctx.fillText('200 µm',900,607)
+ }
+ turn.oninput=plot;plot()
+})()
+</script></main></body></html>
