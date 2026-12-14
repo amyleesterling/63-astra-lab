@@ -261,6 +261,21 @@ for(const [w,h] of [[360,740],[960,640],[720,360]]){
  }
  $('leaveLens').onclick();assert(!$('lens').open)
 }
+$('branchTour').onclick()
+assert.equal($('guidePanel').hidden,false);assert.equal($('traceControls').hidden,true)
+assert.equal($('guide0')['aria-pressed'],'true')
+assert($('guideText').textContent.includes('44 dendritic forks'))
+for(let i=0;i<6;i++){
+ $('guide'+i).onclick()
+ assert.equal($('guide'+i)['aria-pressed'],'true')
+ assert($('guideTitle').textContent.length>8)
+ assert($('guideText').textContent.length>80)
+}
+$('guideNext').onclick();assert.equal($('guide0')['aria-pressed'],'true')
+$('guidePrev').onclick();assert.equal($('guide0')['aria-pressed'],'true')
+$('sample').value=2;$('sample').onchange()
+assert($('guideText').textContent.includes('50 dendritic forks'))
+$('leaveLens').onclick();assert(!$('lens').open)
 pause();const then=t;advance(.5);assert.equal(then,t)
 Object.assign(cam,{x:0,y:4,z:0,yaw:0,pitch:.2})
 draw()

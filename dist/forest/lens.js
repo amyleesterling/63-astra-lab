@@ -5,7 +5,7 @@
 'use strict'
 const dialog=$('lens'),cell=$('cellView'),c=cell.getContext('2d')
 const stages=['dendrites','soma','axon'],swc=[496001063,500961609,491119550]
-let item,angle=0,time=0,playing=false,frameID=0,last=0,dragStart,stage=-1,views
+let item,angle=0,time=0,playing=false,frameID=0,last=0,dragStart,stage=-1,views,guided=false,guideStep=0
 const full=6.6,progress=$('progress')
 function turnTo(i,from=null){
  const n=cells[i].map(([x,y,z,r,parent,d,type])=>({x:x*.01,y:y*.01,z:z*.01,r:r*.001,parent,path:d*.1,type}))
@@ -165,12 +165,18 @@ function play(on){
 function seek(t){
  play(false);time=t;paint()
 }
-$('trace').onclick=()=>{
+function openLens(kind){
  const tree=ride?.tree||recent||trees[0]
  turnTo(tree.i,tree);keys.clear();walk=false;look=null
+ guided=kind==='guide'
+ $('lensTitle').innerHTML=guided?'Read a <em>branching tree</em>':'Trace a <em>signal</em>'
+ $('traceControls').hidden=guided;$('explain').hidden=guided;$('traceTools').hidden=guided;$('guidePanel').hidden=!guided
  dialog.showModal();paint();play(!lowMotion)
- if(playing)notePass(item,-1,0,.72)
+ if(guided){play(false);showGuide(0)}
+ else if(playing)notePass(item,-1,0,.72)
 }
+$('trace').onclick=()=>openLens('signal')
+$('branchTour').onclick=()=>openLens('guide')
 $('leaveLens').onclick=()=>dialog.close()
 dialog.addEventListener('close',()=>{
  play(false);needFrame=true
@@ -180,7 +186,8 @@ $('go').onclick=()=>play(!playing)
 $('rewind').onclick=()=>{time=0;play(true);paint();notePass(item,-1,0,.7)}
 $('sample').onchange=()=>{
  const i=+$('sample').value
- turnTo(i,recent?.i===i?recent:null);paint()
+ turnTo(i,recent?.i===i?recent:null)
+ if(guided)showGuide(guideStep);else paint()
 }
 function selectPoint(index,part=1){
  traceFrom(item,index,part)
@@ -188,6 +195,38 @@ function selectPoint(index,part=1){
  if(playing)notePass(item,-1,0,.7)
 }
 $('switchBranch').onclick=()=>selectPoint(longest(item.n,item.n[item.index].type===3?4:3))
+function guideMetrics(){
+ const dendrites=item.n.filter(a=>a.type>=3)
+ return {
+  points:item.n.length,
+  forks:dendrites.filter(a=>a.children>1).length,
+  tips:dendrites.filter(a=>a.children===0).length,
+  apical:longest(item.n,4),basal:longest(item.n,3)
+ }
+}
+function showGuide(next){
+ const m=guideMetrics(),lastStep=5
+ guideStep=clamp(next,0,lastStep);play(false);stage=-1
+ const apical=item.n[m.apical],basal=item.n[m.basal]
+ const scenes=[
+  ['The whole reconstruction',item.n.length.toLocaleString()+' recorded points form '+m.forks+' dendritic forks and '+m.tips+' traced tips. The display turns the apical tree upward. Drag the cell to see that its branches also extend through depth.',m.apical,0,.06],
+  ['The long apical route','Follow the turquoise path from one apical tip toward the soma. This route measures '+apical.path.toFixed(1)+' µm in the original 3D tracing. It is one route through a much larger arbor.',m.apical,.7,.12],
+  ['A fork is a choice of geometry','At each fork, one recorded segment gives rise to two or more children. This cell has '+m.forks+' dendritic branch points. The tour lights one route so the rest of the choices remain visible around it.',m.apical,2.35,.28],
+  ['The basal arbor','Basal dendrites leave close to the soma and spread around it. The longest traced basal route in this cell is '+basal.path.toFixed(1)+' µm. Rotate the model to see branches that overlap in a flat view.',m.basal,.8,-.12],
+  ['Where paths meet','The soma is the cell body at the center. Voltage changes arriving along many dendrites can combine here and near the start of the axon. This drawing does not mark synapses or claim that one input triggers a spike.',m.basal,4.24,.06],
+  ['The traced axon','Gold marks the axon. The source file follows it '+item.reach[2].toFixed(1)+' µm from the soma before the reconstruction stops. Its missing continuation and target cells are unknown.',m.apical,5.28,.05]
+ ][guideStep]
+ traceFrom(item,scenes[2]);time=scenes[3];angle=scenes[4]
+ $('guideCount').textContent='Stop '+(guideStep+1)+' of '+(lastStep+1)
+ $('guideTitle').textContent=scenes[0];$('guideText').textContent=scenes[1]
+ for(let i=0;i<=lastStep;i++)$('guide'+i).setAttribute('aria-pressed',String(i===guideStep))
+ $('guidePrev').disabled=guideStep===0
+ $('guideNext').textContent=guideStep===lastStep?'Start again':'Next stop'
+ paint()
+}
+for(let i=0;i<6;i++)$('guide'+i).onclick=()=>showGuide(i)
+$('guidePrev').onclick=()=>showGuide(guideStep-1)
+$('guideNext').onclick=()=>showGuide(guideStep===5?0:guideStep+1)
 progress.oninput=()=>seek(+progress.value/100)
 stages.forEach((id,i)=>$(id).onclick=()=>seek([2.65,4.24,5.28][i]))
 cell.onpointerdown=e=>{
@@ -227,6 +266,7 @@ cell.onkeydown=e=>{
 new ResizeObserver(()=>{if(dialog.open)paint()}).observe(cell)
 function handleLink(){
  if(location.hash==='#signal'&&!dialog.open)$('trace').onclick()
+ if(location.hash==='#branches'&&!dialog.open)$('branchTour').onclick()
 }
 if(typeof location!=='undefined'){
  window.addEventListener('hashchange',handleLink)

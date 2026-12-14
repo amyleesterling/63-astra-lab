@@ -36,10 +36,12 @@ body.wide header{justify-content:end}body.wide .vignette{opacity:.2}body.wide .t
 .forest-label{display:flex;align-items:center;gap:.95rem;pointer-events:auto;margin-top:.6rem}
 .forest-label #trace{font-size:.94rem;border-color:#99fff28f;color:#c5fff7;background:linear-gradient(120deg,#124256c9,#172345d9)}
 .forest-label #trace:hover{background:#144d5c}.forest-label #trace svg{color:#9cffe5}
+.forest-label #branchTour{font-size:.94rem;border-color:#ffe3a082;color:#ffe7b5;background:linear-gradient(120deg,#554019b8,#172345d9)}
+.forest-label #branchTour:hover{background:#5b451f}.forest-label #branchTour svg{color:#ffe3a0}
 footer .title .forest-label a{font-size:.875rem;color:#b7cee3}
-body.wide #trace,body.wide .forest-label a span{display:none}
-@media(max-width:600px){.forest-label{gap:.65rem}.forest-label a span{display:none}.forest-label #trace{font-size:.88rem;padding:0 .8rem}#hint{font-size:.89rem}.forest-label #trace svg{display:none}footer{gap:.65rem}}
-@media(max-width:350px){.forest-label #trace{padding:0 .58rem}.forest-label{gap:.5rem}nav{gap:.3rem}nav button{padding:0 .58rem}}
+body.wide #trace,body.wide #branchTour,body.wide .forest-label a span{display:none}
+@media(max-width:600px){.forest-label{gap:.55rem;grid-template-columns:auto auto auto}.forest-label a span{display:none}.forest-label #trace,.forest-label #branchTour{font-size:.88rem;padding:0 .72rem}.forest-label .source{grid-column:1/-1;display:flex;gap:.55rem}#hint{font-size:.89rem}.forest-label #trace svg,.forest-label #branchTour svg{display:none}footer{gap:.65rem}}
+@media(max-width:350px){.forest-label #trace,.forest-label #branchTour{padding:0 .54rem}.forest-label{gap:.4rem}nav{gap:.3rem}nav button{padding:0 .58rem}}
 @media(max-height:480px){.forest-label{gap:.5rem}.forest-label a span,.forest-label #trace svg{display:none}.forest-label #trace{font-size:.88rem;padding:0 .6rem}footer{gap:0}.forest-label{flex-wrap:wrap}footer nav{max-width:58%}}
 </style>
 <link rel="stylesheet" href="lens.css">
@@ -55,6 +57,7 @@ body.wide #trace,body.wide .forest-label a span{display:none}
 <footer>
 <div class="title"><h1>The <em>Electric</em> Forest</h1><p id="hint">Drag to look. Tap a branch to trace it inward.<span id="desktop"> Walk with WASD.</span></p>
 <div class="forest-label"><button id="trace" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="7"/><path d="M14 14L22 22M9 5V13M5 9H13"/></svg>Trace a signal</button>
+<button id="branchTour" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V10M12 15L5 9M12 12L19 5M5 9V3M19 5V1"/></svg>Branch tour</button>
 <a class="back vr" href="xr.html">Web VR</a>
 <div class="source"><strong>Pyramidal neurons</strong><a href="https://celltypes.brain-map.org/" rel="noopener" target="_blank">Allen Cell Types<span> Database</span></a></div></div></div>
 <nav>
@@ -102,7 +105,7 @@ body.wide #trace,body.wide .forest-label a span{display:none}
 <div class="lensArt">
 <canvas id="cellView" tabindex="0" aria-label="Single neuron and magnified view around the soma. Tap a dendrite or use Switch branch. Drag or use the left and right keys to turn the cell."></canvas>
 </div>
-<div class="lesson">
+<div class="lesson" id="traceControls">
 <div class="stages" role="group" aria-label="Jump to a stage">
 <button id="dendrites">Dendrites</button><button id="soma">Soma</button><button id="axon">Axon</button>
 </div>
@@ -112,7 +115,14 @@ body.wide #trace,body.wide .forest-label a span{display:none}
 <button id="rewind" aria-label="Replay signal" title="Replay signal"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 5M4 4v7h7"/></svg></button>
 </div></div>
 <p id="explain"></p>
-<div class="branchTools"><button id="switchBranch">Switch branch</button><p class="traceCredit">Tap a branch or drag to turn <span>·</span> Illustrative timing <span>·</span> <a id="specimenLink" href="https://celltypes.brain-map.org/" target="_blank" rel="noopener">Allen Cell Types</a></p></div>
+<div class="branchTools" id="traceTools"><button id="switchBranch">Switch branch</button><p class="traceCredit">Tap a branch or drag to turn <span>·</span> Illustrative timing <span>·</span> <a id="specimenLink" href="https://celltypes.brain-map.org/" target="_blank" rel="noopener">Allen Cell Types</a></p></div>
+<section class="guidePanel" id="guidePanel" hidden aria-labelledby="guideTitle">
+<div class="guideDots" role="group" aria-label="Branch tour stops">
+<button id="guide0" aria-label="Whole cell"></button><button id="guide1" aria-label="Apical dendrite"></button><button id="guide2" aria-label="Branch points"></button><button id="guide3" aria-label="Basal dendrites"></button><button id="guide4" aria-label="Soma"></button><button id="guide5" aria-label="Axon"></button>
+</div>
+<div class="guideWords"><div class="guideCount" id="guideCount"></div><h3 id="guideTitle"></h3><p id="guideText"></p></div>
+<div class="guideNav"><button id="guidePrev">Back</button><button id="guideNext">Next stop</button></div>
+</section>
 </div>
 </dialog>
 <script src="cells.js"></script><script src="grove.js"></script><script src="lens.js"></script>

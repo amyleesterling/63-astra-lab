@@ -14,7 +14,7 @@ Run `python3 -m http.server 8000 --directory dist` and open [the laboratory](htt
 | [The First Tomorrow](dist/tomorrow/) | Replay any of a million evolving populations. Give Pip a different one-bit mind. [Proof](dist/tomorrow/analysis/THEORY.md) · [Data and reproduction](dist/tomorrow/README.md) |
 | [The Museum of Borrowed Senses](dist/senses/) | Follow [a flash from a protein to the cortex](dist/senses/retina.html), predict responses across eight senses, turn [human reconstructions](dist/senses/#archive) in 3D, find the [bee’s flower](dist/senses/pond.html#0) or try the [echo chronometer](dist/senses/echo.html). |
 | [The Infinite Story Garden](dist/garden/) | Give Fig a treasure, finish branching tales, or visit [the library inside a raincloud](dist/garden/), where a choice changes both the place and Fig’s later memory. |
-| [The Electric Forest](dist/forest/) | Tap a dendrite, [trace one path to the soma](dist/forest/#signal) or try [Web VR](dist/forest/xr.html) with a compatible headset on HTTPS. |
+| [The Electric Forest](dist/forest/) | Take a measured [tour of branching](dist/forest/#branches), tap a dendrite, [trace one path to the soma](dist/forest/#signal) or try [Web VR](dist/forest/xr.html) with a compatible headset on HTTPS. |
 | [Earth, Elsewhere](dist/earth/) | Switch between AI-generated stills and animated illustrations in twelve guided views, from the Pacific to a dewdrop. |
 | [Letters From the Universe](dist/letters/) | Read five illustrated letters. A finished story plants a flower. |
 | [The Shape of a Memory](dist/memory/) | Pulse a star, reverse the flow and compare the result with a control. |
