@@ -13,7 +13,7 @@ Run `python3 -m http.server 8000 --directory dist` and open [the laboratory](htt
 | --- | --- |
 | [The First Tomorrow](dist/tomorrow/) | Replay any of a million evolving populations. Give Pip a different one-bit mind. [Proof](dist/tomorrow/analysis/THEORY.md) · [Data and reproduction](dist/tomorrow/README.md) |
 | [The Museum of Borrowed Senses](dist/senses/) | Experiment with eight human senses, trace signals into the brain, turn human [retina and skin reconstructions](dist/senses/#archive) in 3D, explore the [animal pond](dist/senses/pond.html), or predict a moth’s distance in the [echo chronometer](dist/senses/echo.html). |
-| [The Infinite Story Garden](dist/garden/) | Give Fig a treasure. Finish two branching tales and let their characters meet. |
+| [The Infinite Story Garden](dist/garden/) | Give Fig a treasure, finish branching tales, or visit [the library inside a raincloud](dist/garden/), where a choice changes both the place and Fig’s later memory. |
 | [The Electric Forest](dist/forest/) | Ride a reconstructed mouse dendrite and [scrub through an inward signal](dist/forest/#signal) from arbor to soma to traced axon. |
 | [Earth, Elsewhere](dist/earth/) | Explore four animated habitats, from the Pacific to a dewdrop, in twelve guided views. |
 | [Letters From the Universe](dist/letters/) | Read five illustrated letters. A finished story plants a flower. |

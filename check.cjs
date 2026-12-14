@@ -21,6 +21,17 @@ for(const [slug,pages] of data){
  assert(pages.length>=8)
  for(const [art,t]of pages)assert(t.length>0&&art.includes('</svg>')&&!/NaN|undefined/.test(art),slug)
 }
+const cloud=vm.runInNewContext(read('dist/garden/art.js')+'\n'+read('dist/garden/places.js')+'\n({story:raincloudStory,art:cloudLibraryArt,landmark:cloudLandmark})')
+assert.equal(cloud.story.pages.length,10)
+assert.equal(cloud.story.choices.length,2)
+assert.equal(cloud.story.facts.length,2)
+assert(cloud.story.pages.filter(x=>x===null).length===1)
+for(let p=0;p<cloud.story.pages.length;p++)for(const choice of [0,1]){
+ const art=cloud.art(p,choice)
+ assert(art.includes('</svg>')&&!/NaN|undefined/.test(art),'cloud art '+p)
+}
+for(const choice of [undefined,0,1])assert(!/NaN|undefined/.test(cloud.landmark(choice)))
+console.log('Raincloud library verified. Ten illustrated pages, two persistent endings and three landmark states passed.')
 let n=0
 for(const f of fs.readdirSync('dist',{recursive:true})){
  const file=path.join('dist',f)

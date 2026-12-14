@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id);
 const FAMILY='lumi.letters.v1',KEY='lumi.garden.v1',readers=['Sophia','Cora'];
 const letterBooks={atom:'The Atom Who Had Been Almost Everything',yesterday:'Where Does Yesterday Go?',moon:'The Moon Is Falling and Has Been for Quite Some Time',water:'A Brief History of the Water in Your Bathtub',eyes:'The Universe Grew Eyes So It Could Look at Itself'};
-const fresh=()=>({seeds:[],visits:0,pet:'',last:0});
+const fresh=()=>({seeds:[],visits:0,pet:'',last:0,places:{}});
 let state={active:'Sophia',Sophia:fresh(),Cora:fresh(),letters:[]},durable=true,meadow=0,scene='',noticeTimeout,run=null;
 const nameOf=()=>state.active;
 const me=()=>state[nameOf()];
@@ -10,7 +10,7 @@ const motion=()=>!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=t=>String(t).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));durable=true}catch{durable=false}
  $('save').textContent=durable?'Saved in this browser':'This visit only · saving unavailable'}
-function load(){try{let old=JSON.parse(localStorage.getItem(KEY));if(old&&readers.includes(old.active)&&readers.every(a=>Array.isArray(old[a]?.seeds))&&Array.isArray(old.letters))state=old;}catch{durable=false}}
+function load(){try{let old=JSON.parse(localStorage.getItem(KEY));if(old&&readers.includes(old.active)&&readers.every(a=>Array.isArray(old[a]?.seeds))&&Array.isArray(old.letters)){state=old;for(const name of readers)if(!state[name].places||typeof state[name].places!=='object')state[name].places={};}}catch{durable=false}}
 function getLetters(){
  let seen=[];
  try{seen=JSON.parse(localStorage.getItem(FAMILY)||'[]')}catch{return false}
@@ -40,6 +40,8 @@ function render(highlight=false){
  $('paths').hidden=endMeadow()===0;$('prev').disabled=meadow===0;$('next').disabled=meadow===endMeadow();$('meadow').textContent='Meadow '+(meadow+1)+' of '+(endMeadow()+1);
  let image=gardenSky(meadow);
  image+=hit('cottage',1200,383,288,294,svg(cottage()),'Open the book cottage','Book cottage');
+ const rain=data.places?.raincloud;
+ image+=hit('raincloud',1070,207,336,206,svg(cloudLandmark(rain?.pick)),'Visit the library inside the raincloud',rain?'Cloud library · changed':'Cloud library');
  image+=hit('fig',707,427,304,304,svg(dragon(data.visits?(1+data.visits%4):1)),'Visit Fig the dragon',data.visits?'Fig':'Hello, '+selected+'!');
  const friends=[[0,0],[366,474],[941,347],[1390,502],[233,270]];
  for(let i=1;i<=4;i++)if(data.seeds.some(s=>s.book===i)){
@@ -54,7 +56,7 @@ function render(highlight=false){
  });
  if(!N)image+=hit('seed',813,624,126,126,svg(oval(60,100,44,11,'#20735146')+leaf(61,89,.94,-42)+leaf(61,88,1.15,51)+path('M24 66H98L89 104Q60 117 33 104Z',grad('roof'))+line('M23 69H98','#ffac88',13)+sparkle(61,89,.7)+sparkle(34,21,.64),'0 0 120 120'),'Plant a story');
  $('land').innerHTML=image;
- $('fig').onclick=talk;$('cottage').onclick=books;if($('seed'))$('seed').onclick=books;
+ $('fig').onclick=talk;$('cottage').onclick=books;$('raincloud').onclick=cloudLibrary;if($('seed'))$('seed').onclick=books;
  patch.forEach((s,i)=>$('bloom'+i).onclick=()=>bloom(s));
  for(let i=1;i<=4;i++)if($('friend'+i))$('friend'+i).onclick=()=>bloom(data.seeds.slice().reverse().find(s=>s.book===i));
  for(let i=0;i<3;i++)$('fly'+i).onclick=()=>{
@@ -77,9 +79,33 @@ function profiles(){
 function talk(){
  let f=me(),before=f.visits++,last=f.last;f.last=Date.now();save();render();
  const days=Math.floor((f.last-last)/86400000),friend=f.seeds.slice().reverse().find(s=>s.fact);
- let words=before?(days>0?'It’s been '+days+' day'+(days===1?'':'s')+'! ':'This is visit '+f.visits+'! ')+(f.pet?'I kept '+esc(f.pet)+' safe. ':'')+(friend?esc(friend.fact):'We should plant a story together.'):'I’m Fig. I have one tooth, two wings and a pocket for everything you read. May I keep a little treasure for you?';
+ const place=f.places?.raincloud;
+ let words=before?(days>0?'It’s been '+days+' day'+(days===1?'':'s')+'! ':'This is visit '+f.visits+'! ')+(f.pet?'I kept '+esc(f.pet)+' safe. ':'')+(place?esc(place.fact):friend?esc(friend.fact):'We should plant a story together.'):'I’m Fig. I have one tooth, two wings and a pocket for everything you read. May I keep a little treasure for you?';
  show(mini(dragon(1+before%4))+'<h2 id="modalTitle">Hello, '+nameOf()+'!</h2><p class="hero">'+words+'</p><div class="actions">'+(f.pet?btn('gift','Trade treasures')+btn('myseeds','My flowers','primary'):btn('gift','Pick a treasure','primary'))+btn('toBooks','Find a book')+'</div>');
  $('gift').onclick=gifts;$('toBooks').onclick=books;if($('myseeds'))$('myseeds').onclick=journal;
+}
+function cloudLibrary(){
+ const done=me().places?.raincloud,mark=me().placeBookmark;
+ if(done){
+  show(cloudLibraryArt(9,done.pick)+'<h2 id="modalTitle">The cloud remembers</h2><p class="hero">'+esc(done.fact)+'</p><p>Sophia and Cora left the library changed. Their choice still changes what the garden sees when it looks up.</p><div class="actions">'+btn('cloudAgain','Read the chapter again','primary')+btn('cloudClose','Stay in the garden')+'</div>');
+  $('cloudAgain').onclick=()=>{run={place:'raincloud',p:0,pick:null};placeTurn()};$('cloudClose').onclick=hide;return
+ }
+ run=mark?{...mark}:{place:'raincloud',p:0,pick:null};placeTurn()
+}
+function placeTurn(){
+ const t=raincloudStory,{p,pick}=run,choice=t.pages[p]===null,final=p===t.pages.length-1;
+ if(p>0){me().placeBookmark={...run};save()}
+ let message=choice?'The library was sinking. Where should all those missing endings go?':(Array.isArray(t.pages[p])?t.pages[p][pick]:t.pages[p]);
+ let actions=choice?'<div class="choices">'+t.choices.map((g,k)=>`<button id="cloudChoice${k}">${g}</button>`).join('')+'</div>':'';
+ show(`<article class="spread cloudSpread"><div class="scene">${cloudLibraryArt(p,pick)}</div><div class="words"><div class="eyebrow">The raincloud library · page ${p+1} of ${t.pages.length}</div><h2>${t.title}</h2><p id="modalTitle">${esc(message)}</p>${actions}<div class="actions">${btn('cloudBack',p?'Back':'Garden')}${choice?'':btn('cloudNext',final?'Change the sky':'Next page','primary')}</div></div></article>`,true);
+ $('cloudBack').onclick=()=>{if(!p){hide()}else{run.p--;placeTurn()}};
+ if(choice)t.choices.forEach((_,k)=>$('cloudChoice'+k).onclick=()=>{run.pick=k;run.p++;placeTurn()});
+ else $('cloudNext').onclick=()=>{
+  if(!final){run.p++;placeTurn();return}
+  const place={pick,fact:t.facts[pick],stamp:Date.now()};
+  me().places.raincloud=place;delete me().placeBookmark;save();hide();render();pan(1070,false);
+  notify(nameOf()+', your choice changed the cloud library!')
+ }
 }
 function gifts(){
  let offers=['a moon marble','an invisible hat','a very brave pea'];
