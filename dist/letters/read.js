@@ -110,6 +110,7 @@ function route(){
   b=found;chosen=b.slug;page=0;reader.hidden=false;shelf.hidden=true;
   document.title=b.title+' · Letters From the Universe';$('title').textContent=b.title;
   $('noteText').innerHTML='<p>'+b.note+'</p>'+b.refs.map(([label,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>').join('');
+  $('carbonButton').hidden=b.slug!=='atom';
   if(b.slug==='eyes')$('noteText').insertAdjacentHTML('afterbegin','<a href="../senses/#sight">Follow starlight into a human eye</a>');
   showPage(0);$('next').focus({preventScroll:true});
 }
@@ -153,9 +154,32 @@ $('motion').onclick=()=>{stopped=!stopped;settings()};
 $('notes').onclick=()=>{stop();$('facts').showModal()};
 $('facts').querySelector('button').onclick=()=>$('facts').close();
 $('facts').addEventListener('click',e=>{if(e.target===$('facts'))$('facts').close()});
+const carbon=$('carbonTrip'),carbonRoute=$('carbonRoute'),carbonStatus=$('carbonStatus');
+let carbonProgress=0;
+function renderCarbon(){
+  carbonRoute.innerHTML=CARBON_PATH.steps.map((step,i)=>'<button class="carbonStop '+(i<carbonProgress?'stamped':'')+'" data-stop="'+i+'" aria-label="'+step.label+(i<carbonProgress?', passport stamp collected':'')+'"><span class="carbonArt">'+picture(step.scene)+'</span><span class="carbonLabel">'+(i<carbonProgress?'✓ ':'')+step.label+'</span></button>').join('');
+  $('carbonTakeaway').hidden=carbonProgress!==CARBON_PATH.steps.length;
+}
+function resetCarbon(){
+  carbonProgress=0;renderCarbon();
+  carbonStatus.textContent='First, find where carbon atoms were made.';
+}
+$('carbonButton').onclick=()=>{stop();resetCarbon();carbon.showModal();carbon.querySelector('.carbonStop')?.focus()};
+$('carbonClose').onclick=()=>carbon.close();
+$('carbonReset').onclick=()=>{resetCarbon();carbon.querySelector('.carbonStop')?.focus()};
+carbonRoute.onclick=e=>{
+  const button=e.target.closest('.carbonStop');if(!button)return;
+  const result=CARBON_PATH.choose(carbonProgress,Number(button.dataset.stop));
+  carbonStatus.textContent=result.message;
+  if(!result.ok){button.classList.remove('nudge');void button.offsetWidth;button.classList.add('nudge');return}
+  carbonProgress=result.progress;renderCarbon();
+  if(result.complete)$('carbonTakeaway').focus();
+  else carbonRoute.querySelector('[data-stop="'+carbonProgress+'"]')?.focus();
+};
+carbon.addEventListener('click',e=>{if(e.target===carbon)carbon.close()});
 window.addEventListener('hashchange',route);
 document.addEventListener('keydown',e=>{
-  if(!b||$('facts').open||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(!b||$('facts').open||carbon.open||e.altKey||e.metaKey||e.ctrlKey)return;
   if(e.key==='ArrowRight'){e.preventDefault();forward()}
   else if(e.key==='ArrowLeft'){e.preventDefault();back()}
   else if(e.key==='Escape'){closeBook()}

@@ -4,6 +4,13 @@ const echo = require('./dist/senses/echo-model.js')
 const earthHtml = fs.readFileSync('./dist/earth/index.html','utf8')
 const earthJs = fs.readFileSync('./dist/earth/earth.js','utf8')
 const whaleId = require('./dist/earth/id-model.js')
+const carbon = require('./dist/letters/carbon-model.js')
+assert.deepEqual(carbon.steps.map(x=>x.scene),['forge','rock','band','berry','fly','pen'])
+assert.equal(carbon.choose(0,1).ok,false)
+let carbonProgress=0
+for(let i=0;i<carbon.steps.length;i++)carbonProgress=carbon.choose(carbonProgress,i).progress
+assert.equal(carbonProgress,6)
+assert.equal(carbon.choose(5,5).complete,true)
 for(const marker of ['id="identifyButton"','id="identify"','data-match="true"','NOAA Fisheries · Humpback photo-identification'])assert(earthHtml.includes(marker),marker)
 for(const marker of ['drawCatalog','Whale ID matched','WHALE_ID.choose'])assert(earthJs.includes(marker),marker)
 assert.deepEqual(whaleId.cards.map(x=>x.match),[false,false,true])

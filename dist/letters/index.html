@@ -4,7 +4,7 @@
 <title>Letters From the Universe · Lumi’s Laboratory</title>
 <meta name="theme-color" content="#101431">
 <link rel="stylesheet" href="../lab.css"><link rel="stylesheet" href="letters.css">
-<script src="books.js" defer></script><script src="art.js" defer></script><script src="read.js" defer></script>
+<script src="books.js" defer></script><script src="art.js" defer></script><script src="carbon-model.js" defer></script><script src="read.js" defer></script>
 <link rel="icon" href="../star.svg"></head>
 <body>
 <header>
@@ -38,10 +38,25 @@
   <div class="counter"><span id="count"></span><div id="marks"></div></div>
   <button id="next" class="primary">Next</button>
  </div>
- <div id="options"><button id="narrate" hidden>Read aloud</button><button id="motion">Pause motion</button></div>
+ <div id="options"><button id="carbonButton" hidden aria-haspopup="dialog">Follow Dot</button><button id="narrate" hidden>Read aloud</button><button id="motion">Pause motion</button></div>
 </main>
 <dialog id="facts" aria-labelledby="factsTitle">
 <button class="close" autofocus>Close</button><h2 id="factsTitle">Behind the letter</h2>
 <div id="noteText"></div>
+</dialog>
+<dialog id="carbonTrip" aria-labelledby="carbonTitle">
+ <button class="close" id="carbonClose">Close</button>
+ <p class="eyebrow">An interactive scene from Dot’s letter</p>
+ <h2 id="carbonTitle">Dot’s Carbon Passport</h2>
+ <p class="carbonIntro">Dot has lost the stamps in her passport. Tap the places in story order, from a star to the ink in a letter.</p>
+ <div id="carbonRoute" aria-label="Six places in Dot’s journey"></div>
+ <p id="carbonStatus" role="status" aria-live="polite">First, find where carbon atoms were made.</p>
+ <section id="carbonTakeaway" hidden tabindex="-1">
+  <h3>One atom, many arrangements</h3>
+  <p><strong>Observed science:</strong> carbon atoms can move through stars, rocks, air, plants, animals and materials. They are not used up; chemical reactions rearrange them into new molecules.</p>
+  <p><strong>Invented story:</strong> Dot’s exact trip, voice and tiny passport are make-believe.</p>
+  <a href="https://science.nasa.gov/earth/earth-observatory/the-carbon-cycle/" target="_blank" rel="noopener noreferrer">Explore NASA’s carbon cycle</a>
+ </section>
+ <button id="carbonReset" class="reset">Start the passport again</button>
 </dialog>
 </body></html>
