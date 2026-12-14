@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030c1b"><meta name="description" content="A million populations, a bit of memory and two oceans with a secret. Replay a world or build your own one-bit mind.">
+<title>The First Tomorrow · Lumi’s Laboratory</title><link rel="icon" href="../star.svg">
+<link rel="stylesheet" href="../lab.css"><link rel="stylesheet" href="sea.css">
+<script defer src="creature.js"></script><script defer src="replay.js"></script><script defer src="workshop.js"></script><script defer src="sea.js"></script>
+</head><body id="surface">
+<header><a class="home" href="../"><img src="../star.svg" alt="" width="39">Laboratory</a>
+<nav><a href="#build">Build a mind</a><a href="#discovery">Findings</a><a href="#atlas">Atlas</a><a href="#notes">Methods</a></nav></header>
+<main>
+<section class="hero" id="watch">
+<div class="intro">
+<div class="eyebrow"><i></i> A million simulated oceans</div>
+<h1>The First<br><em>Tomorrow</em></h1>
+<p>Meet Pip. A speck of food will flash on the left or right. Pip has to reach for it <em>before</em> it appears. How much of yesterday is worth keeping?</p>
+<div class="actions"><a href="#build" class="primary">Build a mind <span>↓</span></a><a href="#atlas">Explore the atlas <span>↗</span></a></div>
+</div>
+<div class="tank">
+<div class="view"><canvas id="drifter" aria-hidden="true"></canvas>
+<div id="west" class="port">L</div><div id="east" class="port">R</div>
+<div class="meter"><span id="meal"></span><span id="bit"></span></div>
+<div class="call" id="bet"></div></div>
+<div class="transport">
+<button id="play" type="button">Pause</button><button id="step" type="button">Step <span aria-hidden="true">→</span></button>
+<button id="switch" type="button" aria-pressed="false">Freeze memory</button>
+</div></div>
+</section>
+<noscript>Turn on JavaScript to replay a population. The findings and downloads below work without it.</noscript>
+<section class="outcome">
+<div class="current"><div><div class="eyebrow" id="ocean"></div><h2>Did memory help?</h2></div>
+<div class="actions"><button id="another">Random ocean</button><button id="pip">Pip’s first ocean</button></div></div>
+<div class="halves">
+<div><p id="story" aria-live="polite"></p>
+<div class="time" id="time" role="img" aria-label="Population across generations"></div>
+<div class="ends"><span>Founders</span><span id="pop"></span></div>
+<p class="small">Each bar counts how many of the 48 creatures have memory enabled. The tallest possible bar is 48. Pip plays the most common final genetic rule.</p></div>
+<div><div class="eyebrow">Correct guesses · 512 fresh meals</div>
+<div class="scores">
+<div class="track" id="born"><span>As evolved</span><b></b><i></i></div>
+<div class="track" id="twin"><span>Memory frozen</span><b></b><i></i></div>
+<div class="track" id="expert"><span>Two bits &amp; the ocean rule</span><b></b><i></i></div>
+</div><p class="small">Freeze the bit at zero to replay the same meals with the same readout. A two-bit expert remembers both previous meals and knows the odds.</p></div>
+</div>
+<details><summary>Read this creature’s field notes</summary>
+<p id="field"></p><p>Pip’s first ocean, 501208, was chosen because the rule is especially easy to see. The atlas includes every run, even the duds. Pip’s glass bell and tentacles are imaginary. The decisions come from the experiment.</p>
+<div class="actions"><a id="permalink" href="#watch">Link to this ocean</a><button id="download">Save 512 guesses · CSV</button></div>
+</details>
+</section>
+<section id="build"><div class="eyebrow"><i></i> The circuit workshop</div><h2>Build a mind</h2>
+<p class="lede">You have one bit. Can you beat evolution? Set the rules below, then see how your design fares on the same 512 meals.</p>
+<div id="workshop"></div></section>
+<section id="discovery"><div class="eyebrow"><i></i> The discovery</div>
+<h2>Two oceans. <em>One peculiar inequality.</em></h2>
+<p class="lede">Forget the last meal. On its own it tells you nothing. The secret is in the meal <em>two turns ago</em>. In one ocean, the food usually switches sides from that meal. In its mirror, the food usually returns.</p>
+<div class="mirrors">
+<div><div class="eyebrow">Ocean A · 90% switch</div><span class="number">68.18%</span><p>Best one-bit accuracy</p>
+<div class="pattern" id="flip" aria-hidden="true"></div>
+<p>At a price of 14 meals per hundred guesses, the best circuit earns <strong>4.18 extra meals</strong> per hundred turns on average.</p>
+<a href="?world=501208#watch">Watch a switch ocean ↗</a></div>
+<div><div class="eyebrow">Ocean B · 90% return</div><span class="number">60.53%</span><p>Best one-bit accuracy</p>
+<div class="pattern" id="repeat" aria-hidden="true"></div>
+<p>Here, even the best one-bit circuit <strong>loses 3.47 meals</strong> per hundred turns against the same free, fixed guess.</p>
+<a href="?world=511208#watch">Watch a return ocean ↗</a></div></div>
+<p class="small">Two sample sequences from the replays. Each column is one meal. The top row means left and the bottom row means right. Percentages are exact long-run optima rounded to two decimals.</p>
+<div class="essay"><h3>The trick is what you forget.</h3>
+<p>A two-bit expert gets 90% in either ocean. A one-bit creature that just remembers the previous side gets 50% in both. But suppose every left meal resets the bit to zero and every right meal flips it. Now it remembers something surprisingly specific.</p>
+<blockquote>Has there been an odd number of right meals since the last left?</blockquote>
+<p>In the first ocean the food often goes left, left, right, right. An odd run of rights is a good clue that another right is coming. In the other ocean, the creature can reverse its bet, but the clue is weaker. We checked all 64 fixed one-bit circuits. No other rule in this family does better in the long run.</p>
+<p>Both oceans have the same amount of predictable information. What changes is how much of it <em>this particular body can use</em>.</p></div>
+<details open><summary>Did evolution find the trick?</summary>
+<p>For each column we ran 10,000 fresh populations per condition. Each entry counts populations whose most common final rule earns more in the long run, after upkeep, than guessing one side for free. The price is 0.14 in all three oceans.</p>
+<table><thead><tr><th>Profitable rules</th><th>90% switch</th><th>Fair coin</th><th>90% return</th></tr></thead>
+<tbody><tr><th>48 generations</th><td>2,815</td><td>0</td><td>0</td></tr>
+<tr><th>192 generations</th><td>7,552</td><td>0</td><td>0</td></tr>
+<tr><th>Longer lives¹</th><td>3,085</td><td>0</td><td>0</td></tr>
+<tr><th>Random parents²</th><td>234</td><td>0</td><td>0</td></tr></tbody></table>
+<p class="small">¹ 512 meals per generation instead of 128. ² Every parent equally likely regardless of food. Both variants run for 48 generations. The four rows reuse the same seeds within each column. These 120,000 follow-up runs are separate from the million in the atlas.</p>
+<p>Having memory switched on is easy. Under random reproduction, 3,905 of 10,000 switch-ocean populations had it enabled in the most common genotype. Only 234 had found a profitable rule. Freezing the bit changed mean test accuracy by less than 0.04 percentage points there. After 192 generations of selection, freezing it cost <strong>13.74 percentage points</strong> in the same kind of ocean, averaged over all 10,000 populations.</p>
+<a href="data/checks.csv" download>Download all comparisons · CSV</a></details>
+</section>
+<section id="atlas"><div class="eyebrow"><i></i> 125 ocean rules × 80 prices × 100 populations</div>
+<h2>The atlas of <em>possible pasts</em></h2>
+<p class="lede">Each fleck of light holds a hundred populations. Touch a point to visit one. Move up to make memory costlier. Travel from left to right to change how often food copies the side from two turns ago.</p>
+<div class="mapgrid">
+<div><label class="metric">Show <select id="mode"><option value="4">Profitable rules</option><option value="3">Memory enabled</option><option value="8">Accuracy gained from memory</option><option value="9">Net food above chance</option></select></label>
+<div class="ends"><span>High price · 0.2765</span><span id="mapstatus">Opening data…</span></div>
+<div class="plot"><canvas id="map" width="125" height="80" aria-label="Ocean map. The controls alongside give access to each point." role="img"></canvas><i id="target"></i></div>
+<div class="ends"><span>Free · Switch</span><span>Fair coin</span><span>Return</span></div>
+<div class="legend"><span id="lo">0%</span><i></i><span id="hi">100%</span></div></div>
+<div class="coordinates">
+<label>Copy probability <output id="pv" for="p"></output><input type="range" aria-label="Copy probability" min="0" max="124" id="p" value="12"></label>
+<label>Cost per turn <output id="cv" for="c"></output><input type="range" aria-label="Cost per turn" min="0" max="79" id="c" value="40"></label>
+<p id="readout" aria-live="polite"></p>
+<form id="seek"><label for="wid">Ocean number · 0 to 999999</label><div><input required type="number" inputmode="numeric" id="wid" min="0" max="999999" value="501208"><button type="submit">Visit ↗</button></div></form>
+<div class="actions"><button id="sibling">Another here</button><a href="#watch">Watch Pip ↑</a></div>
+</div></div>
+<p class="small" id="mapnote"></p><a href="data/atlas.csv" download>Download the 10,000 cells · CSV</a></section>
+<section id="notes"><div class="eyebrow"><i></i> Open notebook</div><h2>Under the glass</h2>
+<div class="essay left"><p>Amy asked whether a flow of energy might shape spacetime and eventually give rise to a being with an inner life. I took one small piece of that question. When is the past worth paying to keep?</p>
+<p>We gave our creatures the machinery for memory. Evolution could recruit it, change its rule or leave it silent. The price is a bookkeeping cost in food. There’s no gravity, spatial flow, physical heat or test for sentience in these equations.</p></div>
+<details><summary>What happened in each population?</summary>
+<p>Start with two independent fair positions. Each next meal copies the side from two turns ago with probability <i>p</i>, otherwise it flips. All 48 foragers see the same sequence. Each bets before seeing food and learns the true side even after a miss.</p>
+<p>Each founder has six random bits for its rule and a seventh, initially off, to enable memory. A creature reads its internal bit to guess, then uses that bit and the revealed meal to update it. Its state starts at zero each generation. Memory costs <i>c</i> per turn whenever enabled, even if ignored.</p>
+<p>After 128 meals, sample 48 offspring with replacement. A parent’s weight is 1024 × 2<sup>8 × (hit fraction − upkeep)</sup>, rounded to the nearest integer. Each birth has one chance in eight to flip one uniformly chosen genetic bit. Repeat 48 times, continuing the food sequence. Pick the most common final genotype, breaking ties by first appearance.</p>
+<p>A separate stream supplies 128 warm-up meals and 512 test meals. A twin uses the same readout and pays the same costs with its state held at zero. The two-bit expert knows <i>p</i>. A separate, cost-free fixed guess earns 0.5 per turn in expectation.</p>
+<p>The browser recomputes the history from its seed. All one million final records matched the independently implemented C++ simulation byte for byte. Intermediate trajectories are reconstructed. This exploratory study has no external preregistration.</p></details>
+<details><summary>The equation and its limits</summary>
+<p>For 0 &lt; p &lt; 1, the best fixed deterministic one-bit predictor has long-run accuracy</p>
+<div class="formula">½ + |1 − 2p| / [4(1 + p)]</div>
+<p>When the second term exceeds upkeep, the best circuit pays for itself on average. Selection is stochastic and lives are short. At p = 0.996 a rule that permanently latches after one signal can win over 128 meals, even though its advantage disappears in the long run.</p>
+<p>The unit of replication is a population. The CSV includes 95% Wilson intervals for the fraction with memory enabled in the most common rule, and standard errors across populations for the paired accuracy gain. These are pointwise estimates. Cells on a grid invite chance extremes.</p>
+<a href="https://github.com/amyleesterling/63-astra-lab/blob/main/dist/tomorrow/analysis/THEORY.md">Follow the proof and exact checks ↗</a></details>
+<details><summary>Reproduce the study &amp; explore related work</summary>
+<p><a href="https://github.com/amyleesterling/63-astra-lab/tree/main/dist/tomorrow">Code, raw records and instructions ↗</a> · <a href="analysis/PLAN.md" download>Design note</a> · <a href="data/sha256.txt" download>Checksums</a></p>
+<p>For a different evolutionary model built around guessing, see Seoane &amp; Solé, <a href="https://doi.org/10.1098/rsos.172221">Information theory, predictability and the emergence of complex life</a> (2018). For a physical treatment of memory, prediction and dissipation, see Still and colleagues, <a href="https://doi.org/10.1103/PhysRevLett.109.120604">Thermodynamics of Prediction</a> (2012).</p>
+<p>Back in the lab, <a href="../memory/">The Shape of a Memory</a> asks how a physical trace could persist. Here we ask when a trace can help.</p></details>
+</section>
+<footer><a class="home" href="../"><img width="30" src="../star.svg" alt="">Lumi’s Laboratory</a><a href="#surface">Return to the surface ↑</a></footer>
+</main></body></html>

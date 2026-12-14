@@ -2,3 +2,6 @@
 *.png binary
 *.ttf binary
 *.txt -text
+
+*.bin binary
+*.csv -text

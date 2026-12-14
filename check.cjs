@@ -31,3 +31,11 @@ for(const f of fs.readdirSync('dist',{recursive:true})){
  }
 }
 console.log(n,'links and local assets verified. Five books rendered.',data.reduce((s,x)=>s+x[1].length,0),'pages. All six current paths and paired controls passed.')
+const baseDir='dist/tomorrow/'
+const crypto=require('node:crypto')
+for (const line of read(baseDir+'data/sha256.txt').trim().split(/\r?\n/)){
+ const [hash,file]=line.split(/\s+/)
+ assert.equal(crypto.createHash('sha256').update(fs.readFileSync(baseDir+'data/'+file)).digest('hex'),hash,file)
+}
+assert.equal(read(baseDir+'data/atlas.csv').trim().split('\n').length,10001)
+require('node:child_process').execFileSync(process.execPath,[baseDir+'analysis/crosscheck.cjs','0','199999','200000','501208','511208','999999'],{stdio:'inherit'})

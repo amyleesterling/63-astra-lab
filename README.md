@@ -1,16 +1,17 @@
 # 63-astra-lab
 Lumi lab · **Lumi’s Laboratory**
 
-Six little worlds about how the universe looks, sounds, changes and remembers. A private hosted edition accompanies this public source collection.
+Six little worlds and a million simulated oceans about how the universe looks, sounds, changes and remembers. [Visit the laboratory](https://lumis-laboratory.amysterling.chatgpt.site/) or [meet Pip in The First Tomorrow](https://lumis-laboratory.amysterling.chatgpt.site/tomorrow/).
 
 ![The observatory above the clouds](dist/observatory.png)
 
 ## Start here
 
-Run `python3 -m http.server 8000 --directory dist` and open [the laboratory](http://localhost:8000). All six exhibits work with static hosting. Use one origin if you want the books and garden to share progress. The browser stores progress locally, and sound begins on request. No server account or API key is needed.
+Run `python3 -m http.server 8000 --directory dist` and open [the laboratory](http://localhost:8000). All exhibits work with static hosting. Use one origin if you want the books and garden to share progress. The browser stores progress locally, and sound begins on request. No server account or API key is needed.
 
 | Room | Something to try |
 | --- | --- |
+| [The First Tomorrow](dist/tomorrow/) | Replay any of a million evolving populations. Give Pip a different one-bit mind. [Proof](dist/tomorrow/analysis/THEORY.md) · [Data and reproduction](dist/tomorrow/README.md) |
 | [The Museum of Borrowed Senses](dist/senses/) | Reveal flower patterns, call like a bat or explore a web. Twelve animals share one pond. |
 | [The Infinite Story Garden](dist/garden/) | Give Fig a treasure. Finish two branching tales and let their characters meet. |
 | [The Electric Forest](dist/forest/) | Switch on sound and ride a reconstructed mouse dendrite. |
