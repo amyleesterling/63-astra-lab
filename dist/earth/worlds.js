@@ -23,7 +23,7 @@ function layer(fn){
  g=p.getContext('2d');g.setTransform(D,0,0,D,.2*W*D,.2*H*D);
  fn();g=screenCtx;return p
 }
-function resize(){
+function resize(photosOnly=false){
  W=innerWidth;H=innerHeight;D=min(2,devicePixelRatio||1,sqrt(2600000/(W*H)));
  canvas.width=Math.round(W*D);canvas.height=Math.round(H*D);
  const low=H<=550&&W>H, narrow=W<=770&&!low;
@@ -37,6 +37,7 @@ function resize(){
  seed=71717+habitat;
  if(back){back.width=0;back=null}
  if(flora){flora.width=0;flora=null}
+ if(photosOnly)return;
  back=layer([sea,cloud,sea,meadow][habitat]);
  if(habitat===1||habitat===3)flora=layer(foreground);
 }

@@ -122,7 +122,7 @@ function respond(){
   txt=option?'Same temperature. Menthol makes it easier for TRPM8 channels to open.':s>.6?'Cooling favors open TRPM8 channels.':'Fewer TRPM8 channels tend to open here. Try adding mint.';break
  }
  $('read').innerHTML=txt;$('try').textContent=button;$('unit').textContent=unit
- slider.setAttribute('aria-valuetext',unit);plot();draw()
+ slider.setAttribute('aria-valuetext',unit);plot();draw();updateExchange()
 }
 let audio
 $('try').onclick=()=>{
@@ -165,7 +165,10 @@ function draw(){
 function describe(which){
  picked=which
  pins.forEach((p,k)=>p.setAttribute('aria-pressed',String(which===k)))
- $('inspect').innerHTML=which<0?'Drag to rotate this 3D teaching model. Select a label to look closer. <a href="#archive">See measured cells</a>':'<b>'+label.parts[which][0]+'</b> · '+label.parts[which][1]
+ $('inspect').innerHTML=which<0?'Drag to turn the model. Tap a label to look closer. <a href="#archive">See measured cells</a>':'<b>'+label.parts[which][0]+'</b> · '+label.parts[which][1]
+ if((id==='hearing'&&which===2)||(id==='cold'&&which===1)||(id==='sight'&&which===0)){
+   const a=$('closeLook').cloneNode(true);a.removeAttribute('id');$('inspect').append(a)
+ }
  draw()
 }
 function state(){
@@ -214,7 +217,7 @@ $('playRoute').onclick=()=>{
  else{if(progress>=1&&at>0)identify(at+1,true);else{if(!at)progress=0;travel=true;$('playRoute').textContent='Pause pathway'}}
 }
 $('journey').onclick=()=>{
- $('relay').scrollIntoView({block:'start'});identify(0,!reduced.matches)
+ $('relay').scrollIntoView({block:'start'});identify(0,!reduced.matches);setFreeze(true)
 }
 $('backToCell').onclick=()=>{window.scrollTo(0,0);travel=false;identify(at)}
 function build(){
@@ -235,6 +238,100 @@ function notes(){
 }
 $('openNotes').onclick=notes;$('close').onclick=()=>$('notes').close()
 $('notes').onclick=e=>{if(e.target===$('notes')){let b=e.target.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)e.target.close()}}
+// One physical stimulus, its immediate partner, and a way to test a prediction.
+const answered=new Set(), detail=$('detailView')
+let detailSeen=false,frozen=reduced.matches,phase=.23,sound=true,setupShown=false
+const deepLinks={'ribbon-synapse':'hearing','mint':'cold'}
+const links={
+ sight:['Follow a flash through the retina','retina.html'],
+ hearing:['Watch the ribbon synapse','#ribbon-synapse'],
+ cold:['Watch the cold gates','#mint']
+}
+function setFreeze(v){
+ frozen=v;$('freeze').textContent=frozen?'Play':'Pause'
+}
+function cutaway(){
+ if($('exchange').hidden)return
+ const o=ctxOf(detail);if(!o)return
+ if(id==='hearing')drawRibbon(...o,phase,sound)
+ if(id==='cold')drawCold(...o,phase,current(value),option)
+ $('moment').value=Math.floor(phase*1000)
+}
+function updateExchange(){
+ if($('exchange').hidden)return
+ const mint=id==='cold'
+ $('skinTemp').value=value;$('temp').textContent=value+' °C'
+ $('change').textContent=mint?(option?'Remove menthol':'Add menthol'):(sound?'Try quiet':'Try sound')
+ $('situation').textContent=mint?(option?'The thermometer stayed put. Menthol makes it easier for these gates to open.':'Leave the temperature here and add menthol. Can the nerve send a stronger signal without a cooler fingertip?'):(sound?'Sound bends the bristles. On the exciting part of the swing, more calcium enters the hair cell and more packets release their contents.':'Even in a quiet room, the hair cell can release a packet. The nerve can fire in silence.')
+ cutaway()
+}
+function context(){
+ const p=partners[id],mint=id==='cold',hearing=id==='hearing'
+ $('recipient').textContent=p.partner;$('stimulus').textContent=p.input;$('onward').textContent=p.onward
+ $('evidence').textContent=p.citation;$('evidence').href=p.source
+ $('talk').hidden=true;$('moreTalk').setAttribute('aria-expanded','false');$('moreTalk').textContent='More context'
+ $('closeLook').hidden=!links[id]
+ if(links[id]){const [name,address]=links[id];$('closeLook').textContent=name;$('closeLook').href=address}
+ $('exchange').hidden=!(mint||hearing)
+ if(!mint&&!hearing)return
+ phase=mint?.5:.23;sound=true;setFreeze(reduced.matches)
+ $('coldPanel').hidden=!mint
+ $('exchangeTag').textContent=mint?'Inside a fingertip  /  TRPM8':'Inside the cochlea  /  Ribbon synapse'
+ $('exchangeTitle').innerHTML=mint?'Can a molecule <em>feel cold?</em>':'How does sound <em>cross a gap?</em>'
+ $('explain').textContent=mint?'The blue dots are positive ions entering the nerve ending. Enough current can trigger a spike farther down the same cell. Its first stop on this route is the dorsal horn of the spinal cord.':'Gold dots of glutamate cross the gap. They open AMPA receptors on the lavender tip of a type I spiral ganglion neuron. If the voltage rises enough, that neuron fires a spike toward the brainstem.'
+ detail.setAttribute('aria-label',$('explain').textContent)
+ $('key').textContent=mint?'Green dots mark menthol. Gold spikes show a possible response. Channel shapes and firing rates are illustrative. The model leaves out adaptation.':'Cyan dots represent calcium. The gap is enlarged and events are slowed. Packet counts illustrate the difference between sound and quiet. This is a silent close-up.'
+ $('detailSource').textContent=mint?'Human TRPM8 in 3D · PDB 8BDC':'Study of the hair cell synapse'
+ $('detailSource').href=mint?'https://www.rcsb.org/3d-view/8BDC':p.source
+}
+$('moreTalk').onclick=()=>{
+ const show=$('talk').hidden
+ $('talk').hidden=!show;$('moreTalk').textContent=show?'Less context':'More context';$('moreTalk').setAttribute('aria-expanded',String(show))
+}
+$('freeze').onclick=()=>setFreeze(!frozen)
+$('moment').oninput=e=>{setFreeze(true);phase=+e.target.value/1000;cutaway()}
+$('change').onclick=()=>{
+ if(id==='cold')option=!option
+ else sound=!sound
+ phase=id==='cold'?.5:.23;respond()
+}
+$('skinTemp').oninput=e=>{slider.value=e.target.value;respond()}
+$('toBrain').onclick=()=>$('journey').click()
+new IntersectionObserver(([entry])=>detailSeen=entry.isIntersecting).observe(detail)
+new ResizeObserver(cutaway).observe(detail)
+function progressText(){
+ $('progress').textContent=answered.size+' of 8 explored'
+}
+function instrument(condition){
+ const [number,alt]=puzzles[id][condition]
+ option=alt;slider.value=number;respond()
+ setupShown=condition==='setup'
+ $('repeat').textContent=setupShown?'See the change':'See the start'
+}
+function mystery(){
+ const puzzle=puzzles[id]
+ $('mystery').open=false;$('question').textContent=puzzle.question;progressText()
+ $('options').replaceChildren();$('round').hidden=true;$('answer').textContent=''
+ puzzle.options.forEach((name,i)=>{
+   const b=document.createElement('button');b.textContent=name
+   b.onclick=()=>{
+     answered.add(id);progressText();instrument('reveal')
+     Array.from($('options').children).forEach((btn,j)=>{btn.setAttribute('aria-pressed',String(j===i))})
+     $('answer').textContent=(puzzle.answer===i?'You got it! ':'Look again. ')+puzzle.why
+     $('round').hidden=false
+     $('another').textContent=answered.size<8?'Next mystery':'Explore another sense'
+   }
+   $('options').append(b)
+ })
+}
+$('mystery').ontoggle=()=>{if($('mystery').open&&$('round').hidden)instrument('setup')}
+$('repeat').onclick=()=>instrument(setupShown?'reveal':'setup')
+$('another').onclick=()=>{
+ const order=ids.slice(ids.indexOf(id)+1).concat(ids.slice(0,ids.indexOf(id)))
+ const next=order.find(x=>!answered.has(x))||order[0]
+ select(next);$('mystery').open=true;$('instrument').scrollIntoView({block:'start'})
+ $('options').firstChild.focus({preventScroll:true})
+}
 function select(k,write=true){
  id=k;item=scenes[k];label=window.labels[k]
  if(write&&location.hash!=='#'+id)history.pushState(null,'','#'+id)
@@ -257,7 +354,7 @@ function select(k,write=true){
  $('slider').setAttribute('aria-label',item[4])
  option=false;headAngle=0;picked=-1;modelTime=routeTime=0
  zoom=1;yaw=.24;tilt=.2
- build();respond();describe(-1)
+ context();mystery();build();respond();describe(-1)
  if(!first&&write&&window.scrollY>180)window.scrollTo(0,0)
  first=false
 }
@@ -273,7 +370,10 @@ for(let i=0;i<3;i++){
 const hash=()=>location.hash.slice(1)
 function navigate(){
  const k=hash()||'sight'
- if(k==='vanish'){
+ if(Object.hasOwn(deepLinks,k)){
+   if(id!==deepLinks[k])select(deepLinks[k],false)
+   $('exchange').scrollIntoView()
+ }else if(k==='vanish'){
    if(id!=='sight')select('sight',false)
    $('vanish').scrollIntoView()
  }else if(ids.includes(k)){
@@ -282,8 +382,15 @@ function navigate(){
  }
 }
 window.addEventListener('hashchange',navigate)
+document.addEventListener('click',e=>{
+ const link=e.target.closest('a[href^="#"]')
+ if(link&&link.hash===location.hash&&Object.hasOwn(deepLinks,hash())){
+   e.preventDefault();navigate()
+ }
+})
 select(ids.includes(hash())?hash():'sight',false);state()
-document.fonts.ready.then(()=>{draw();plot();drawPath()})
+if(Object.hasOwn(deepLinks,hash()))navigate()
+document.fonts.ready.then(()=>{draw();plot();drawPath();cutaway();if(Object.hasOwn(deepLinks,hash()))navigate()})
 const resize=new ResizeObserver(()=>{draw();plot();drawPath()})
 for(let el of [cell,chart,road])resize.observe(el)
 new IntersectionObserver(([e])=>seen=e.isIntersecting).observe(cell)
@@ -296,6 +403,7 @@ function tick(ms){
  const delta=min(.12,(ms-last)*.001);last=ms
  if($('notes').open)return
  if(seen&&!paused){modelTime+=delta;draw()}
+ if(detailSeen&&!frozen&&!$('exchange').hidden){phase=(phase+delta/4)%1;cutaway()}
  if(pathSeen&&travel){
    progress+=delta/3.4;routeTime+=delta
    if(progress>=1){if(at+1<label.route.length)identify(at+1,true);else identify(at)}

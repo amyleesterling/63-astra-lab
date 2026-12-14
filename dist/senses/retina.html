@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030c1f">
+<title>Follow a flicker · The Museum of Borrowed Senses</title>
+<link rel="icon" href="../star.svg"><link rel="stylesheet" href="../lab.css"><link rel="stylesheet" href="retina.css">
+<script defer src="rhodopsin.js"></script><script defer src="molecule.js"></script>
+<script defer src="sculptures.js"></script><script defer src="circuit.js"></script><script defer src="routes.js"></script>
+<script defer src="retina.js"></script></head>
+<body><main>
+<header><a class="home" href="./#sight"><img src="../star.svg" width="31" alt="">Borrowed Senses</a>
+<a href="./#archive">Real cells</a></header>
+<section class="deck" aria-label="Journey through night vision">
+<div class="mast"><h1>Follow a <i>flicker.</i></h1>
+<div class="switch" role="group" aria-label="Change the light at the center"><button id="up" aria-pressed="true">Brighten</button><button id="down" aria-pressed="false">Dim</button></div></div>
+<nav id="stops" aria-label="Follow the retinal circuit"></nav>
+<div class="viewer">
+<div class="art">
+<canvas id="scene" tabindex="0" aria-label="Drag to turn the model. Use left and right arrow keys to rotate."></canvas>
+<div class="overlay"><span id="scale"></span><button id="freeze" aria-label="Pause animation">Pause</button></div>
+<div class="under"><span>Drag to turn</span><button id="focus">See retinal up close</button></div>
+</div>
+<div class="words">
+<div id="story" aria-live="polite" aria-atomic="true"><div id="kicker"></div><h2 id="heading"></h2><p id="what"></p></div>
+<div id="travel"><button id="previous">Back</button><button class="go" id="play">Play journey</button><button id="next">Next</button></div>
+<details id="deeper"><summary id="how">Look closer</summary><p id="explanation"></p><a id="measured"></a></details>
+</div>
+</div>
+</section>
+<noscript>Turn on JavaScript to explore these models.</noscript>
+<section class="neighbors"><h2>Who else is here?</h2><p>These neighbors help shape the picture. Visit one, then return to the same point in the rod pathway.</p>
+<div role="group" aria-label="Nearby cells" id="neighbors"><button data-key="cone">Cone</button><button data-key="horizontal">Horizontal cell</button><button data-key="glia">Müller glia</button></div>
+</section>
+<section id="ruler"><h2>How far did we go?</h2>
+<p>The adult optic nerve is about as long as <strong>37,500 rod discs</strong> laid edge to edge. Each tick below is a tenfold jump in length.</p>
+<div class="scaleLine"><span>1 nm</span><span>1 µm</span><span>1 mm</span><span>10 cm</span><b id="marker"></b></div>
+<div id="sizes" aria-label="Compare lengths"></div><p id="reading" role="status"></p>
+</section>
+<details class="notes"><summary>What’s measured? What’s drawn?</summary>
+<p>The rotating molecular view uses X-ray coordinates from <a href="https://www.rcsb.org/structure/1U19">PDB 1U19</a>, chain A of bovine rhodopsin, a mammalian example. The trace joins 348 backbone alpha carbons. Gold marks the 20 carbons of retinal, with its attachment to lysine 296. The two white carbons mark the light-sensitive bond. Only the dark structure is shown. The moving glow marks the site of the change.</p>
+<p>The rod, circuit and head are teaching models at different magnifications. Colors, timing, particle counts and spacing are illustrative. Gold in the circuit picks out the selected cell. Brighten and Dim compare changes around a low background at the center of a receptive field. The OFF example follows a rise in firing when light fades. Real circuits branch and adapt. The independently traced human cells in the collection come from different samples.</p>
+<ul>
+<li><a href="https://doi.org/10.1016/j.jmb.2004.07.044">Okada et al. · Dark rhodopsin</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/1925597/">Retinal isomerization</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4259819/">Atomic force microscopy of human and mouse rod discs</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK52768/">How rods respond to light</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/31260035/">The human rod pathway</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10327572/">Mouse OFF pathways</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK11521/">Bipolar cell circuits</a></li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12143749/">Horizontal cell feedback</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/15390100/">Glutamate uptake by Müller cells in mice</a></li>
+<li><a href="specimen-credits.html#NMO_53280">Kántor et al. · Human AII tracing and data credit</a> · <a href="https://doi.org/10.1038/eye.2016.141">Human optic nerve length</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2859811/">Mapping visual pathways with MRI</a></li>
+</ul></details>
+<details class="notes" id="nodes"><summary>Open this protein in Molecular Nodes</summary>
+<p>In Blender with <a href="https://bradyajohnston.github.io/MolecularNodes/tutorials/importing.html">Molecular Nodes</a> installed, fetch PDB <strong>1U19</strong> and keep the ligand RET. Here is a <a href="https://bradyajohnston.github.io/MolecularNodes/api/">Python console recipe</a> for the Blender extension. It loads the full deposited structure including both protein chains. Select chain A for the one in this exhibit.</p>
+<pre id="recipe">import bl_ext.blender_org.molecularnodes as mn
+eye = mn.Molecule.fetch("1U19")
+eye.add_style("cartoon")
+eye.add_style("ball_and_stick", selection="resname RET")</pre>
+<a href="https://files.rcsb.org/download/1U19.pdb">Download original PDB</a> · <a href="https://www.rcsb.org/3d-view/1U19">Explore all atoms in 3D</a>
+</details>
+<footer><a href="./#vanish">Find your blind spot</a><a href="../letters/#eyes">Read the letter to Bea</a></footer>
+</main></body></html>

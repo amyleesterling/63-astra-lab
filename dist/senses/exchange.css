@@ -1,0 +1,36 @@
+[hidden]{display:none!important}
+.contact{margin-top:.85rem;font-size:1rem;line-height:1.5}
+.contact strong{color:var(--aqua);margin-right:.24em}
+.contactLinks,.cutControls,.sources,#round,.scrub,#coldPanel label{display:flex;align-items:center;gap:.45rem 1.15rem;flex-wrap:wrap}
+.contactLinks a,.contactLinks button,.sources a,#round button{display:inline-flex;align-items:center;min-height:44px;font-size:1rem;padding:0}
+.contactLinks a{color:var(--gold)}
+.contactLinks button,#round button{color:var(--blue);border:0;background:none;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#afd7ff66}
+#talk p{margin:.5rem 0}#talk a{font-size:.94rem}
+.inspect{font-size:.91rem;min-height:0;margin-top:.32rem}
+.mystery{border-top:1px solid var(--line);margin-top:1.15rem;padding-top:.35rem;max-width:32rem}
+.mystery summary{color:var(--aqua);cursor:pointer;min-height:44px;line-height:2.9rem}
+.mystery summary span:first-child{font-weight:600}
+#progress{float:right;color:var(--dim);font-size:.9rem}
+.mystery h3{font-size:1.42rem;line-height:1.23;letter-spacing:-.025em;margin:.6rem 0 1rem}
+#answer:not(:empty){margin:.9rem 0 .35rem;color:var(--light)}
+#exchange{border-top:1px solid var(--line);padding:clamp(1.25rem,4vw,4rem) 0}
+#exchange h2{margin:.7rem 0 1.3rem}
+.cutaway{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:5%;align-items:center}
+#detailView{display:block;width:100%;aspect-ratio:1.55;background:radial-gradient(ellipse,#123c5d78,transparent 72%);border-radius:1.25rem}
+.cutControls{justify-content:center;gap:.6rem;margin:.85rem 0 .22rem}
+.scrub{color:var(--dim);font-size:.92rem;max-width:28rem;margin:auto}
+#exchange input{height:38px;accent-color:var(--aqua);min-width:0;margin:0;flex:1}
+#skinTemp{width:100%}
+#coldPanel label{justify-content:space-between}#temp{color:var(--gold);font-variant-numeric:tabular-nums}
+#exchange p{margin:0 0 1rem}
+#situation{color:var(--gold);font-size:1.15rem}
+.sources a{font-size:.94rem}
+@media(max-width:750px){
+ .cutaway{grid-template-columns:100%;gap:1rem}
+ #detailView{aspect-ratio:1.12}
+ .contactLinks{gap:0 .85rem}
+ #exchange h2{font-size:2rem;margin-bottom:.65rem}
+ #situation{font-size:1.05rem}
+ .contactLinks a,.contactLinks button{font-size:.97rem}
+}
+@media(max-width:370px){.mystery summary #progress{font-size:.8rem}.mystery summary{font-size:.92rem}}

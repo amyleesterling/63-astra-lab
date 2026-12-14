@@ -115,3 +115,67 @@ main p{font-size:14px}
 main h1{font-size:24px}
 .caption{font-size:11px}
 }
+/* The cutaway and its soft surround use the same undistorted still. */
+#photograph,#wash,#frame,#still{position:absolute;inset:0;pointer-events:none}
+#photograph{overflow:hidden;opacity:0;background:#011321}
+.photo #photograph.ready{opacity:1;transition:opacity .55s}
+.photo #earth{opacity:0}
+#wash{width:100%;height:100%;object-fit:cover;filter:blur(33px) brightness(.72);transform:scale(1.18)}
+#frame,#still{width:1024px;height:1024px;transform-origin:top left}
+#frame{will-change:transform;mask-image:linear-gradient(to bottom,transparent,#000 11%,#000 92%,transparent)}
+#still{mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
+#still[src="flukes.webp"]{mask-image:linear-gradient(to right,transparent,#000 2.4%,#000 98%,transparent)}
+.photo .veil{background:linear-gradient(#011421bf,transparent 18%,transparent 71%,#00132185 90%,#01111eee),linear-gradient(60deg,#011220 5%,#001422c7 24%,transparent 54%)}
+.edition{position:absolute;left:var(--edge);top:calc(78px + env(safe-area-inset-top));display:flex;background:#0215259e;backdrop-filter:blur(14px);border:1px solid #ffffff50;border-radius:30px;padding:3px}
+.edition button{padding:0 15px;font-size:.94rem;min-height:39px;border-radius:24px}
+.edition button[aria-pressed=true]{color:#071d2b;background:var(--ice)}
+#pictureState{position:absolute;top:calc(136px + env(safe-area-inset-top));left:var(--edge);font-size:14px;text-shadow:0 1px 5px black}
+header,.zoom,.edition{z-index:1}
+.zoom{top:calc(82px + env(safe-area-inset-top));transform:none;display:flex;gap:6px}
+.zoom button,.tools button{background:#04192794}
+@media(min-width:771px) and (orientation:landscape) and (min-height:551px){
+ .photo main{width:min(38vw,595px);max-height:calc(100% - var(--nav) - 160px);overflow:auto}
+ .photo h1{font-size:clamp(40px,min(5.3vw,8vh),84px);text-wrap:balance}
+ .photo .actions{gap:clamp(9px,1.4vw,22px)}
+ .photo #forward{padding:0 14px}
+ .photo .zoom{top:auto;bottom:calc(var(--nav) + 15px)}
+}
+@media(min-width:771px) and (max-width:1050px) and (orientation:landscape){
+ .photo main{width:42vw}
+ #chapters button:before{width:14px}
+ .actions button{font-size:.89rem}
+}
+@media(orientation:portrait),(max-width:770px) and (min-height:551px){
+ .photo .veil{background:linear-gradient(#001321e6,transparent 24%,transparent 45%,#01121ebe 64%,#01121efc 90%)}
+ .photo main{max-width:calc(100vw - 2 * var(--edge));max-height:calc(100% - var(--nav) - 205px);overflow:auto}
+ .photo h1{font-size:clamp(29px,8vw,50px)}
+ .edition,.zoom{top:calc(75px + env(safe-area-inset-top))}
+ .zoom{right:var(--edge)}
+}
+@media(max-width:770px){
+ .lab{font-size:0;gap:0}
+ .name{display:block;top:50%;left:calc(var(--edge) + 36px);transform:translateY(-50%);font-size:clamp(16px,4.6vw,22px)}
+ .edition{top:calc(63px + env(safe-area-inset-top));padding:2px}
+ .edition button{font-size:.88rem;padding:0 10px;min-height:36px}
+ .zoom{top:calc(63px + env(safe-area-inset-top));gap:4px;right:var(--edge)}
+ .zoom button{width:41px;height:41px}
+}
+@media(max-width:365px){
+ :root{--edge:11px}
+ .lab svg{width:23px}
+ .name{left:calc(var(--edge) + 29px);font-size:16px}
+ .tools button{width:39px;height:39px}
+ .edition button{padding:0 8px}
+ .zoom button{width:37px;height:39px}
+ .actions{gap:6px}
+ #tour{gap:4px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ .name{display:none}
+ .lab{font-size:15px;gap:8px}
+ .zoom{top:auto;bottom:calc(var(--nav) + 8px)}
+ .edition{left:50%;transform:translateX(-50%);top:4px}
+ .photo main,main{max-height:calc(100% - var(--nav) - 59px);overflow:auto}
+ .photo .veil{background:linear-gradient(90deg,#001421f7,#001120ad 38%,transparent 62%),linear-gradient(#00122199,transparent 25%,transparent 64%,#001321c7)}
+}
+@media(prefers-reduced-motion:reduce){.photo #photograph.ready,button{transition:none}}

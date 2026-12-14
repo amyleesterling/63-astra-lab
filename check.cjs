@@ -58,8 +58,16 @@ require('node:child_process').execFileSync(process.execPath,[baseDir+'analysis/c
 
 {
  const context={window:{}}
- for(const file of ['labels','scotopic'])vm.runInNewContext(read('dist/senses/'+file+'.js'),context)
- const {labels,scotopic}=context.window
+ for(const file of ['labels','scotopic','partners','puzzles'])vm.runInNewContext(read('dist/senses/'+file+'.js'),context)
+ const {labels,scotopic,partners,puzzles}=context.window
+ for(const key of Object.keys(labels)){
+   const {input,partner,onward,source}=partners[key]
+   assert(input&&partner&&onward&&source.startsWith('https://'),key)
+   const {options,answer,setup,reveal,why}=puzzles[key]
+   assert(options.length===2&&options[answer]&&why,key)
+   for(const [value,alternate] of [setup,reveal])assert(Number.isFinite(value)&&typeof alternate==='boolean',key)
+   assert.notDeepEqual(setup,reveal,key)
+ }
  assert.equal(scotopic.length,401)
  assert.equal(scotopic[507-380],Math.max(...scotopic))
  const exhibits=Object.values(labels)
@@ -67,6 +75,22 @@ require('node:child_process').execFileSync(process.execPath,[baseDir+'analysis/c
  assert.equal(exhibits.flatMap(e=>e.route).length,42)
  assert(exhibits.every(e=>e.parts.length===3))
  console.log('Human gallery verified. 24 anatomy labels, 42 pathway stops and the CIE scotopic peak at 507 nm.')
+}
+
+{
+ const {ca,retinal,bonds,lys296}=vm.runInNewContext(read('dist/senses/rhodopsin.js')+'\nRHODOPSIN')
+ assert.equal(ca.length,348)
+ assert.equal(retinal.length,20)
+ assert.deepEqual(lys296[0],ca[295])
+ const distance=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]))
+ assert(bonds.some(([a,b])=>a===10&&b===11))
+ for(const d of [distance(retinal[10],retinal[11]),distance(lys296.at(-1),retinal[14])])assert(d>1.2&&d<1.5,d)
+ for(const f of ['forest/cover','earth/pacific','earth/flukes','earth/forest','earth/ice','earth/dew','senses/bee','senses/bloom','senses/garden']){
+   const bytes=fs.readFileSync('dist/'+f+'.webp')
+   assert.equal(bytes.toString('ascii',8,12),'WEBP',f)
+   assert.equal(bytes.readUInt32LE(4)+8,bytes.length,f)
+ }
+ console.log('All eight prediction pairs, molecular landmarks in 1U19 and nine WebP assets checked.')
 }
 
 {
@@ -170,16 +194,25 @@ for(const file of ['cells.js','grove.js','lens.js'])vm.runInContext(fs.readFileS
 vm.runInContext(`
 for(let i=0;i<3;i++){
  const b=trees.find(x=>x.i===i)
+ traceFrom(b,b.crown)
  assert.equal(b.axon.length-1,[80,13,101][i])
  assert.equal(round(10*b.tip),[7476,7546,5711][i])
  assert.equal(round(10*b.reach[2]),[960,210,1209][i])
+ for(const [index,fraction] of [[b.crown,1],[b.side,.53],[b.n[b.crown].parent,.27]]){
+ traceFrom(b,index,fraction)
+ const active=new Set()
+ for(let k=index;k>0;k=b.n[k].parent)active.add(k)
+ assert.equal(b.seq.length,active.size+1)
+ assert.equal(b.n[index].start,0)
+ assert.equal(b.n[index].extent,fraction)
  for(let k=1;k<b.n.length;k++){
   const a=b.n[k],p=b.n[a.parent],out=a.type===2
   assert(a.parent>=0&&a.parent<k&&a.path>p.path)
   assert(p.type===1||p.type===a.type)
+  if(!out&&!active.has(k)){assert.equal(a.extent,0);continue}
   assert(a.start<a.stop)
   assert(out?a.start>=departure:a.stop<=arrival)
-  assert.equal(front(a,a.start),out?0:1)
+  assert.equal(front(a,a.start),out?0:k===index?fraction:1)
   assert.equal(front(a,a.stop),out?1:0)
   assert.equal(onSegment(a,a.start),true)
   assert.equal(onSegment(a,a.stop),false)
@@ -187,9 +220,10 @@ for(let i=0;i<3;i++){
  }
  for(let j=0;j<1200;j++){
   const t=j/200,at=b.n.filter(a=>onSegment(a,t))
-  if(t<arrival){assert(at.some(a=>a.type===3));assert(at.some(a=>a.type===4));assert(!at.some(a=>a.type===2))}
+  if(t<arrival){assert.equal(at.length,1);assert(active.has(b.n.indexOf(at[0])))}
   if(t>=arrival&&t<departure){assert.equal(at.length,0);assert(flare(t)>.999)}
   if(t>=departure&&t<finish){assert.equal(at.length,1);assert.equal(at[0].type,2)}
+ }
  }
 }
 for(const [w,h] of [[360,740],[960,640],[720,360]]){
@@ -214,6 +248,10 @@ for(const [w,h] of [[360,740],[960,640],[720,360]]){
  $('trace').onclick()
  for(let i=0;i<3;i++){
   $('sample').value=i;$('sample').onchange()
+  $('switchBranch').onclick()
+  assert($('explain').textContent.includes('basal'))
+  $('switchBranch').onclick()
+  assert($('explain').textContent.includes('apical'))
   for(const id of ['soma','axon','dendrites']){
    $(id).onclick();assert.equal($(id)['aria-pressed'],'true')
    assert($('explain').textContent.length>50)
@@ -224,9 +262,25 @@ for(const [w,h] of [[360,740],[960,640],[720,360]]){
  $('leaveLens').onclick();assert(!$('lens').open)
 }
 pause();const then=t;advance(.5);assert.equal(then,t)
-pulseTree(innerWidth/2,innerHeight/2);assert.equal(recent.manual,t)
-advance(.1);draw()
+Object.assign(cam,{x:0,y:4,z:0,yaw:0,pitch:.2})
+draw()
+const firstTree=trees[0],soma=firstTree.n[0]
+pulseTree(soma.px/dpr,soma.py/dpr)
+assert.equal(recent,firstTree)
+const side=firstTree.n[firstTree.index]
+assert.equal(side.type,3)
+assert(side.px>0&&side.px<W&&side.py>0&&side.py<H)
+const leaf=firstTree.n.find(a=>a.type===3&&a.d>.24&&a.px>20&&a.px<W-20&&a.py>20&&a.py<H-20&&a.path>35)
+const p=firstTree.n[leaf.parent],x=mix(p.px,leaf.px,.5),y=mix(p.py,leaf.py,.5)
+pulseTree(x/dpr,y/dpr);assert.equal(recent.manual,t)
+const start=recent.seq.at(-1)
+project(start.x,start.y,start.z+wrap(recent.z-cam.z))
+assert(hypot(X-x,Y-y)<2*dpr)
+advance(.1);draw();assert.equal(trees.flatMap(b=>b.heads).length,1)
+$('trace').onclick();assert($('explain').textContent.includes(recent.tip.toFixed(1)+' µm'))
+$('leaveLens').onclick()
+launchRide();assert.equal(ride.length,recent.tip);advance(2.5);draw()
 `,world)
 assert(sprites.length>100)
-console.log('Electric Forest passed · 194 axon points, dendritic convergence, soma timing, outward propagation, nine camera rides and viewer controls.')
+console.log('Electric Forest passed · 194 axon points, single-branch selection, inward travel, soma timing, outward propagation, nine camera rides and viewer controls.')
 }

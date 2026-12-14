@@ -2,8 +2,8 @@
 const worlds=[
  {name:'Hawaiian Islands',loc:'North Pacific',accent:'#b0f2ff',views:[
   ['A little giant','The smaller humpback is a calf. At birth she was already about 13 to 16 feet long. Imagine trying to tuck that baby into bed.',1,0,0],
-  ['Within reach','Watch the gap between the two whales. Humpback mothers often touch their calves with a flipper. The little one may stay close for a year before weaning.',1.97,-159,91],
-  ['A name in the water','The two halves of her tail are called flukes. The outline, scars and patches underneath help researchers recognize this mother when she returns.',1.96,311,-76]
+  ['Within reach','Look at the gap between the two whales. Humpback mothers often touch their calves with a flipper. The little one may stay close for a year before weaning.',1.97,-159,91],
+  ['A name in the water','The two halves of a humpback’s tail are called flukes. The outline, scars and patches underneath can help researchers recognize a whale when it returns.',1.96,311,-76]
  ],sources:[['NOAA Fisheries · Humpback whales and their calves','https://www.fisheries.noaa.gov/species/humpback-whale']]},
  {name:'Cloud forest',loc:'Costa Rica',accent:'#c7ffcf',views:[
   ['Cloud catchers','The mountain has put its treetops inside a cloud. Wind pushes beads of fog onto leaves. The beads gather, grow heavier and drip to the forest floor.',1,0,0],
@@ -29,24 +29,29 @@ const clamp=(v,a,b)=>max(a,min(b,v));
 const scene=()=>worlds[habitat].views[view];
 function refresh(){
  drawNow=true;let q=scene();
+ if(photo){frameShot();return}
  tz=q[2];tx=q[3]*S;ty=q[4]*S;
 }
-function show(i,j){
- const fresh=i!==habitat||!back;
+function show(i,j,force=false){
+ const fresh=force||i!==habitat||W===1;
  habitat=i;view=j;tourClock=0;
- if(fresh)resize();
- refresh();
- if(fresh||reduced){z=tz;cx=tx;cy=ty}
+ if(fresh)resize(photo);
+ const cut=fresh||plate!==shot()[1];
  const world=worlds[i],q=scene();
  $('title').textContent=q[0];$('text').textContent=q[1];
  $('place').textContent=world.name+'  ·  '+world.loc;
+ changePlate();
+ refresh();
+ if(fresh||reduced||photo&&cut){z=tz;cx=tx;cy=ty}
+ if(photo)projectStill(time);
+ if(location.hash!=='#'+shot()[0])history.replaceState(null,'','#'+shot()[0]);
  document.documentElement.style.setProperty('--ice',world.accent);
  nav.forEach((b,k)=>b.setAttribute('aria-current',String(k===i)));
  Array.from($('chapters').children).forEach((b,k)=>{
   b.setAttribute('aria-current',String(k===j));b.setAttribute('aria-label','View '+(k+1)+' of 3, '+world.views[k][0]);b.title=world.views[k][0]
  });
  if(!reduced&&$('story').animate)$('story').animate([{opacity:.1,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:420});
- if(fresh&&!reduced&&canvas.animate)canvas.animate([{opacity:.15},{opacity:1}],{duration:690});
+ if(!photo&&fresh&&!reduced&&canvas.animate)canvas.animate([{opacity:.15},{opacity:1}],{duration:690});
  if(tour&&paused)setPause(false);
  if(listening)melody(true)
 }
@@ -78,12 +83,14 @@ function render(now){
  if(tour){tourClock+=sec;if(tourClock>=14)next(1,true)}
  const ease=reduced?1:1-exp(-sec*(drag?22:4.3));
  cx+=(tx-cx)*ease;cy+=(ty-cy)*ease;z+=(tz-z)*ease;
- if(!paused||drawNow||abs(tx-cx)+abs(ty-cy)+abs(tz-z)>.0001)paint(time,z,cx,cy);
+ if(!paused||drawNow||abs(tx-cx)+abs(ty-cy)+abs(tz-z)>.0001){
+  if(photo)projectStill(time);else paint(time,z,cx,cy)
+ }
  drawNow=false;
  frame=requestAnimationFrame(render)
 }
 function zoom(k){
- drawNow=true;tz=clamp(tz*k,.78,3.8);
+ drawNow=true;moved=true;tz=clamp(tz*k,.78,photo?6:3.8);
  if(tour)setTour(false)
 }
 let drag=null;
@@ -93,8 +100,9 @@ canvas.addEventListener('pointerdown',e=>{
 });
 canvas.addEventListener('pointermove',e=>{
  if(!drag||drag.id!==e.pointerId)return;
- drawNow=true;tx=clamp(drag.ax-(e.clientX-drag.x)/tz,-W*.53,W*.53);
- ty=clamp(drag.ay-(e.clientY-drag.y)/tz,-H*.38,H*.38)
+ const dx=photo?.47*side:W*.53,dy=photo?.47*side:H*.38;
+ moved=drawNow=true;tx=clamp(drag.ax-(e.clientX-drag.x)/tz,-dx,dx);
+ ty=clamp(drag.ay-(e.clientY-drag.y)/tz,-dy,dy)
 });
 for(let type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,e=>{if(drag&&drag.id===e.pointerId)drag=null});
 canvas.addEventListener('wheel',e=>{
@@ -102,6 +110,7 @@ canvas.addEventListener('wheel',e=>{
  e.preventDefault();zoom(exp(-.0011*e.deltaY))
 },{passive:false});
 $('in').onclick=()=>zoom(1.26);$('out').onclick=()=>zoom(1/1.26);$('center').onclick=refresh;
+$('film').onclick=()=>switchStyle(true);$('drawing').onclick=()=>switchStyle(false);
 $('info').onclick=()=>$('book').showModal();$('close').onclick=()=>$('book').close();
 $('animate').onclick=()=>setPause(!paused);
 $('tour').onclick=()=>setTour(!tour);$('forward').onclick=()=>next(1);
@@ -159,5 +168,11 @@ document.addEventListener('visibilitychange',()=>{
  else audio.resume().then(()=>melody()).catch(()=>{})
 });
 let pending;
-addEventListener('resize',()=>{clearTimeout(pending);pending=setTimeout(()=>{resize();refresh();cx=tx;cy=ty;z=tz},100)});
-setPause(reduced);show(0,0);frame=requestAnimationFrame(render);
+function refit(){
+ resize(photo);refresh();cx=tx;cy=ty;z=tz;
+ if(photo)projectStill(time);
+}
+addEventListener('resize',()=>{clearTimeout(pending);pending=setTimeout(refit,100)});
+addEventListener('hashchange',openLocation);
+setPause(reduced);openLocation();frame=requestAnimationFrame(render);
+document.fonts.ready.then(()=>{if(photo&&!moved)refit()});

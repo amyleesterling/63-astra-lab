@@ -23,7 +23,8 @@
 <symbol id="snow" viewBox="0 0 24 24"><path d="M12 1v22M2 6l20 12M2 18 22 6M9 3l3 3 3-3M9 21l3-3 3 3M3 10l4-1-1-4m12 14-1-4 4-1M3 14l4 1-1 4M18 5l-1 4 4 1"/></symbol>
 <symbol id="drop" viewBox="0 0 24 24"><path d="M12 2C10 7 5 10 5 15a7 7 0 1 0 14 0c0-5-5-8-7-13ZM9 14a3.5 3.5 0 0 0 3 4"/></symbol>
 </defs></svg>
-<canvas id="earth" aria-label="Animated nature scene. Drag to explore. Zoom with + and −, or use the three views in each habitat."></canvas>
+<div id="photograph" aria-hidden="true"><img alt="" id="wash"><div id="frame"><img alt="" id="still"></div></div>
+<canvas id="earth" role="img" aria-label="Nature scene. Drag to explore. Zoom with + and −, or use the three views in each habitat."></canvas>
 <div class="veil"></div>
 <header>
 <a class="lab" href="../"><svg><use href="#home"/></svg>Laboratory</a>
@@ -34,6 +35,11 @@
 <button id="info" title="Field notes and sources" aria-label="Field notes and sources"><svg><use href="#notes"/></svg></button>
 </div>
 </header>
+<div class="edition" role="group" aria-label="Scene style">
+<button id="film" aria-pressed="true">AI still</button>
+<button id="drawing" aria-pressed="false">Illustration</button>
+</div>
+<span id="pictureState" role="status"></span>
 <aside class="zoom" aria-label="Camera controls">
 <button id="in" title="Zoom in" aria-label="Zoom in"><svg><use href="#plus"/></svg></button>
 <button id="center" title="Recenter camera" aria-label="Recenter camera"><svg><use href="#reset"/></svg></button>
@@ -46,7 +52,7 @@
 <p id="text"></p>
 </div>
 <div class="actions">
-<div id="chapters" aria-label="Views"></div>
+<div id="chapters" role="group" aria-label="Views"></div>
 <button id="forward">Next view</button>
 <button id="tour" aria-pressed="false"><svg><use href="#play"/></svg><span>Play tour</span></button>
 </div>
@@ -63,9 +69,11 @@
 <div class="caption">Earth, Elsewhere</div>
 <h2 id="bookTitle">Field notes</h2>
 <p>Look around by dragging. Use the three views to move closer, or let the tour take you through all twelve scenes. The plus and minus keys change magnification. Arrow keys move between views.</p>
-<p>These are animated field illustrations. The motion, music and changing magnifications are artistic interpretations. The animals and landscapes are drawn in code.</p>
+<p>In <strong>AI still</strong>, the camera moves over AI-generated wildlife and landscape images. These imagined scenes are not photographs or records of particular animals. The flukes show the kind of markings scientists look for. We can’t identify the mother from them.</p>
+<p>Choose <strong>Illustration</strong> to see the original moving drawings. The motion, music and changing magnifications are artistic interpretations. The sources below describe real animals and natural processes.</p>
 <section id="refs"></section>
 </dialog>
 <script src="worlds.js"></script>
+<script src="pictures.js"></script>
 <script src="earth.js"></script>
 </body></html>

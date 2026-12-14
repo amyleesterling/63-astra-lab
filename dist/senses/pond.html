@@ -86,6 +86,16 @@ article{padding:1rem 1.1rem}
 }
 @media(max-height:700px){header{padding-block:calc(env(safe-area-inset-top) + 4px) 9px}#lens button{min-height:35px;padding:.38em .9em}footer{padding-top:3px}nav{padding-top:7px}#tray button{width:44px}h2{font-size:29px}#extras button,#extras a{min-height:34px}}
 @media(max-height:620px) and (orientation:landscape){h1{display:none}header{display:flex;justify-content:space-between}#lens{position:absolute;top:calc(env(safe-area-inset-top) + 5px)}#field{margin:0}#extras{position:absolute;top:-42px;width:100%;justify-content:space-between;padding-inline:12px}#readout{max-width:47%}#task{min-height:0}#extras button,#extras a{font-size:14px}h2{font-size:24px}#tray button{width:40px}#tray{gap:8px}}
+#flowers{position:absolute;inset:0}
+#flowers button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;pointer-events:auto;min-width:40px;min-height:40px}
+#flowers button:focus-visible{outline:3px solid white;outline-offset:1px;box-shadow:0 0 1rem #a9f2ff}
+#extras #shuffle[hidden]{display:none}
+.inGarden #readout{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0;border:0}
+.inGarden #task{min-height:2.95em}
+.inGarden #extras{gap:clamp(12px,4vw,24px)}
+.inGarden footer{background:linear-gradient(transparent,#080f24c9 13%,#030c1cf7 77%)}
+@media(max-width:520px){.inGarden #task{min-height:4.35em}.inGarden h2{font-size:clamp(25px,8vw,32px)}}
+@media(max-height:620px) and (orientation:landscape){.inGarden #task{min-height:1.65em}.inGarden #extras{position:static;justify-content:center}.inGarden #extras :is(a,button){min-height:30px}}
 </style>
 <link rel="icon" href="../star.svg"></head>
 <body>
@@ -101,8 +111,8 @@ article{padding:1rem 1.1rem}
 <div id="lens" role="group" aria-label="Choose a comparison">
 <button id="borrow" aria-pressed="true">Animal clues</button><button id="human" aria-keyshortcuts="H" aria-pressed="false">Human clues</button>
 </div>
-<div id="field"><div id="readout" role="status"></div></div>
-<footer><div class="kicker"><span id="animal"></span><small id="score"></small></div><h2 id="ability"></h2><p id="task" aria-live="polite"></p><p id="extras"><button id="details">How it works</button><a id="special" href="echo.html" hidden>Open the echo chronometer</a><a id="cellLink" href="index.html#sight">Human sight</a></p>
+<div id="field"><div id="flowers" role="group" aria-label="Select flowers" hidden><button></button><button></button><button></button></div><div id="readout" role="status"></div></div>
+<footer><div class="kicker"><span id="animal"></span><small id="score"></small></div><h2 id="ability"></h2><p id="task" aria-live="polite"></p><p id="extras"><button id="details">How it works</button><button id="shuffle" hidden>New pair</button><a id="special" href="echo.html" hidden>Open the echo chronometer</a><a id="cellLink" href="index.html#sight">Human sight</a></p>
 <nav aria-label="Choose a creature"><div id="tray"></div></nav></footer>
 <canvas id="pond" tabindex="0" role="application" aria-describedby="task" aria-label="Interactive pond. Use left and right for creatures. Press Enter to try their senses. Press H to compare with humans."></canvas>
 </main>

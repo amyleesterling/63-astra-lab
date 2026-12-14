@@ -22,6 +22,24 @@
 #lens #explain{width:min(100%,780px);align-self:center;min-height:2.9em;text-wrap:balance}
 #lens .traceCredit{font-size:.88rem;color:#b3cce7}
 .traceCredit span{margin:0 .25em}
+footer .title .forest-label .vr{font-size:.94rem;color:#eef7ff}
+.forest-label .source{display:grid;line-height:1.45;font-size:.925rem;text-shadow:0 1px 4px #031329}
+.forest-label strong{font-weight:400;color:#dcf5ff}
+body.wide .forest-label .vr,body.wide .forest-label strong{display:none}
+.branchTools{display:flex;align-items:center;gap:1rem;justify-content:center}
+#switchBranch{font-size:.9rem;color:#b4fff0;flex:none}
+@media(max-width:600px){
+ .forest-label{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:.55rem}
+ footer .title .forest-label .vr,.forest-label #trace{font-size:.875rem;padding:0 .7rem}
+ .forest-label .source,footer .title .forest-label .source a{font-size:.875rem}
+ .branchTools{gap:.48rem}
+ #switchBranch{padding:0 .65rem}
+ #lens .branchTools p{text-align:left}
+}
+@media(max-width:370px){
+ .forest-label .source{grid-column:1/-1;display:flex;gap:.55rem}
+ .forest-label{gap:.35rem}
+}
 @media(max-width:740px){
  #lens .panel{gap:.5rem;padding:max(.8rem,env(safe-area-inset-top)) 3.6vw max(.8rem,env(safe-area-inset-bottom))}
  #lensTitle{font-size:clamp(1.15rem,5vw,1.85rem);max-width:9em}
@@ -30,7 +48,7 @@
  .lesson{display:grid;gap:.28rem}
  .stages{justify-content:center}.stages button{flex:1;font-size:.94rem;padding:0 .62rem}
  #lens #explain{min-height:5.68em;font-size:1rem}
- .traceCredit span{margin:0}.liveTrace{gap:.6rem}
+ #lens .traceCredit span{margin:0}.liveTrace{gap:.6rem}
 }
 @media(max-height:480px){
  #lens .panel{min-height:330px;padding:.3rem 3vw;gap:.12rem}
@@ -39,4 +57,7 @@
  .stages button,.liveTrace button{font-size:.875rem;padding:0 .65rem;min-height:40px}
  .liveTrace{gap:.35rem}#lens #explain{font-size:.94rem;min-height:2.9em}
  #lens .traceCredit{display:none}.lensArt{min-height:140px}
+ #switchBranch{min-height:38px}
+ .forest-label{display:flex;gap:.4rem}
+ .forest-label .source{font-size:.85rem}
 }

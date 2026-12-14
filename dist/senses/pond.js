@@ -1,6 +1,6 @@
 'use strict';
 const species=[
-['Bumblebee','Ultraviolet gardens','Touch the flowers to see their hidden landing guides.','UV patterns point to the center. Try the other blooms!','Bees can see ultraviolet light. On some flowers the inner and outer petals reflect it differently, forming a bull’s-eye around the reward.','Violet paint stands in for contrast in ultraviolet light. No screen can show you a bee’s actual colors.','12477309','#ffe59b'],
+['Bumblebee','Ultraviolet gardens','Tap the two matching flowers. Violet marks ultraviolet patterns that bees can see.','A match! Switch to Human clues. Can you still tell those flowers apart?','Bumblebees have receptors sensitive to ultraviolet, blue and green light. On some flowers the base of each petal absorbs ultraviolet light while the tip reflects it. Together the petals form a bull’s-eye that can guide a visitor toward the center.','The violet markings translate ultraviolet contrast for our eyes. These flowers, patterns and matching game are invented. The colors don’t tell us how the world looks to a bee. Choose flowers with the number keys 1, 2 and 3, or tab to each bloom.','12477309','#ffe59b'],
 ['Bat','Paint with echoes','Tap the night to call. Watch what answers first.','The closer a moth, the sooner its echo comes home.','A bat measures the wait between its call and each returning echo. An echo from twice as far away takes twice as long to come back.','Your tap plays the role of the bat. The rings are slowed sound waves, and the chime is shifted down into our hearing range.','7285367','#bda9ff'],
 ['Orb weaver','The singing web','Pluck a strand. Can you feel which way the silk pulls?','Follow the pulse along the spoke to the spider’s feet.','Vibrations reach the legs of an orb weaver through silk. Differences between signals on the spokes can tell it which way to turn.','The bright pulse marks a simplified route through a web. The plucked notes are a musical translation.','6544882','#9bf6ff'],
 ['Knifefish','Electric moonlight','Move a pebble near the fish to bend its electric field.','Move the pebble farther away. The field smooths out.','A weakly electric fish makes an electric field and senses tiny changes along its skin. An object with different electrical properties from water can distort the field.','The moving curves illustrate a disturbance, without solving the full electrical equations.','12239031','#7cfff2'],
@@ -16,7 +16,7 @@ const species=[
 // Each human exercise isolates a clue or removes a visual translation.
 // None of these scenes is a reconstruction of a creature's subjective view.
 const comparisons=[
-['A yellow invitation','Touch a flower. Switch to Animal clues to uncover the pattern on that very bloom.','Your lens filters most ultraviolet light. Look for the landing guide in Animal clues.','Your eye’s cornea and lens absorb most ultraviolet light before it can reach the retina. The yellow flowers are a drawing in visible colors. Switch back to see a violet code for ultraviolet contrast.','sight','https://pmc.ncbi.nlm.nih.gov/articles/PMC4763141/'],
+['A yellow invitation','All three flowers look golden. Switch to Animal clues to uncover their ultraviolet patterns.','Your lens filters most ultraviolet light. Switch to Animal clues to see the hidden patterns.','Your eye’s cornea and lens absorb most ultraviolet light before it can reach the retina. These golden flowers illustrate what a person might see. The violet marks in Animal clues make ultraviolet contrast visible on your screen.','sight','https://pmc.ncbi.nlm.nih.gov/articles/PMC4763141/'],
 ['How far is the shore?','Turn on sound. Tap low for a nearby bank or high for a distant one. Listen for the echo.','Double the distance and the echo takes twice as long. Try a new height.','People can learn to judge distance by listening to echoes. Here an invented bank is 20 to 170 meters away. The second chime waits for a round trip at about 343 meters per second in air. The rings mark departure and return. In Animal clues the much shorter delays are stretched out.','hearing','https://pmc.ncbi.nlm.nih.gov/articles/PMC3441954/'],
 ['A fingertip on a string','Pluck the web. Watch the silk wobble. Which leg is closest?','Your fingertips can feel a vibrating string. Switch to Animal clues to follow the signal.','When a string shakes against a fingertip, it moves the skin. Several kinds of touch receptor respond. Pacinian corpuscles are especially sensitive to brisk vibration. Here you see the shake and can turn on sound to hear a musical cue.','touch','https://www.ncbi.nlm.nih.gov/books/NBK542288/'],
 ['A pebble in plain sight','Drag the pebble close to the fish. Can you tell what changed in the water?','Your eyes can track the stone. Switch to Animal clues to reveal the electric field.','Here the moving stone reflects visible light. Photoreceptors at the back of your eyes turn that light into signals. The curved lines in Animal clues give the invisible electric field a visible shape.','sight','https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work'],
@@ -125,10 +125,12 @@ out()}
 function fit(){
 const box=$('field').getBoundingClientRect(),m=screen.getBoundingClientRect();
 W=m.width;H=m.height;D=min(2,window.devicePixelRatio||1);Y=box.y-m.y+box.height*.476;R=max(1,min(.47*W,.455*box.height));
+if(mode===0)layoutGarden(box,m)
 scene.width=screen.width=Math.round(W*D);scene.height=screen.height=Math.round(H*D);backdrop()
 }
 function backdrop(){
 c=scene.getContext('2d');c.setTransform(D,0,0,D,0,0);c.lineCap='round';seed=3610231;
+if(mode===0){paintGarden();c=ctx;return}
 const water=[3,7].includes(mode),night=[1,2,4,5,6,9].includes(mode),h=mode===8?Y:Y+.119*R;
 let X=W*.717,moon=Y-min(R*.736,Y*.52),u=min(Y,W*.52),a=night?'#090f2e':'#062244',b=night?'#354782':'#306d9a',f=night?'#aba4d8':'#acf5d6';
 rect(0,0,W,h,grad(0,-5,0,h,'#01081b',a,b,f));
@@ -208,16 +210,179 @@ if(night)rect(0,0,W,H,'#0a08313a');
 for(let side of [-1,1]){
 let edge=side<0?0:W,ww=min(.18*W,216);rect(side<0?0:W-ww,0,ww,H,grad(edge,0,edge-side*ww,0,'#00153275','#03092200'))
 }
-// Large painted blossoms are cached between interactions.
-if(mode===0){
-for(let [index,[x,y,z]] of blooms().entries()){
-at(W/2+x*R,Y+y*R,R);path('M0 0 q-.14 .6 .2 1.52',null,'#106166',.057);
-leaf(-.02,z*.92,.48,-.98,'#2e9583');leaf(-.016,z*.8,.42,1.15,'#6fc09c');
-flower(0,0,z,!human&&(hits&(1<<index)),x);out()
-}}
 c=ctx
 }
-function blooms(){return [[-.584,-.12,.414],[.576,-.037,.419],[-.026,.475,.463]]}
+
+// The visible flower is identical under both lenses. A second, petal-clipped
+// layer translates ultraviolet contrast. Layout also drives all input targets.
+let gardenArt={},beds=[],hover=[],round=0,patterns=[0,1,0],first=-1,pair=[],wideGarden=false
+const patternNames=['rays','dots','rings']
+const bloomButtons=[...$('flowers').children]
+function blooms(){return beds}
+function loadGarden(){
+ if(gardenArt.bee)return
+ for(const id of ['bee','bloom','garden']){
+  const art=new Image()
+  gardenArt[id]=art
+  art.onload=()=>{
+   if(id==='bee')$('tray').children[0].replaceChildren(portrait(0))
+   if(mode===0){backdrop();frame()}
+  }
+  art.src=id+'.webp'
+ }
+}
+function ready(art){return art&&art.complete&&art.naturalWidth>0}
+function layoutGarden(box,m){
+ wideGarden=W>box.height*1.6
+ const sy=min(1.6,box.height*.47/R)
+ const space=min(1.33,W/(R*3.46))
+ beds=wideGarden?[[.18*space,-.47,.49],[1.23*space,-.22,.52],[.47*space,.53,.51]]:
+  [[-.59,.045*sy,.44],[.555,-.026*sy,.462],[-.013,.669*sy,.46]]
+ hover=wideGarden?[-.94*space,-.08,min(1.72,1.42*space)]:[-.065,-.507*sy,min(1.34,sy*.979)]
+ bloomButtons.forEach((b,i)=>{
+  const [x,y,r]=beds[i]
+  Object.assign(b.style,{left:W*.5+x*R+'px',top:Y+m.y-box.y+y*R+'px',width:2*r*R+'px',height:2*r*R+'px'})
+ })
+ nameBlooms()
+}
+function nameBlooms(){
+ bloomButtons.forEach((b,i)=>{
+  b.setAttribute('aria-label',['Left','Right','Lower'][i]+' flower, '+(human?'golden petals':'violet '+patternNames[patterns[i]]))
+  b.setAttribute('aria-pressed',String(!human&&(pair.includes(i)||first===i)))
+  b.setAttribute('aria-keyshortcuts',String(i+1))
+ })
+}
+function patternHint(){
+ if(human)return comparisons[0][1]
+ if(pair.length)return species[0][3]
+ if(first>=0)return 'You chose '+patternNames[patterns[first]]+'. Find a flower with the same pattern.'
+ return species[0][2]
+}
+function newPair(){
+ round++
+ const common=round%3
+ const odd=(round*2+1)%3
+ patterns=[common,common,common];patterns[odd]=(common+(round%2?2:1))%3
+ first=-1;pair=[];found=0;taps=0;last=flash=-10;selection=-1
+ renderLabels();fit();frame()
+}
+function chooseBloom(i){
+ const [x,y]=beds[i];play(x,y);frame()
+}
+bloomButtons.forEach((b,i)=>b.onclick=()=>chooseBloom(i))
+$('shuffle').onclick=newPair
+function petalMask(kind){
+ const image=document.createElement('canvas'),prev=c
+ const size=image.width=image.height=min(800,max(240,Math.ceil(R*D*1.1)))
+ c=image.getContext('2d');c.translate(size/2,size/2);c.scale(size/2,size/2)
+ if(ready(gardenArt.bloom))c.drawImage(gardenArt.bloom,-1,-1,2,2)
+ else flower(0,0,.97)
+ if(kind>=0){
+  c.globalCompositeOperation='source-atop'
+  const dye=c.createRadialGradient(0,0,0,0,0,1)
+  for(const [f,col] of [[0,'#33004f00'],[.174,'#33004f14'],[.27,'#5113a6ec'],[.45,'#5028bbdd'],[.64,'#8f58efbe'],[.82,'#bf7fff19'],[1,'#fff8db00']])dye.addColorStop(f,col)
+  dot(0,0,1,dye)
+  for(let j=0;j<72;j++){
+   at(0,0,1,j*tau/72)
+   line(.02,-.24,-.027,-.61-.174*cos(j*.82),'#eab4ff4a',.009)
+   dot(.013,-.339-.298*(sin(j*j)+1)*.5,.007,'#fffaddb8')
+   out()
+  }
+  if(kind===2){
+   for(const r of [.38,.613]){
+    ring(0,0,r,'#311072a0',.112);ring(0,0,r,'#c1afff',.071);ring(0,0,r,'#f4edff',.026)
+   }
+  }
+  const count=kind===1?9:kind===0?12:36
+  for(let j=0;j<count;j++){
+   at(0,0,1,tau*j/count)
+   if(kind===0){
+    path('M0 -.214 Q-.129 -.448 0 -.808 Q.126 -.464 0 -.214',grad(0,-.22,0,-.81,'#887bfd','#b5e9ff','#f8efff'),'#44188c',.019)
+    line(0,-.33,0,-.664,'#ffffff',.013)
+    dot(0,-.854,.021,'#fff4ff')
+   }else if(kind===1){
+    dot(0,-.5,.125,'#44149a')
+    dot(0,-.5,.099,'#b6e3ff')
+    dot(-.01,-.51,.055,'#f5f2ff')
+    dot(.125,-.68,.03,'#dfd4ff')
+   }else dot(0,-.49,.015,'#dfceff')
+   out()
+  }
+ }
+ c=prev;return image
+}
+function paintGarden(){
+ rect(0,0,W,H,grad(0,0,0,H,'#090c24','#20174b','#043a47','#07142e'))
+ const image=gardenArt.garden,side=max(W,H)
+ if(ready(image))c.drawImage(image,(W-side)/2,(H-side)/2,side,side)
+ rect(0,0,W,H,grad(0,0,0,H,'#040b23b8','#060d2320','#060d2318','#040b236e','#040b23e0'))
+ halo(W*.5,Y,R*1.4,'#1d1367',.45)
+ // Distinct heights, petal rotations and stem curves give the bed depth.
+ at(W/2,Y,R)
+ for(let [i,[x,y,r]] of beds.entries()){
+  const dx=i===1?.43:-.34
+  at(x,y)
+  const d='M0 0 q'+dx+' .66 '+dx*.37+' 2.6 v'+(H/R)
+  path(d,null,'#051b2a',.047);path(d,null,grad(0,0,0,2,'#93c581','#2d7268','#112043'),.033)
+  for(const side of [-1,1]){
+   at(dx*.48,side===1?.79:.91,side===1?.57:.47,side*(1.08-.107*i))
+   const outline='M0 0 Q-.4 -.379 0 -1 Q.37 -.325 0 0'
+   path(outline,grad(-.2,-.28,.172,-.71,'#0b1c34','#0e4c4e','#28685a','#467d64'),'#68937c80',.006)
+   path('M0 0 Q-.4 -.379 0 -1 Q-.05 -.395 0 0','#030c2758')
+   path('M0 0 Q-.05 -.395 0 -.963',null,'#8bc39999',.008)
+   c.clip(new Path2D(outline))
+   for(let j=0;j<28;j++){
+    const y=-.007-j*.035
+    for(let k of [-1,1]){
+     c.beginPath();c.moveTo(-.019,y);c.quadraticCurveTo(.156*k,y-.137,.17*k,y-.294)
+     c.strokeStyle=j%4?'#68abb022':'#79b5ad6e';c.lineWidth=.006;c.stroke()
+    }
+   }
+   out()
+  }
+  out()
+ }
+ const layers=new Map()
+ for(let [i,[x,y,r]] of beds.entries()){
+  const kind=human?-1:patterns[i]
+  if(!layers.has(kind))layers.set(kind,petalMask(kind))
+  at(x,y,r,[.06,-.33,.28][i])
+  halo(0,0,1.51,'#ffcb68',.36)
+  c.drawImage(layers.get(kind),-1.02,-1.02,2.04,2.04)
+  out()
+ }
+ out()
+}
+function gardenFlight(dt){
+ const time=gentle?0:T
+ const [hx,hy,size]=hover
+ const goal=beds[selection]||hover
+ const x=hx+.061*sin(time*1.5),y=hy+.028*sin(time*3.4)
+ const approach=gentle?1:clamp(dt*2),leave=gentle?1:clamp((dt-.85)/.85)
+ const u=approach**2*(3-2*approach),v=leave**2*(3-2*leave)
+ const reach=max(-W/(2*R)+.38,goal[0]-.242)
+ beeX=mix(mix(startX,reach,u),x,v)
+ beeY=mix(mix(startY,goal[1]-.32,u)-.15*sin(u*PI),y,v)-.17*sin(v*PI)
+ if(!human)for(const i of pair.length?pair:first<0?[]:[first]){
+  const [a,b,r]=beds[i]
+  halo(a,b,r*1.28,'#fff0a8',.15)
+  ring(a,b,r*.985,'#fffed9',2.3/R)
+  for(let k=0;k<3;k++){
+   const j=k*tau/3+time*.58
+   sparkle(a+r*.985*cos(j),b+r*.985*sin(j),.056,'#ffe49e')
+  }
+ }
+ if(!gentle&&selection>=0&&dt<1.45)for(let j=0;j<19;j++){
+  const a=j*2.4,d=dt*(.16+.03*(j%9))
+  sparkle(goal[0]+sin(a)*d,goal[1]+cos(a)*d-.25*dt,(1-dt/1.45)*.04,'#ffe98a')
+ }
+ const extent=mix(size,.795,u*(1-v))
+ at(beeX,beeY,extent,.035*sin(time*2.17)+.15*(1-v))
+ halo(0,0,.74,'#ffe599',.24)
+ if(ready(gardenArt.bee))c.drawImage(gardenArt.bee,-.5,-.5,1,1)
+ else creature(0,0,0,.48,.45,time)
+ out()
+}
 
 function sparkle(x,y,r,col){halo(x,y,r*3,col,.48);star(x,y,r,'#fffde5')}
 function fireflies(){
@@ -241,18 +406,10 @@ c.beginPath();for(let k=0;k<=n;k++){let [x,y]=fn(k/n);if(!k)c.moveTo(x,y);else c
 
 const leaves=[[-.624,.16],[0,.297],[.624,.112]];
 function frame(){
-c=ctx;c.setTransform(D,0,0,D,0,0);c.lineCap='round';c.drawImage(scene,0,0,W,H);fireflies();at(W*.5,Y,R);
+c=ctx;c.setTransform(D,0,0,D,0,0);c.lineCap='round';c.drawImage(scene,0,0,W,H);if(mode!==0||!gentle)fireflies();at(W*.5,Y,R);
 let dt=T-last,h=T-flash,gl=species[mode][7],x=px,y=py,w=W*.54/R,dr=.025*sin(T*1.8);
 switch(mode){
-case 0:{
-let target=selection===-1?[0,-.42]:blooms()[selection],z=clamp(dt*1.8);
-if(!human&&dt<1.1&&selection>=0)for(let j=0;j<13;j++){
-let v=j*tau/13;sparkle(target[0]+sin(v)*dt*.7,target[1]+cos(v)*dt*.7,(1-dt/1.1)*.05,'#fffc91')
-}
-let bx=selection<0?sin(T*1.1)*.108:target[0]*(.95+.08*sin(T)),by=selection<0?-.406+dr*2:target[1]-.147+dr;
-let u=gentle?1:z*z*(3-2*z);
-beeX=mix(startX,bx,u);beeY=mix(startY,by,u)-.177*sin(u*PI);
-halo(beeX,beeY,.52,'#ffe48a',.25);creature(0,beeX,beeY,selection<0?.407:.35,.355+.31*cos(T),T);break}
+case 0:gardenFlight(dt);break
 case 1:{
 for(let [x1,y1] of moths){
 let lit=!human&&events.some(e=>(T-e.t)*1.58>=hypot(x1-e.x,y1-e.y)&&(T-e.t)*1.58<hypot(x1-e.x,y1-e.y)*2+.6);
@@ -357,7 +514,7 @@ let [mx,my]=dart(T);sparkle(mx,my,.113,'#ffed72');dot(mx,my,.039,'white');
 let u=clamp(dt/.5),dx=-.513,dy=.34+dr;if(dt<1.43){let q=dt<.5?u:1-clamp((dt-.67)/.76);dx=mix(dx,x,q);dy=mix(dy,y,q);ring(x,y,.101,'#ffe388',.009)}
 creature(11,dx,dy,.303,atan2(my-dy,mx-dx)+PI*.5,T);break}
 }
-if(h<.92&&!human){
+if(h<.92&&!human&&(mode!==0||!gentle)){
 for(let i=0;i<24;i++){let a=i*tau/24;sparkle((.44+h*.62)*cos(a),(.44+h*.62)*sin(a),.052*(1-h),gl)}
 }
 out()
@@ -386,6 +543,11 @@ $('waves').setAttribute('d',playing?'M16 9q3 3 0 6m3-9q6 6 0 12':'m16 10 5 5m0-5
 }catch{playing=false;$('sound').setAttribute('aria-pressed','false');$('readout').textContent='Sound unavailable on this device'}
 };
 function portrait(id){
+if(id===0&&ready(gardenArt.bee)){
+ const a=document.createElement('canvas');a.width=a.height=168
+ a.getContext('2d').drawImage(gardenArt.bee,-2,-2,172,172)
+ return a
+}
 let a=document.createElement('canvas');a.width=a.height=168;c=a.getContext('2d');c.translate(84,84);c.lineCap='round';creature(id,0,0,[0,2,5,8,9].includes(id)?91:78,0,0);c=ctx;return a
 }
 function mark(){
@@ -394,6 +556,7 @@ $('score').textContent=got.size===12?'All senses explored':got.size+' of 12 expl
 }
 function pick(i){
 mode=(i+12)%12;px=py=0;taps=0;hits=0;last=flash=-10;found=0;selection=-1;flip=1;events=[];touch=false;flight=-1;
+if(mode===0){first=-1;pair=[];loadGarden()}
 document.body.style.setProperty('--accent',species[mode][7]);mark();
 document.title=species[mode][0]+' · The Animal Pond · Lumi’s Laboratory';
 quiet();
@@ -406,7 +569,10 @@ function renderLabels(){
 const [name,title,instruction]=species[mode], [ours,tryThis,result,fact,sense]=comparisons[mode];
 $('animal').textContent=name;
 $('ability').textContent=human?ours:title;
-$('task').textContent=human?tryThis:instruction;
+$('task').textContent=mode===0?patternHint():human?tryThis:instruction;
+$('flowers').hidden=mode!==0
+$('shuffle').hidden=mode!==0||human
+document.body.classList.toggle('inGarden',mode===0)
 $('readout').textContent='';
 document.body.classList.toggle('compareHuman',human);
 $('human').setAttribute('aria-pressed',String(human));
@@ -495,25 +661,43 @@ if(abs(Y-(bb.y-q.y+bb.height*.476))>1){fit();frame()}
 function play(x,y,moving=false){
 if(moving&&![0,2,3,5,7,8,10].includes(mode))return;
 if(moving&&mode===2&&T-last<.12)return;
-if(mode===0||mode===10||mode===5||mode===6||mode===11){
+if(mode===0){
+ if(moving)return
+ const [i,d]=nearest(beds,x,y)
+ if(d>beds[i][2]+.035){showResult('Touch a flower',patternHint());return}
+ selection=i;startX=beeX;startY=beeY
+}else if(mode===10||mode===5||mode===6||mode===11){
 if(abs(x)>1.08||abs(y)>1.06){
 if(!moving)showResult('Try closer to the center',human?comparisons[mode][1]:species[mode][2]);
 return
 }}
 x=clamp(x,-.96,.96);y=clamp(y,-.82,.82);let pre=selection,repeat=T-last;
-if(mode===0||mode===10){
-const choices=mode===0?blooms():leaves;
-let [ix,d]=nearest(choices,x,y);
-const [u,v,r]=choices[ix];
-const outside=mode===0?d>r+.048:hypot((u-x)/.325,(v-y)/.512)>1;
-if(outside){if(!moving)showResult(mode===0?'Touch a flower':'Touch a leaf',human?comparisons[mode][1]:species[mode][2]);return}
+if(mode===10){
+const choices=leaves;
+const [ix]=nearest(choices,x,y);
+const [u,v]=choices[ix];
+if(hypot((u-x)/.325,(v-y)/.512)>1){if(!moving)showResult('Touch a leaf',human?comparisons[mode][1]:species[mode][2]);return}
 if(moving&&ix===pre)return;
 selection=ix;
-if(mode===0){startX=beeX;startY=beeY;hits|=1<<selection;if(!human)backdrop()}else hits|=1<<selection
+hits|=1<<selection
 }
 px=x;py=y;taps++;last=T;if(human){humanTurn(x,y,moving,repeat);return}let ok=true,label='',hint=species[mode][2],freq=392,already=!!found;
 switch(mode){
-case 0:freq=440*2**([0,4,7][selection]/12);label=hits===7?'All three landing guides revealed':'Hidden pattern revealed';break;
+case 0:{
+ const kind=patterns[selection]
+ freq=440*2**([0,4,7][kind]/12)
+ if(!pair.length){
+  if(first===selection)first=-1
+  else if(first>=0&&patterns[first]===kind)pair=[first,selection]
+  else{
+   if(first>=0)label='Different patterns. Try another flower.'
+   first=selection
+  }
+ }
+ ok=pair.length===2
+ hint=(label?'Different! ':'')+patternHint()
+ nameBlooms();break
+}
 case 1:{
 quiet();events=[{x,y,t:T}];freq=988;
 let distances=moths.map(([u,v])=>hypot(x-u,y-v));label='First echo from the '+['left','top','right','bottom'][distances.indexOf(min(...distances))]+' moth';
@@ -542,7 +726,6 @@ if(mode!==1&&mode!==9){tone(freq*1.5,.42,.14);tone(freq*2,.5,.29)}
 }
 events=events.filter(e=>T-e.t<3.1).slice(-5);
 if(ok)hint=species[mode][3];
-if(mode===0&&hits===7)hint='Switch to Human clues to compare the same three blooms.';
 
 showResult(label,hint)
 }
@@ -554,6 +737,7 @@ screen.addEventListener('pointermove',e=>{if(touch===e.pointerId)pointer(e,true)
 screen.addEventListener('lostpointercapture',()=>{touch=false});
 window.addEventListener('keydown',e=>{
 if(guide.open||e.altKey||e.metaKey||e.ctrlKey)return;
+if(mode===0&&/^[123]$/.test(e.key)&&!e.repeat){e.preventDefault();chooseBloom(Number(e.key)-1);return}
 if(e.key.toLowerCase()==='h'&&!e.repeat){switchLens(!human);return}
 if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pick(mode+(e.key==='ArrowRight'?1:-1));screen.focus({preventScroll:true})}
 else if(['Enter',' '].includes(e.key)&&(e.target===screen||e.target===document.body)){

@@ -12,10 +12,10 @@ Run `python3 -m http.server 8000 --directory dist` and open [the laboratory](htt
 | Room | Something to try |
 | --- | --- |
 | [The First Tomorrow](dist/tomorrow/) | Replay any of a million evolving populations. Give Pip a different one-bit mind. [Proof](dist/tomorrow/analysis/THEORY.md) · [Data and reproduction](dist/tomorrow/README.md) |
-| [The Museum of Borrowed Senses](dist/senses/) | Experiment with eight human senses, trace signals into the brain, turn human [retina and skin reconstructions](dist/senses/#archive) in 3D, explore the [animal pond](dist/senses/pond.html), or predict a moth’s distance in the [echo chronometer](dist/senses/echo.html). |
+| [The Museum of Borrowed Senses](dist/senses/) | Follow [a flash from a protein to the cortex](dist/senses/retina.html), predict responses across eight senses, turn [human reconstructions](dist/senses/#archive) in 3D, find the [bee’s flower](dist/senses/pond.html#0) or try the [echo chronometer](dist/senses/echo.html). |
 | [The Infinite Story Garden](dist/garden/) | Give Fig a treasure, finish branching tales, or visit [the library inside a raincloud](dist/garden/), where a choice changes both the place and Fig’s later memory. |
-| [The Electric Forest](dist/forest/) | Ride a reconstructed mouse dendrite and [scrub through an inward signal](dist/forest/#signal) from arbor to soma to traced axon. |
-| [Earth, Elsewhere](dist/earth/) | Explore four animated habitats, from the Pacific to a dewdrop, in twelve guided views. |
+| [The Electric Forest](dist/forest/) | Tap a dendrite, [trace one path to the soma](dist/forest/#signal) or try [Web VR](dist/forest/xr.html) with a compatible headset on HTTPS. |
+| [Earth, Elsewhere](dist/earth/) | Switch between AI-generated stills and animated illustrations in twelve guided views, from the Pacific to a dewdrop. |
 | [Letters From the Universe](dist/letters/) | Read five illustrated letters. A finished story plants a flower. |
 | [The Shape of a Memory](dist/memory/) | Pulse a star, reverse the flow and compare the result with a control. |
 | [Lab journal](dist/journal/) | Visit the latest additions. |
@@ -36,4 +36,6 @@ The Electric Forest adapts three reconstructions from the **Allen Institute for 
 
 The human gallery pairs enlarged teaching models and schematic pathways with separate measured specimens. See [human retina](dist/senses/specimen-credits.html) and [human skin](dist/senses/skin-credits.html) for the investigators, specimen records, transformations and attribution for NeuroMorpho.Org data (CC BY 4.0). The [CIE scotopic efficiency curve](https://doi.org/10.25039/CIE.DS.gr6w4b5g) is redistributed as [scotopic.js](dist/senses/scotopic.js) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The gallery’s notes link the scientific sources for each sense.
 
-The animal exhibits and picture books have their own source notes. The entrance illustrations were created with OpenAI image generation. The exhibits use original code-driven illustrations, 3D projection and synthesized sound. Fraunces and DM Sans are bundled with their SIL Open Font Licenses in [fonts](dist/fonts/).
+The protein viewer draws a subset of chain A from [PDB 1U19](https://doi.org/10.2210/pdb1U19/pdb), dark-state bovine rhodopsin from [Okada and colleagues](https://doi.org/10.1016/j.jmb.2004.07.044). See the [coordinate extraction notes](dist/senses/rhodopsin.js) and [Molecular Nodes recipe](dist/senses/retina.html#nodes). The moving light marks a bond. It does not model molecular dynamics.
+
+The animal exhibits and picture books have their own source notes. The Electric Forest [cover](dist/forest/cover.webp) comes from the forest renderer. OpenAI image generation supplied the other entrance illustrations, the macro garden layers in `dist/senses/` (bee, bloom and garden WebPs) and wildlife stills in `dist/earth/` (pacific, flukes, forest, ice and dew WebPs). The ultraviolet markings are an invented puzzle. The exhibits use original code-driven illustrations, 3D projection and synthesized sound. Fraunces and DM Sans are bundled with their SIL Open Font Licenses in [fonts](dist/fonts/).

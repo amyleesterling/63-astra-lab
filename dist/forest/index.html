@@ -45,7 +45,7 @@ body.wide #trace,body.wide .forest-label a span{display:none}
 <link rel="stylesheet" href="lens.css">
 </head>
 <body>
-<canvas id="sky" aria-hidden="true"></canvas><canvas id="grove" aria-label="A three-dimensional forest of mouse neurons. Drag to look, tap a tree to play a pulse or select Branch ride to travel along one dendrite."></canvas>
+<canvas id="sky" aria-hidden="true"></canvas><canvas id="grove" aria-label="A three-dimensional forest of mouse neurons. Drag to look, tap a dendrite to send a pulse inward or select Branch ride to follow that path."></canvas>
 <div class="vignette"></div>
 <header>
 <a class="back" href="../"><svg viewBox="0 0 24 24"><path d="M12 2Q12 12 2 12Q12 12 12 22Q12 12 22 12Q12 12 12 2Z"/></svg> Laboratory</a>
@@ -53,9 +53,10 @@ body.wide #trace,body.wide .forest-label a span{display:none}
 </header>
 <div id="status" role="status"></div>
 <footer>
-<div class="title"><h1>The <em>Electric</em> Forest</h1><p id="hint">Drag to look. Tap a tree. Follow the glow inward.<span id="desktop"> Walk with WASD.</span></p>
+<div class="title"><h1>The <em>Electric</em> Forest</h1><p id="hint">Drag to look. Tap a branch to trace it inward.<span id="desktop"> Walk with WASD.</span></p>
 <div class="forest-label"><button id="trace" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="7"/><path d="M14 14L22 22M9 5V13M5 9H13"/></svg>Trace a signal</button>
-<a href="https://celltypes.brain-map.org/" rel="noopener" target="_blank"><span>Morphology · </span>Allen Cell Types<span> Database</span></a></div></div>
+<a class="back vr" href="xr.html">Web VR</a>
+<div class="source"><strong>Pyramidal neurons</strong><a href="https://celltypes.brain-map.org/" rel="noopener" target="_blank">Allen Cell Types<span> Database</span></a></div></div></div>
 <nav>
 <button id="tour" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M7 5V19 M16 5V19" stroke-width="3.5"/></svg><span>Pause</span></button>
 <button id="walk"><svg viewBox="0 0 24 24"><path d="M3 16Q12 -2 21 16M3 21Q12 3 21 21"/></svg>Hold to walk</button>
@@ -66,19 +67,20 @@ body.wide #trace,body.wide .forest-label a span{display:none}
 <button id="done" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
 <h2>Look up.</h2>
 <p>That blue sun in the branches is a cell body. The trunk rising from it is a long dendrite. Up in the crown, the branches can be thinner than a micrometer.</p>
-<p>Three reconstructed neurons from mouse visual cortex make up this forest. The next time you pass a familiar tree, look from the other side. A branch you thought ended may have just turned away from you.</p>
+<p>Three reconstructed neurons from mouse visual cortex make up this forest. “Pyramidal neurons” describes the tree-like shape we’re exploring. Look for one tall apical dendrite and a skirt of shorter basal dendrites near the soma.</p>
 <h3>Find a path</h3>
-<p>Tap a tree. Follow the mint lights inward from the upper and side branches to the soma, the cell body. Watch for the gold light leaving along the axon. Select <em>Trace a signal</em> for a closer view you can turn and pause. Drag the time slider to retrace the signal at your own pace.</p>
-<p>Choose <em>Branch ride</em> to travel from a dendritic tip toward the soma and then along the available axon. With sound on, you’ll hear chimes at forks, a lower note when inputs converge and a rising tone when the output begins.</p>
+<p>Tap a dendrite to start a pulse at the ring. Tap a soma, the cell body, to try one of its side branches. The camera stops gliding and the other trees dim so you can watch a single path inward. The signal is an illustration. Tapping selects a place on a tracing, without identifying a real synapse.</p>
+<p>Choose <em>Trace a signal</em> to replay your path up close. Tap another dendrite there or use <em>Switch branch</em> to compare a long and short route. Turn the model or pause and drag the time slider.</p>
+<p>Choose <em>Branch ride</em> in the forest to travel along the selected path and then along the available axon. With sound on, you’ll hear chimes at forks, a lower note at the soma and a rising tone when the output begins.</p>
 <h3>Could the light go the other way?</h3>
 <p>Inputs change the voltage across a dendrite’s membrane. Those changes can spread along the branch and combine. If the voltage near the beginning of the axon reaches threshold, a spike typically starts there and travels along the axon. A spike can also <a href="https://pubmed.ncbi.nlm.nih.gov/8107777/" target="_blank" rel="noopener">travel back into the dendrites</a>. Here we follow the forward route.</p>
 <p>Learn about <a href="https://www.ncbi.nlm.nih.gov/books/NBK11104/" target="_blank" rel="noopener">how inputs add up</a> and the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12239863/" target="_blank" rel="noopener">axon initial segment</a>.</p>
 <p>Drag to turn. Hold the walk button to move in the direction you’re looking. A keyboard also works with WASD, arrow keys to look, E to rise, Q to descend and Space to pause or glide. Pause freezes the scene. If you leave the grove, glide brings you home.</p>
 <h3>Where the art begins</h3>
 <p>We aligned the dendrites upright, simplified their centerlines, magnified fine branches and repeated the trees in an invented landscape. Every gold axon preserves all the axon points in its source file. The tracing stops partway along it. We have no locations for its targets.</p>
-<p>For clarity, pulses on the two arbors arrive together. We slow down each part of the trip independently and let every example reach threshold. The brief glow includes the soma and the start of the axon. Light, timing and music illustrate a possible sequence. The files contain shapes, without measured signal speeds, spike initiation sites or mapped synapses.</p>
+<p>We follow just one route through the branching tree. A real voltage change can spread in several directions and fade with distance. One input alone may be too small to trigger a spike. Gold shows what could happen if enough inputs together reach threshold. We slow down each part independently. The files contain shapes, without measured signal speeds, spike initiation sites or mapped synapses.</p>
 <h3>Trace a tree to its source</h3>
-<p>Allen Institute for Brain Science. <a href="https://celltypes.brain-map.org/" target="_blank" rel="noopener">Allen Cell Types Database</a>. Each ride follows the longest dendritic route of one cell. Select a specimen number to download its original SWC file.</p>
+<p>Allen Institute for Brain Science. <a href="https://celltypes.brain-map.org/" target="_blank" rel="noopener">Allen Cell Types Database</a>. These three preset rides follow the longest dendritic routes. Select a specimen number to download its original SWC file.</p>
 <ul class="picker">
 <li><span><a href="https://api.brain-map.org/api/v2/well_known_file_download/496001063">485574832</a> · Layer 5<br>747.6 µm in · 96.0 µm out</span><button id="pick0" aria-label="Ride specimen 485574832">Ride this cell</button></li>
 <li><span><a href="https://api.brain-map.org/api/v2/well_known_file_download/500961609">486111903</a> · Layer 5<br>754.6 µm in · 21.0 µm out</span><button id="pick1" aria-label="Ride specimen 486111903">Ride this cell</button></li>
@@ -98,7 +100,7 @@ body.wide #trace,body.wide .forest-label a span{display:none}
 <button aria-label="Return to forest" id="leaveLens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
 </div></div>
 <div class="lensArt">
-<canvas id="cellView" tabindex="0" aria-label="Single neuron and magnified view around the soma. Drag or use the left and right keys to turn the cell."></canvas>
+<canvas id="cellView" tabindex="0" aria-label="Single neuron and magnified view around the soma. Tap a dendrite or use Switch branch. Drag or use the left and right keys to turn the cell."></canvas>
 </div>
 <div class="lesson">
 <div class="stages" role="group" aria-label="Jump to a stage">
@@ -110,7 +112,7 @@ body.wide #trace,body.wide .forest-label a span{display:none}
 <button id="rewind" aria-label="Replay signal" title="Replay signal"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 5M4 4v7h7"/></svg></button>
 </div></div>
 <p id="explain"></p>
-<p class="traceCredit">Drag to turn <span>·</span> Illustrative timing <span>·</span> <a id="specimenLink" href="https://celltypes.brain-map.org/" target="_blank" rel="noopener">Allen Cell Types</a></p>
+<div class="branchTools"><button id="switchBranch">Switch branch</button><p class="traceCredit">Tap a branch or drag to turn <span>·</span> Illustrative timing <span>·</span> <a id="specimenLink" href="https://celltypes.brain-map.org/" target="_blank" rel="noopener">Allen Cell Types</a></p></div>
 </div>
 </dialog>
 <script src="cells.js"></script><script src="grove.js"></script><script src="lens.js"></script>

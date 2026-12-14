@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#03091c">
+<title>Inside the Electric Forest · Web VR</title>
+<link rel="icon" href="../star.svg">
+<link rel="stylesheet" href="../lab.css">
+<link rel="stylesheet" href="xr.css">
+<script defer src="cells.js"></script>
+<script defer src="xr.js"></script>
+</head>
+<body>
+<canvas id="space" tabindex="0" aria-label="Forest of pyramidal neurons. Drag or use the arrow keys to look around. Tap a branch, or press Enter to send a signal straight ahead. Space pauses the animation."></canvas>
+<div id="shade"></div>
+<header>
+<a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1Q12 12 1 12Q12 12 12 23Q12 12 23 12Q12 12 12 1Z"/></svg>Forest</a>
+<div id="top"><button id="guide" aria-haspopup="dialog">VR guide</button><button id="enter" class="lit" hidden>Enter VR</button></div>
+</header>
+<main>
+<div id="intro">
+<p class="eyebrow">Pyramidal neurons · <span id="mode">Web VR</span></p>
+<h1>The <em>Electric</em> Forest</h1>
+<p id="status" role="status">Drag to look. Tap one branch to send a signal.</p>
+<a id="fallback" hidden href="./#signal">Trace a signal in the standard viewer</a>
+</div>
+<nav id="tools" aria-label="Scene controls" hidden>
+<button id="play">Pause</button><button id="replay" class="lit">Replay</button><button id="next">Next cell</button>
+</nav>
+</main>
+<footer><a href="https://celltypes.brain-map.org/" target="_blank" rel="noopener">Allen Cell Types</a><span id="specimen"></span></footer>
+<dialog id="info" aria-labelledby="title">
+<button id="done" aria-label="Close guide">×</button>
+<h2 id="title">Stand among <em>neurons.</em></h2>
+<p id="support" role="status">Checking for an immersive headset…</p>
+<p>In VR, point a controller or gaze cursor at a branch and select. A white spark marks your aim. Keep a comfortable, stationary position and turn your head to explore. Use the headset’s exit control to leave.</p>
+<p>On screen, drag or use the arrow keys to look around. Tap a branch or press Enter to target the center. <strong>Next cell</strong> brings another specimen into view.</p>
+<h3>What did I start?</h3>
+<p>Your choice marks one spot on a dendrite. The mint light follows its path toward the cell body, or soma. A neuron combines many inputs. If the start of the axon reaches threshold, a spike can travel out along it. Gold shows that possibility. A single input may be too small on its own.</p>
+<p>Distances follow the source centerlines to the soma center. We’ve enlarged the cells and their fine branches, invented their placement and slowed down an imagined signal. The reconstructions contain no recorded activity, synapse locations or connections between trees.</p>
+<h3>Three shapes, repeated</h3>
+<p>Mouse visual cortex · 485574832, 486111903 and 479704527. Adapted for noncommercial use from the <a href="https://celltypes.brain-map.org/" target="_blank" rel="noopener">Allen Institute for Brain Science, Allen Cell Types Database (2015)</a>. <a href="https://alleninstitute.org/legal/terms-of-use" target="_blank" rel="noopener">Terms of use</a>.</p>
+</dialog>
+<noscript><p>Turn on JavaScript to explore in 3D.</p></noscript>
+</body>
+</html>

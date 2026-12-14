@@ -32,6 +32,8 @@ h2{font:400 clamp(1.7rem,2.2vw,2.55rem)/1.12 Display,Georgia,serif;letter-spacin
 .rooms a{display:block;border-radius:16px;}
 .art{display:block;position:relative;aspect-ratio:1/1;isolation:isolate;overflow:hidden;border-radius:17px;box-shadow:inset 0 0 0 1px #fff3,0 12px 20px #01050f4d;transition:.35s}
 .art:before{content:"";position:absolute;inset:0;z-index:-1;background:url("atlas.png") var(--x) var(--y)/302% 202% no-repeat;transition:transform .6s}
+.art.grove:before{background:url("forest/cover.webp") center/cover}
+.art.ocean:before{background:url("earth/pacific.webp") center/cover}
 .rooms a:hover .art{box-shadow:0 0 24px #83c2ff3b;transform:translateY(-4px)}.rooms a:hover .art:before{transform:scale(1.05)}
 h3{font:400 clamp(1.12rem,1.45vw,1.55rem)/1.14 Display,Georgia,serif;margin-top:1.02rem;letter-spacing:-.018em;text-wrap:balance;transition:.3s}
 .rooms a:hover h3{color:var(--gold)}
@@ -65,8 +67,8 @@ h3{font-size:clamp(1.12rem,4.9vw,1.5rem);margin-top:.85rem}.rooms p{font-size:.9
 <div class="rooms">
 <a href="senses/"><span class="art" style="--x:0%;--y:0%"></span><h3>The Museum of Borrowed Senses</h3><p>Explore eight human senses and borrow twelve more.</p></a>
 <a href="garden/"><span class="art" style="--x:50%;--y:0%"></span><h3>The Infinite Story Garden</h3><p>Grow a garden with every story you read.</p></a>
-<a href="forest/"><span class="art" style="--x:100%;--y:0%"></span><h3>The Electric Forest</h3><p>Follow a signal through a real neuron.</p></a>
-<a href="earth/"><span class="art" style="--x:0%;--y:100%"></span><h3>Earth, Elsewhere</h3><p>Travel from a whale’s world to a drop of water.</p></a>
+<a href="forest/"><span class="art grove"></span><h3>The Electric Forest</h3><p>Pick a branch and trace its path to the cell body.</p></a>
+<a href="earth/"><span class="art ocean"></span><h3>Earth, Elsewhere</h3><p>Travel from a whale’s world to a drop of water.</p></a>
 <a href="letters/"><span class="art" style="--x:50%;--y:100%"></span><h3>Letters From the Universe</h3><p>Five picture books for big bedtime questions.</p></a>
 <a href="memory/"><span class="art" style="--x:100%;--y:100%"></span><h3>The Shape of a Memory</h3><p>Can a stream of light remember a touch?</p></a>
 </div></section></main>

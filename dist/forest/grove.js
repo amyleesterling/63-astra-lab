@@ -36,28 +36,60 @@ function colors(rgb){
 const ink=paints.map(colors);
 const AMBER=colors([255,170,59]),MINT=colors([116,255,232]);
 const specimens=[485574832,486111903,479704527];
-// Model time is illustrative. Spread the input over each arbor's path-length
-// range so the top and sides converge together even on a small display.
+// Model timing only. One continuous path starts at a point on a dendrite.
+// The soma interval separates this illustrative input from a possible spike.
 const arrival=4,departure=4.55,finish=5.95;
 function prepareSignal(n){
  const reach=[0,0,0,0,0];
  for(const a of n)reach[a.type]=max(reach[a.type],a.path);
  for(const a of n){
-  a.when=a.type===1?arrival:a.type===2?departure+(finish-departure)*a.path/reach[2]:arrival*(1-a.path/reach[a.type]);
- }
- // A segment is entered at the child on dendrites, at the parent on axons.
- // Keep the soma's integration interval separate from the first axon edge.
- for(const a of n)if(a.parent>=0){
-  const parent=n[a.parent];
-  a.start=a.type===2?(parent.type===1?departure:parent.when):a.when;
-  a.stop=a.type===2?a.when:parent.when;
+  a.extent=a.type===2?1:0;
+  if(a.type!==2)continue;
+  const p=n[a.parent];
+  a.start=p.type===1?departure:p.stop;
+  a.stop=departure+(finish-departure)*a.path/reach[2];
  }
  return reach;
 }
-function onSegment(a,clock){return clock>=a.start&&clock<a.stop}
+function longest(n,type){
+ let index=-1;
+ for(let j=1;j<n.length;j++)if(n[j].type===type&&(index<0||n[j].path>n[index].path))index=j;
+ return index;
+}
+// Fraction is along a recorded edge from its parent to its child. No synapse
+// location is implied. A virtual endpoint lets the ride start partway along.
+function traceFrom(b,index,fraction=1){
+ const n=b.n;
+ if(!n[index]||n[index].type<3)return;
+ if(fraction<=0&&n[index].parent!==0){index=n[index].parent;fraction=1}
+ if(fraction<=0)fraction=1;
+ const a=n[index],p=n[a.parent],part=clamp(fraction,.0001,1);
+ b.index=index;b.fraction=part;
+ const source=part===1?a:{...a};
+ if(source!==a)for(const k of ['x','y','z','path'])source[k]=mix(p[k],a[k],part);
+ b.tip=source.path;
+ for(const node of n)if(node.type>=3)node.extent=0;
+ b.seq=[source];
+ for(let node=p;node;node=n[node.parent])b.seq.push(node);
+ b.seq.reverse();
+ for(let node=a;node.parent>=0;node=n[node.parent]){
+  node.extent=node===a?part:1;
+  node.start=node===a?0:arrival*(1-node.path/b.tip);
+  node.stop=arrival*(1-n[node.parent].path/b.tip);
+ }
+}
+function onSegment(a,clock){return a.extent>0&&clock>=a.start&&clock<a.stop}
 function front(a,clock){
  const u=clamp((clock-a.start)/(a.stop-a.start),0,1);
- return a.type===2?u:1-u;
+ return a.type===2?u:(1-u)*a.extent;
+}
+function projectionFraction(x,y,px,py,ax,ay){
+ const dx=ax-px,dy=ay-py;
+ return clamp(((x-px)*dx+(y-py)*dy)/(dx*dx+dy*dy||1),0,1);
+}
+// Projection is perspective in the grove and orthographic in the lens.
+function screenFraction(a,p){
+ return a.extent===1?1:a.extent*a.d/((1-a.extent)*p.d+a.extent*a.d);
 }
 function flare(clock){
  return sCurve(arrival-.25,arrival,clock)*(1-sCurve(departure,departure+.35,clock));
@@ -76,12 +108,11 @@ function tree(i,x,y,z,rotation,hue){
  }));
  n.forEach(k=>{if(k.parent>=0)n[k.parent].nchild++});
  const reach=prepareSignal(n);
- let end=n.filter(a=>a.type===4).reduce((a,b)=>a.path>b.path?a:b),seq=[];
  const axon=[n[0],...n.filter(a=>a.type===2)];
- for(let k=end;k;k=n[k.parent])seq.push(k);
- seq.reverse();
- trees.push({i,x,y,z,n,seq,axon,reach,tip:end.path,hue,paint:ink[hue],phase:rand()*7,period:6+rand()*4.6,amplitude:0,
-   beat:-1,manual:-100,heads:[],nodegroups:Array.from({length:11},()=>[]),marks:n.filter(k=>k.type!==2&&(k.nchild!==1||k.spice<.035))});
+ const b={i,x,y,z,n,axon,reach,crown:longest(n,4),side:longest(n,3),hue,paint:ink[hue],phase:rand()*7,period:6+rand()*4.6,
+   beat:-1,manual:-100,heads:[],nodegroups:Array.from({length:11},()=>[]),marks:n.filter(k=>k.type!==2&&(k.nchild!==1||k.spice<.035))};
+ traceFrom(b,b.crown);
+ trees.push(b);
 }
 for(let j=0;j<9;j++){
  let z=11+j*16;
@@ -94,6 +125,8 @@ for(let j=0;j<9;j++){
  }
 }
 trees[0].phase=.26;trees[1].phase=1.1;
+// Mix short and tall examples without changing any of the traced edges.
+trees.forEach((b,i)=>{if(i%4===1||i===3)traceFrom(b,b.side)});
 for(let i=0;i<5600;i++)dust.push({x:rand()*90-45,y:rand()**1.7*62,z:rand()*period,size:rand()**3,phase:rand()*6.28,hue:[0,1,3,4,5,5,6,6][i%8]});
 for(let i=0;i<22500;i++){
  const z=rand()*period,x=(rand()-.5)*68, y=.42*sin(z*.48+x*.18)+.18*cos(x*2-z*.3)+.55*cos(x*.45-z*.09);
@@ -161,14 +194,18 @@ function atmosphere(){
 function drawTree(b){
  const dz=wrap(b.z-cam.z),gap=hypot(b.x-cam.x,dz);
  const color=b.paint,scale=sCurve(61,15,gap),focused=ride?.tree===b;
- let alpha=focused?1:scale*(ride ? .25 : 1);
- if(alpha<(lightweight ? .18 : .012))return;
+ const solo=!ride&&recent&&t-recent.manual<finish+.5;
+ const selected=solo&&recent===b,quiet=(ride&&!focused)||(solo&&!selected);
+ let alpha=focused||selected?1:scale*(quiet?.28:1);
+ b.heads.length=0;
+ b.visible=alpha>=(lightweight ? .18 : .012);
+ if(!b.visible)return;
  const n=b.n;
- const clock=focused?ride.clock:b.manual>=0?(t-b.manual)%b.period:(t+b.phase)%b.period;
- if(!focused&&!ride&&b.beat>=0&&gap<34&&Math.abs(spin(Math.atan2(b.x-cam.x,dz)-cam.yaw))<1.4){
+ const clock=quiet?-1:focused?ride.clock:selected?t-b.manual:b.manual>=0?(t-b.manual)%b.period:(t+b.phase)%b.period;
+ if(!quiet&&!focused&&!ride&&b.beat>=0&&gap<34&&Math.abs(spin(Math.atan2(b.x-cam.x,dz)-cam.yaw))<1.4){
   notePass(b,b.beat,clock,.62*alpha);
  }
- b.beat=clock;b.heads.length=0;
+ b.beat=clock;
  for(let a of b.nodegroups)a.length=0;
  let count=0;
  for(let k=0;k<n.length;k++){
@@ -189,7 +226,7 @@ function drawTree(b){
   let group=clamp(floor(Math.log2(max(.3,r/dpr))*1.3+2.25),0,5);
   b.nodegroups[a.type===2?9:group].push(a);count++;
   const delta=clock-a.stop;
-  if(delta>=0&&delta<(a.type===2?.33:.21))b.nodegroups[a.type===2?10:delta<.05?6:delta<.12?7:8].push(a);
+  if(a.extent&&delta>=0&&delta<(a.type===2?.33:.21))b.nodegroups[a.type===2?10:delta<.05?6:delta<.12?7:8].push(a);
   if(onSegment(a,clock))b.heads.push(a);
  }
  if(!count)return;
@@ -201,41 +238,54 @@ function drawTree(b){
   if(!batch.length)continue;
   ctx.beginPath();
   for(let v of batch){
-   let p=n[v.parent];ctx.moveTo(p.px,p.py);ctx.lineTo(v.px,v.py);
+   const p=n[v.parent];
+   ctx.moveTo(p.px,p.py);
+   if(i>=6&&i<=8&&v.extent<1){
+    const u=screenFraction(v,p);
+    ctx.lineTo(mix(p.px,v.px,u),mix(p.py,v.py,u));
+   }else ctx.lineTo(v.px,v.py);
   }
   const w=sizes[i]*dpr;
   ctx.globalAlpha=alpha*(i>5?.15:.075);ctx.lineWidth=w*3.35;ctx.strokeStyle=tint.dark;ctx.stroke();
   ctx.globalAlpha=alpha*strength[i];ctx.lineWidth=w;ctx.strokeStyle=i===6||i===10?tint.white:i===9?tint.dark:i>2?tint.bright:tint.dark;ctx.stroke();
   if(i===4||i===5){ctx.globalAlpha=alpha*.72;ctx.strokeStyle=color.white;ctx.lineWidth=w*.31;ctx.stroke()}
  }
- // Interpolate between samples. The leading edge moves from the end of
- // the segment toward its parent on both dendrites, and away on the axon.
+ const start=n[b.index],prev=n[start.parent];
+ if(selected&&prev.d>.24&&start.d>.24){
+  const u=screenFraction(start,prev),x=mix(prev.px,start.px,u),y=mix(prev.py,start.py,u);
+  const r=(9+3*sin(5*clock))*dpr;
+  ctx.globalAlpha=.88;ctx.strokeStyle=MINT.white;ctx.lineWidth=1.35*dpr;
+  ctx.beginPath();ctx.arc(x,y,r,0,2*PI);ctx.stroke();
+  sprite(MINT.star,x,y,14*dpr,.75);
+ }
+ // Interpolate between samples. Only the chosen route has an active front.
  for(const a of b.heads){
-  const p=n[a.parent],u=front(a,clock),tint=a.type===2?AMBER:MINT;
+  const p=n[a.parent],v=front(a,clock),u=v*a.d/mix(p.d,a.d,v),tint=a.type===2?AMBER:MINT;
   const x=mix(p.px,a.px,u),y=mix(p.py,a.py,u);
-  const bright=a.type===2?1.75:1;
-  let z=clamp(f/mix(p.d,a.d,u)*.51,5*dpr,33*dpr)*bright;
+  const bright=a.type===2?1.75:1.3,from=a.type===2?0:screenFraction(a,p);
+  let z=focused?49*dpr:clamp(f/mix(p.d,a.d,v)*.51,selected?20*dpr:8*dpr,33*dpr)*bright;
   ctx.globalAlpha=alpha;ctx.lineWidth=2.1*dpr;ctx.strokeStyle=tint.white;
-  ctx.beginPath();ctx.moveTo(a.type===2?p.px:a.px,a.type===2?p.py:a.py);ctx.lineTo(x,y);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(mix(p.px,a.px,from),mix(p.py,a.py,from));ctx.lineTo(x,y);ctx.stroke();
   sprite(tint.core,x,y,z,alpha);
-  if(a.type===2)sprite(AMBER.star,x,y,z*.56,alpha);
+  sprite(tint.star,x,y,z*.56,alpha);
  }
  for(let v of b.marks){
   if(v.d<.24||v===n[0])continue;
-  const lum=.66+.33*sin(t+v.shine*50),r=clamp(f/v.d*.26,2*dpr,24*dpr)*(.45+.91*v.shine);
+  const lum=selected?.28:.51,r=clamp(f/v.d*.26,2*dpr,24*dpr)*(.45+.91*v.shine);
   sprite(v.shine>.95?color.star:color.core,v.px,v.py,r,alpha*(v.nchild===1?.54:.96)*lum);
  }
  if(focused){
   const seq=clock>=departure?b.axon:b.seq;
+  const source=b.seq.at(-1);
+  if(source!==start){
+   project(source.x,source.y,source.z+dz);
+   source.px=X;source.py=Y;source.d=D;
+  }
   for(let j=1;j<seq.length;j++){
    const p=seq[j-1],a=seq[j];
    if(p.d<.2||a.d<.2)continue;
    ctx.strokeStyle=clock>=departure?'#ffc868':'#a4fff5';ctx.globalAlpha=.65;ctx.lineWidth=2.1*dpr;
    ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(a.px,a.py);ctx.stroke();
-   if(onSegment(a,clock)){
-    const u=front(a,clock),x=mix(p.px,a.px,u),y=mix(p.py,a.py,u),tint=a.type===2?AMBER:MINT;
-    sprite(tint.core,x,y,49*dpr,1);sprite(tint.star,x,y,22*dpr,.85);
-   }
   }
  }
  const s=n[0];
@@ -325,36 +375,82 @@ function pause(){
 }
 $('tour').onclick=toggleTour;
 let recent=null;
-function nearest(x=W/2,y=H/2,all=false){
+function nearest(x=W/2,y=H/2){
  let best=null,score=Infinity;
  basis();
  for(let b of trees){
   let dz=wrap(b.z-cam.z), dist=hypot(b.x-cam.x,dz);
   if(dist>52)continue;
-  for(let k=0;k<b.n.length;k+=all?2:100){
+  for(let k=0;k<b.n.length;k+=100){
    let a=b.n[k];if(!project(a.x,a.y,a.z+dz))continue;
-   let h=hypot(X-x,Y-y)/min(W,H)+(all?.002:.018)*dist;
+   let h=hypot(X-x,Y-y)/min(W,H)+.018*dist;
    if(h<score){score=h;best=b}
   }
  }
  if(!best)best=trees.reduce((a,b)=>hypot(a.x-cam.x,wrap(a.z-cam.z))<hypot(b.x-cam.x,wrap(b.z-cam.z))?a:b);
  return best;
 }
+function visibleSide(b){
+ const soma=b.n[0];
+ // Prefer a branch whose entire path is on screen and clear of the controls.
+ let best=b.side,score=0;
+ for(let j=1;j<b.n.length;j++){
+  const a=b.n[j];
+  if(a.type!==3)continue;
+  const parent=b.n[a.parent];
+  a.inFrame=(parent===soma||parent.inFrame)&&a.d>.24&&a.px>12*dpr&&a.px<W-12*dpr&&a.py>12*dpr&&a.py<H-12*dpr;
+  if(!a.inFrame)continue;
+  const span=hypot(a.px-soma.px,a.py-soma.py);
+  const weight=span*(a.py<H*.69&&a.py>H*.13?2.5:1);
+  if(weight>score){best=j;score=weight}
+ }
+ return best;
+}
+function pickBranch(x,y){
+ let best=null,score=30*dpr;
+ // Use the displayed projection and segment interiors, including long edges.
+ // A direct soma hit starts a visible side branch of that particular cell.
+ for(const b of trees){
+  if(!b.visible)continue;
+  const n=b.n,s=n[0];
+  if(s.d>.24&&hypot(x-s.px,y-s.py)<max(6*dpr,s.radius*f/s.d)){
+   if(score>=0||s.d<best.depth){best={b,index:visibleSide(b),fraction:1,depth:s.d};score=-1}
+   continue;
+  }
+  if(score<0)continue;
+  for(let j=1;j<n.length;j++){
+   const a=n[j],p=n[a.parent];
+   if(a.type<3||a.d<.24||p.d<.24)continue;
+   const u=projectionFraction(x,y,p.px,p.py,a.px,a.py);
+   const px=mix(p.px,a.px,u),py=mix(p.py,a.py,u);
+   if(px<0||px>W||py<0||py>H)continue;
+   const fraction=u*p.d/mix(a.d,p.d,u),depth=mix(p.d,a.d,fraction);
+   const dist=hypot(x-px,y-py)+min(2,depth*.04)*dpr;
+   if(dist<score){score=dist;best={b,index:j,fraction,depth}}
+  }
+ }
+ return best;
+}
 function pulseTree(x,y){
  if(mode==='ride')return;
+ const hit=pickBranch(x*dpr,y*dpr);
+ if(!hit){showHint('Tap a glowing branch to start a signal.');return}
  manual();
- let b=nearest(x*dpr,y*dpr,true);recent=b;
+ const {b,index,fraction}=hit;
+ traceFrom(b,index,fraction);recent=b;
  b.manual=t;b.beat=0;notePass(b,-1,0,1);
- showHint('Dendrites inward · Gold axon outward',2.8);
+ const name=b.n[b.index].type===4?'Apical':'Basal';
+ showHint(name+' dendrite · '+b.tip.toFixed(1)+' µm to the soma',arrival);
 }
 function launchRide(chosen=null){
  if(!chosen&&mode==='ride'){glide();return}
- let tree=chosen||(recent&&t-recent.manual<12?recent:nearest(W*.68,H*.51));
+ const tree=chosen||recent||nearest(W*.68,H*.51);
+ if(chosen||!recent)traceFrom(tree,tree.crown);
  let dz=wrap(tree.z-cam.z);
  const heading=Math.atan2(tree.x-cam.x,dz);
  mode='ride';keys.clear();walk=false;
  ride={tree,from:{...cam},s:0,z:cam.z+dz,heading,clock:0,length:tree.tip,note:-1,step:-1,fork:tree.seq.length-1,nextChime:0};
- updateControls();showHint('From the crown toward the cell body',2.5);
+ updateControls();showHint('From one branch toward the cell body',2.5);
 }
 $('ride').onclick=()=>launchRide();
 for(let i=0;i<3;i++)$('pick'+i).onclick=()=>{
@@ -421,6 +517,11 @@ function advance(dt){
  if(mode==='pause')return;
  t+=dt;
  if(mode==='ride'){advanceRide(dt);return}
+ if(recent&&mode==='free'){
+  const age=t-recent.manual;
+  if(age>=arrival&&age-dt<arrival)showHint('Soma · The cell combines its inputs',.6);
+  if(age>=departure&&age-dt<departure)showHint('If threshold is reached, a spike travels out along the gold axon.',3);
+ }
  if(mode==='tour'){
   fly+=dt;
   const f=fly,base=glideFrom?.z||0;

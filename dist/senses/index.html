@@ -3,14 +3,17 @@
 <meta name="theme-color" content="#040f20"><meta name="description" content="Explore eight human senses, turn a real human retinal cell in your hand and borrow the superpowers of twelve animals.">
 <title>The Museum of Borrowed Senses · Lumi’s Laboratory</title>
 <link rel="icon" href="../star.svg"><link rel="stylesheet" href="../lab.css"><link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="exchange.css">
 <script src="labels.js" defer></script><script src="scotopic.js" defer></script>
+<script src="partners.js" defer></script><script src="puzzles.js" defer></script>
+<script src="ribbon.js" defer></script><script src="chill.js" defer></script>
 <script src="sculptures.js" defer></script><script src="routes.js" defer></script><script src="specimens.js" defer></script>
 <script src="skin.js" defer></script><script src="archive.js" defer></script><script src="star.js" defer></script><script src="gallery.js" defer></script></head>
 <body>
 <div class="ceiling"></div>
 <header class="wide"><a class="home" aria-label="Laboratory" href="../"><img src="../star.svg" alt="" width="38"><span>Laboratory</span></a>
 <a class="brand" href="./">Museum of <em>Borrowed Senses</em></a>
-<div class="navlinks"><a href="#archive">Real cells</a><a class="animal" href="pond.html">Animal pond</a></div></header>
+<div class="navlinks"><a href="#archive">Real cells</a><a class="animal" href="pond.html#0">Bee &amp; pond</a></div></header>
 <main>
 <nav aria-label="Human senses" class="wide"><div id="menu"></div></nav>
 <noscript>Turn on JavaScript to explore the interactive museum.</noscript>
@@ -25,6 +28,11 @@
 </div>
 <div class="caption"><div><h2 id="cell"></h2><p id="where"></p></div>
 <button id="still" aria-label="Pause movement" title="Pause movement"></button></div>
+<div class="contact">
+<p><strong>Who listens?</strong> <span id="recipient"></span></p>
+<div class="contactLinks"><a id="closeLook" href="retina.html">Follow a flash through the retina</a><button id="moreTalk" aria-expanded="false" aria-controls="talk">More context</button></div>
+<div id="talk" hidden><p id="stimulus"></p><p id="onward"></p><a id="evidence" target="_blank" rel="noopener"></a></div>
+</div>
 <div class="inspect" id="inspect" aria-live="polite"></div>
 </div>
 <div class="experiment">
@@ -36,7 +44,29 @@
 <div class="observation"><p id="read"></p><button id="try"></button></div>
 </div>
 <div class="actions"><button id="journey" class="primary">Follow the signal</button><button id="openNotes">Curator’s notes</button></div>
+<details class="mystery" id="mystery">
+<summary><span>Make a prediction</span> <span id="progress"></span></summary><h3 id="question"></h3>
+<div class="actions" id="options"></div>
+<div id="answer" role="status"></div>
+<div id="round" hidden><button id="repeat">Compare again</button><button id="another">Next mystery</button></div>
+</details>
 </div>
+</section>
+<section id="exchange" class="wide" hidden>
+<div class="tag" id="exchangeTag"></div>
+<h2 id="exchangeTitle"></h2>
+<div class="cutaway">
+<div><canvas id="detailView" role="img"></canvas>
+<div class="cutControls"><button class="primary" id="change"></button><button id="freeze">Pause</button></div>
+<label class="scrub" for="moment">Slow motion <input type="range" id="moment" min="0" max="999" step="1" value="230"></label>
+</div>
+<div>
+<p id="situation" role="status"></p>
+<div id="coldPanel"><label for="skinTemp">Skin temperature <output id="temp" for="skinTemp"></output></label><input id="skinTemp" type="range" min="15" max="36" step=".5" value="27"></div>
+<p id="explain"></p><p class="footnote" id="key"></p>
+<div class="sources"><a id="detailSource" target="_blank" rel="noopener"></a>
+<button id="toBrain">Follow this nerve</button></div>
+</div></div>
 </section>
 <section id="relay" class="wide">
 <div class="sectionTitle"><div class="tag" id="routeHeading"></div><h2 id="routeName"></h2></div>

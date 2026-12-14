@@ -33,11 +33,11 @@ window.labels = {
     parts: [
       ['Stereocilia', 'Fine links join neighboring bristles. Pulling the links taut increases the chance that a channel opens.'],
       ['Cell body', 'An inner hair cell follows the vibration with changes in voltage. Its location along the cochlea helps determine which frequencies move it most.'],
-      ['Ribbon synapse', 'As voltage rises, calcium enters near a ribbon lined with packets of glutamate. Released glutamate excites a listening nerve fiber.']
+      ['Ribbon synapse', 'Calcium enters beside a ribbon lined with packets of glutamate. Glutamate crosses a tiny gap and opens AMPA receptors on the ending of a type I spiral ganglion neuron.']
     ],
     route: [
       ['Inner hair cell', 'Movement of the hair bundle changes how much glutamate reaches the auditory nerve.'],
-      ['Spiral ganglion', 'A neuron with its cell body here sends spikes along the cochlear nerve.'],
+      ['Spiral ganglion', 'The lavender ending belongs to a type I neuron. Its cell body sits in the spiral ganglion. Spikes travel along the cochlear nerve to the cochlear nuclei.'],
       ['Cochlear nuclei', 'The right brainstem splits the signal among several paths, including one crossing to the left.'],
       ['Inferior colliculus', 'This midbrain hub brings together clues about timing and frequency from both ears.'],
       ['Medial geniculate body', 'This auditory relay in the thalamus sends a pattern of activity to the temporal lobe.'],

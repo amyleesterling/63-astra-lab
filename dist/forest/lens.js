@@ -5,14 +5,15 @@
 'use strict'
 const dialog=$('lens'),cell=$('cellView'),c=cell.getContext('2d')
 const stages=['dendrites','soma','axon'],swc=[496001063,500961609,491119550]
-let item,angle=0,time=0,playing=false,frameID=0,last=0,dragStart,stage=-1
+let item,angle=0,time=0,playing=false,frameID=0,last=0,dragStart,stage=-1,views
 const full=6.6,progress=$('progress')
-function turnTo(i){
+function turnTo(i,from=null){
  const n=cells[i].map(([x,y,z,r,parent,d,type])=>({x:x*.01,y:y*.01,z:z*.01,r:r*.001,parent,path:d*.1,type}))
  const reach=prepareSignal(n)
  for(const a of n)a.children=0
  for(let j=1;j<n.length;j++)n[n[j].parent].children++
  item={i,n,reach,top:max(...n.map(a=>a.y)),bottom:min(...n.map(a=>a.y)),radius:max(...n.map(a=>hypot(a.x,a.z)))}
+ traceFrom(item,from?.index??longest(n,4),from?.fraction??1)
  angle=.06;time=0;stage=-1;last=0
  $('sample').value=String(i)
  $('specimenLink').href='https://api.brain-map.org/api/v2/well_known_file_download/'+swc[i]
@@ -32,6 +33,7 @@ function paint(){
  const rad=min(w*.234,h*.42,h*.5-(tight?2:25)),s=min((h-(tight?12:52))/(top-bottom),w*.44/(radius*2))
  const ends=n.at(-1),sy=ends.y*.408,s2=rad/max(-sy+n[0].r*3,(sy-ends.y)*1.18)
  const cs=cos(angle),sn=sin(angle)
+ views=[{ox:xa,oy:cy+mid*s,scale:s},{ox:xb,oy:cy+sy*s2,scale:s2,xb,cy,rad}]
  for(const a of n){a.u=a.x*cs-a.z*sn;a.v=a.z*cs+a.x*sn}
  c.lineCap='round';c.lineJoin='round'
  function dot(x,y,r,col){c.beginPath();c.arc(x,y,r,0,2*PI);c.fillStyle=col;c.fill()}
@@ -86,12 +88,20 @@ function paint(){
   sprite(AMBER.star,ox,oy,sz*2.3,belly)
   for(let j=1;j<n.length;j++){
    const a=n[j],p=n[a.parent]
-   if((!a.visible&&!p.visible)||time<a.start||time-a.stop>.4)continue
-   const along=front(a,time),ax=a.type===2,tint=ax?AMBER:MINT
-   const x=mix(p.px,a.px,along),y=mix(p.py,a.py,along),b=ax?p:a
+   if(!a.extent||(!a.visible&&!p.visible))continue
+   const ax=a.type===2,tint=ax?AMBER:MINT,origin=ax?0:a.extent
+   const bx=mix(p.px,a.px,origin),by=mix(p.py,a.py,origin)
+   if(!ax){
+    c.globalAlpha=.58;rule(p.px,p.py,bx,by,MINT.bright,close?2.4:1.3)
+    if(j===item.index){
+     c.globalAlpha=1;ring(bx,by,8,'#dbfff8');sprite(MINT.star,bx,by,10,.92)
+    }
+   }
+   if(time<a.start||time-a.stop>.4)continue
+   const along=front(a,time),x=mix(p.px,a.px,along),y=mix(p.py,a.py,along)
    const active=onSegment(a,time)
    c.globalAlpha=active?1:max(0,1-(time-a.stop)/.4)**2
-   rule(b.px,b.py,x,y,tint.white,ax?3.25:close?2.5:1.65)
+   rule(bx,by,x,y,tint.white,ax?3.25:close?2.5:1.65)
    if(active){
     sprite(tint.core,x,y,ax?39:close?18:12)
     sprite(tint.star,x,y,ax?18:7,.84)
@@ -129,9 +139,9 @@ function paint(){
   stage=pos
   stages.forEach((id,k)=>$(id).setAttribute('aria-pressed',k===stage))
   $('explain').textContent=[
-   'Watch the crown and the side branches. Changes in voltage spread inward along both sets of dendrites toward the cell body.',
-   'At the soma, the cell body, the incoming signals combine. Some inputs make a spike more likely. Others hold it back.',
-   'Here the inputs reach threshold. A spike starts near the base of the gold axon and travels outward. The tracing ends '+reach[2].toFixed(1)+' µm from the soma along this path.'
+   'The ring marks one '+(n[item.index].type===3?'basal':'apical')+' dendrite. Follow the change in voltage '+item.tip.toFixed(1)+' µm along its path to the soma.',
+   'The soma is the cell body. This input combines with others. On its own, one input may be too small to trigger a spike.',
+   'If the inputs reach threshold, a spike travels out along the gold axon. This tracing ends '+reach[2].toFixed(1)+' µm from the soma.'
   ][stage]
  }
  progress.value=round(time*100)
@@ -157,7 +167,7 @@ function seek(t){
 }
 $('trace').onclick=()=>{
  const tree=ride?.tree||recent||trees[0]
- turnTo(tree.i);keys.clear();walk=false;look=null
+ turnTo(tree.i,tree);keys.clear();walk=false;look=null
  dialog.showModal();paint();play(!lowMotion)
  if(playing)notePass(item,-1,0,.72)
 }
@@ -168,16 +178,45 @@ dialog.addEventListener('close',()=>{
 })
 $('go').onclick=()=>play(!playing)
 $('rewind').onclick=()=>{time=0;play(true);paint();notePass(item,-1,0,.7)}
-$('sample').onchange=()=>{turnTo(+$('sample').value);paint()}
+$('sample').onchange=()=>{
+ const i=+$('sample').value
+ turnTo(i,recent?.i===i?recent:null);paint()
+}
+function selectPoint(index,part=1){
+ traceFrom(item,index,part)
+ time=0;stage=-1;play(!lowMotion);paint()
+ if(playing)notePass(item,-1,0,.7)
+}
+$('switchBranch').onclick=()=>selectPoint(longest(item.n,item.n[item.index].type===3?4:3))
 progress.oninput=()=>seek(+progress.value/100)
 stages.forEach((id,i)=>$(id).onclick=()=>seek([2.65,4.24,5.28][i]))
 cell.onpointerdown=e=>{
  if(e.button!==0||dragStart)return
- cell.setPointerCapture(e.pointerId);dragStart={x:e.clientX,angle,id:e.pointerId}
+ cell.setPointerCapture(e.pointerId);dragStart={x:e.clientX,y:e.clientY,angle,id:e.pointerId}
 }
 cell.onpointermove=e=>{
  if(dragStart?.id!==e.pointerId)return
+ if(!dragStart.moved&&hypot(e.clientX-dragStart.x,e.clientY-dragStart.y)<5)return
+ dragStart.moved=true
  angle=dragStart.angle+(e.clientX-dragStart.x)*.015;paint()
+}
+cell.onpointerup=e=>{
+ if(dragStart?.id!==e.pointerId||dragStart.moved||!views)return
+ const box=cell.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top
+ const {xb,cy,rad}=views[1],close=hypot(x-xb,y-cy)<=rad
+ const {ox,oy,scale}=views[+close]
+ let best=24,index=-1,fraction
+ for(let j=1;j<item.n.length;j++){
+  const a=item.n[j],p=item.n[a.parent]
+  if(a.type<3)continue
+  const ax=ox+a.u*scale,ay=oy-a.y*scale,px=ox+p.u*scale,py=oy-p.y*scale
+  const u=projectionFraction(x,y,px,py,ax,ay)
+  const xx=mix(px,ax,u),yy=mix(py,ay,u)
+  if(close&&hypot(xx-xb,yy-cy)>rad)continue
+  const distance=hypot(xx-x,yy-y)
+  if(distance<best){best=distance;index=j;fraction=u}
+ }
+ if(index>0)selectPoint(index,fraction)
 }
 cell.onlostpointercapture=()=>dragStart=null
 cell.onkeydown=e=>{

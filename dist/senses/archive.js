@@ -99,5 +99,10 @@ canvas.onpointermove=e=>{if(grab){yaw=grab[0]-(e.clientX-grab[2])*.011;tilt=grab
 canvas.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();spinning(false);yaw+=.14*((e.key==='ArrowLeft')-(e.key==='ArrowRight'));tilt+=.14*((e.key==='ArrowDown')-(e.key==='ArrowUp'));draw()}}
 new ResizeObserver(draw).observe(canvas)
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;last=0}).observe(canvas)
-use(0);requestAnimationFrame(loop)
+function fromLink(){
+ const i=window.specimens.findIndex(s=>s.id===location.hash.slice(1))
+ if(i<0)return
+ use(i);$('archive').scrollIntoView()
+}
+use(0);fromLink();window.addEventListener('hashchange',fromLink);requestAnimationFrame(loop)
 })()
