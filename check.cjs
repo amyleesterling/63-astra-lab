@@ -68,6 +68,20 @@ for(let p=0;p<cloud.story.pages.length;p++)for(const choice of [0,1]){
 }
 for(const choice of [undefined,0,1])assert(!/NaN|undefined/.test(cloud.landmark(choice)))
 console.log('Raincloud library verified. Ten illustrated pages, two persistent endings and three landmark states passed.')
+const birthday=vm.runInNewContext(read('dist/garden/art.js')+'\n'+read('dist/garden/places.js')+'\n({story:birthdayStory,art:birthdayArt,landmark:birthdayLandmark})')
+assert.equal(birthday.story.pages.length,10)
+assert.equal(birthday.story.choices.length,2)
+assert.equal(birthday.story.facts.length,2)
+assert.equal(birthday.story.pages.filter(x=>x===null).length,1)
+for(const name of ['Sophia','Cora'])assert(birthday.story.pages.flat(2).join(' ').includes(name),name)
+for(let p=0;p<birthday.story.pages.length;p++)for(const choice of [0,1]){
+ const art=birthday.art(p,choice)
+ assert(art.includes('</svg>')&&!/NaN|undefined/.test(art),'birthday art '+p)
+}
+for(const choice of [undefined,0,1])assert(!/NaN|undefined/.test(birthday.landmark(choice)))
+const gardenJs=read('dist/garden/garden.js')
+for(const marker of ["location.hash==='#birthday'",'birthdayBookmark','your choice changed the birthday clearing'])assert(gardenJs.includes(marker),marker)
+console.log('Egg birthday verified. Ten illustrated pages, equal sisters, two persistent endings and a direct route passed.')
 let n=0
 for(const f of fs.readdirSync('dist',{recursive:true})){
  const file=path.join('dist',f)

@@ -76,3 +76,85 @@ function cloudLibraryArt(page,pick=null,cover=false){
  if(cover)art+=path('M0 338Q211 294 420 338V420H0Z','#79c7a9');
  return svg(art,'0 0 420 420');
 }
+
+const birthdayStory={
+ title:'The Birthday of the Egg Who Wasn’t Ready',
+ choices:['Celebrate the egg exactly as it is','Save one wish until the egg chooses'],
+ facts:[
+  'The unhatched guest still wears its paper crown. Fig says the party taught everyone that becoming is not a race.',
+  'One gold lantern waits beside the egg. Fig lights it whenever someone in the garden needs more time.'
+ ],
+ pages:[
+  'Fig had never thrown a birthday party for an egg.\n\nThis did not stop him from baking a cake with seven brave layers.',
+  'Sophia painted invitations with room for a name later.\n\nCora made a crown with a soft elastic loop, just right for a shell.',
+  'At moonrise, everyone gathered around the nest. Fig lit the candles.\n\nThey waited for a crack.',
+  'Nothing cracked.\n\n“Did we get the birthday wrong?” Fig whispered. The egg answered: tap, tap … pause … tap.',
+  'Sophia counted the beats. Cora drummed them back on a teacup.\n\nFrom inside the shell came the same rhythm, only louder.',
+  null,
+  [
+   'Sophia placed the crown on the shell. Cora sang the birthday song toward the listening end.\n\nNobody asked the egg to be anything else.',
+   'Cora folded the candlelight into a gold lantern. Sophia wrote OPEN WHENEVER YOU ARE READY on a tiny card.\n\nFig tucked one wish inside.'
+  ],
+  [
+   'The egg tapped the whole song back. On the last beat, a hairline wobble crossed the icing—but not the shell.',
+   'The lantern blinked with each answer from the shell. It did not count the minutes. It only kept them warm.'
+  ],
+  [
+   '“A birthday can notice who you are today,” Sophia said.\n\n“And leave room for tomorrow,” Cora added. Fig served the cake.',
+   '“Waiting is not the same as forgetting,” Cora said.\n\n“And ready is not a race,” Sophia added. Fig put away the clock.'
+  ],
+  [
+   'After that, the party clearing kept one small paper crown beside the nest. Whenever the egg tapped, the garden tapped back.',
+   'After that, a gold lantern glowed beside the nest. Whenever anyone needed more time, Fig lit it without asking why.'
+  ]
+ ]
+};
+function birthdayEgg(x,y,s,crown=false){
+ let egg=oval(0,0,42,55,'#fff8de','stroke="#d7a7b5" stroke-width="4"')+
+  circle(-17,-8,7,'#bce6e0')+circle(15,14,9,'#e7b8e9')+circle(9,-27,5,'#ffd878')+
+  path('M-19 5Q0 17 19 5','none','stroke="#d6a3b4" stroke-width="3" stroke-dasharray="3 7"');
+ if(crown)egg+=path('M-34 -49L-28 -74L-11 -55L0 -79L13 -55L30 -73L34 -47Z','#ffe07c','stroke="#dc9c46" stroke-width="3"')+circle(0,-63,4,'#fff8c6');
+ return group(x,y,s,egg);
+}
+function birthdayLantern(x,y,s){
+ return group(x,y,s,path('M-26 -37Q0 -52 26 -37V30Q0 46 -26 30Z','#ffca62','stroke="#8f5575" stroke-width="4"')+
+ path('M-18 -27Q0 -39 18 -27V23Q0 34 -18 23Z','#fff4aa')+circle(0,2,30,'url(#gghalo)')+
+ line('M-22 -43Q0 -69 22 -43','#8f5575',4)+line('M-31 34H31','#8f5575',5));
+}
+function birthdayLandmark(pick){
+ let art=oval(150,151,116,24,'#235d5635')+path('M34 113Q150 68 266 113V147Q150 179 34 147Z','#78bd78')+
+  path('M63 123Q150 93 237 123V152Q150 175 63 151Z','#e8c58f')+
+  birthdayEgg(150,102,.73,pick===0);
+ if(pick===0)art+=repeat(11,i=>sparkle(57+i*18,61+(i%3)*11,.3+(i%2)*.12,['#fff4a9','#a8f1eb','#f2b4de'][i%3]))+
+  path('M69 118Q150 87 231 118','none','stroke="#ffdf79" stroke-width="5" stroke-dasharray="5 9"');
+ if(pick===1)art+=birthdayLantern(230,95,.55)+repeat(5,i=>sparkle(217+i*10,43+i%2*13,.28,'#fff5a5'));
+ if(pick===undefined)art+=path('M62 39Q150 71 238 39','none','stroke="#f7b8dc" stroke-width="5" stroke-dasharray="10 9"')+
+  repeat(5,i=>circle(72+i*39,48+(i%2)*7,7,['#f2a2c8','#8ee1db','#ffd774'][i%3]));
+ return art;
+}
+function birthdayArt(page,pick=null){
+ const r=dice(1417+page*97+(pick??0)*23);
+ let art=definitions()+path('M0 0H420V420H0Z','#14234d')+circle(332,72,54,'#fff5bd')+
+  circle(332,72,82,'url(#gghalo)')+repeat(29,i=>sparkle(r()*420,r()*245,.18+r()*.34,i%4?'#d7f7ff':'#ffe7a2'));
+ art+=path('M0 254Q106 205 210 242Q319 202 420 250V420H0Z','#367d68')+
+  repeat(12,i=>leaf(18+i*38,393-r()*63,.45+r()*.35,-70+r()*140,['#56b87b','#89cf70','#2b8c72'][i%3]));
+ art+=path('M38 82Q210 130 382 80','none','stroke="#e8a7d1" stroke-width="5" stroke-dasharray="12 10"')+
+  repeat(8,i=>circle(61+i*43,94+Math.sin(i)*13,8,['#ffbe70','#82ddd5','#f1a9cf'][i%3]));
+ art+=oval(210,346,145,22,'#173f4738')+path('M80 305Q210 268 340 305V342Q210 376 80 342Z','#b87569')+
+  path('M91 299Q210 263 329 299V320Q210 348 91 320Z','#f0c892');
+ if(page<3){
+  art+=path('M250 277H314V298H250Z','#ffb0c9')+repeat(7,i=>path(`M${254+i*8} 278V${257-(i%2)*8}`,'none','stroke="#ffe779" stroke-width="3"'));
+  art+=birthdayEgg(174,268,.65,false);
+ }else art+=birthdayEgg(210,268,.76,pick===0&&page>=6);
+ art+=group(page%2?95:323,278,.39,cloudSister(0,page))+group(page%2?325:96,278,.39,cloudSister(1,page+1));
+ if(page!==5)art+=group(327,260,.28,dragon(1+page%3));
+ if(page===4)art+=repeat(4,i=>path(`M${188+i*12} ${225-i%2*7}Q210 ${211-i*4} ${232-i*10} ${225-i%2*7}`,'none','stroke="#fff4b8" stroke-width="3" stroke-dasharray="2 7"'));
+ if(page===5){
+  art+=path('M210 99V360','none','stroke="#ffffff55" stroke-width="3"');
+  art+=group(112,205,.55,birthdayLandmark(0))+group(308,205,.55,birthdayLandmark(1));
+ }
+ if(pick===0&&page>=6)art+=repeat(22,i=>circle(28+r()*365,87+r()*260,3+r()*5,['#ffe27d','#87e6dc','#f2a5ce'][i%3]));
+ if(pick===1&&page>=6)art+=birthdayLantern(287,246,.72)+repeat(10,i=>sparkle(248+r()*91,182+r()*91,.2+r()*.38,'#fff3a2'));
+ if(page===9)art+=path('M35 372Q210 326 385 372','none','stroke="#fff0a7" stroke-width="4" stroke-dasharray="4 9"');
+ return svg(art,'0 0 420 420');
+}

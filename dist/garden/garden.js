@@ -42,6 +42,8 @@ function render(highlight=false){
  image+=hit('cottage',1200,383,288,294,svg(cottage()),'Open the book cottage','Book cottage');
  const rain=data.places?.raincloud;
  image+=hit('raincloud',1070,207,336,206,svg(cloudLandmark(rain?.pick)),'Visit the library inside the raincloud',rain?'Cloud library · changed':'Cloud library');
+ const birthday=data.places?.birthday;
+ image+=hit('birthday',330,345,278,210,svg(birthdayLandmark(birthday?.pick),'0 0 300 180'),'Visit the birthday clearing',birthday?'Birthday clearing · changed':'An egg’s birthday');
  image+=hit('fig',707,427,304,304,svg(dragon(data.visits?(1+data.visits%4):1)),'Visit Fig the dragon',data.visits?'Fig':'Hello, '+selected+'!');
  const friends=[[0,0],[366,474],[941,347],[1390,502],[233,270]];
  for(let i=1;i<=4;i++)if(data.seeds.some(s=>s.book===i)){
@@ -56,7 +58,7 @@ function render(highlight=false){
  });
  if(!N)image+=hit('seed',813,624,126,126,svg(oval(60,100,44,11,'#20735146')+leaf(61,89,.94,-42)+leaf(61,88,1.15,51)+path('M24 66H98L89 104Q60 117 33 104Z',grad('roof'))+line('M23 69H98','#ffac88',13)+sparkle(61,89,.7)+sparkle(34,21,.64),'0 0 120 120'),'Plant a story');
  $('land').innerHTML=image;
- $('fig').onclick=talk;$('cottage').onclick=books;$('raincloud').onclick=cloudLibrary;if($('seed'))$('seed').onclick=books;
+ $('fig').onclick=talk;$('cottage').onclick=books;$('raincloud').onclick=cloudLibrary;$('birthday').onclick=birthdayParty;if($('seed'))$('seed').onclick=books;
  patch.forEach((s,i)=>$('bloom'+i).onclick=()=>bloom(s));
  for(let i=1;i<=4;i++)if($('friend'+i))$('friend'+i).onclick=()=>bloom(data.seeds.slice().reverse().find(s=>s.book===i));
  for(let i=0;i<3;i++)$('fly'+i).onclick=()=>{
@@ -79,7 +81,7 @@ function profiles(){
 function talk(){
  let f=me(),before=f.visits++,last=f.last;f.last=Date.now();save();render();
  const days=Math.floor((f.last-last)/86400000),friend=f.seeds.slice().reverse().find(s=>s.fact);
- const place=f.places?.raincloud;
+ const place=f.places?.birthday||f.places?.raincloud;
  let words=before?(days>0?'It’s been '+days+' day'+(days===1?'':'s')+'! ':'This is visit '+f.visits+'! ')+(f.pet?'I kept '+esc(f.pet)+' safe. ':'')+(place?esc(place.fact):friend?esc(friend.fact):'We should plant a story together.'):'I’m Fig. I have one tooth, two wings and a pocket for everything you read. May I keep a little treasure for you?';
  show(mini(dragon(1+before%4))+'<h2 id="modalTitle">Hello, '+nameOf()+'!</h2><p class="hero">'+words+'</p><div class="actions">'+(f.pet?btn('gift','Trade treasures')+btn('myseeds','My flowers','primary'):btn('gift','Pick a treasure','primary'))+btn('toBooks','Find a book')+'</div>');
  $('gift').onclick=gifts;$('toBooks').onclick=books;if($('myseeds'))$('myseeds').onclick=journal;
@@ -105,6 +107,28 @@ function placeTurn(){
   const place={pick,fact:t.facts[pick],stamp:Date.now()};
   me().places.raincloud=place;delete me().placeBookmark;save();hide();render();pan(1070,false);
   notify(nameOf()+', your choice changed the cloud library!')
+ }
+}
+function birthdayParty(){
+ const done=me().places?.birthday,mark=me().birthdayBookmark;
+ if(done){
+  show(birthdayArt(9,done.pick)+'<h2 id="modalTitle">The clearing remembers</h2><p class="hero">'+esc(done.fact)+'</p><p>Sophia and Cora left the party changed. Their choice still changes what the garden keeps beside the nest.</p><div class="actions">'+btn('birthdayAgain','Read the chapter again','primary')+btn('birthdayClose','Stay in the garden')+'</div>');
+  $('birthdayAgain').onclick=()=>{run={place:'birthday',p:0,pick:null};birthdayTurn()};$('birthdayClose').onclick=hide;return
+ }
+ run=mark?{...mark}:{place:'birthday',p:0,pick:null};birthdayTurn()
+}
+function birthdayTurn(){
+ const t=birthdayStory,{p,pick}=run,choice=t.pages[p]===null,final=p===t.pages.length-1;
+ if(p>0){me().birthdayBookmark={...run};save()}
+ const message=choice?'The egg was listening. What kind of birthday should it have?':(Array.isArray(t.pages[p])?t.pages[p][pick]:t.pages[p]);
+ const actions=choice?'<div class="choices">'+t.choices.map((g,k)=>`<button id="birthdayChoice${k}">${g}</button>`).join('')+'</div>':'';
+ show(`<article class="spread birthdaySpread"><div class="scene">${birthdayArt(p,pick)}</div><div class="words"><div class="eyebrow">The birthday clearing · page ${p+1} of ${t.pages.length}</div><h2>${t.title}</h2><p id="modalTitle">${esc(message)}</p>${actions}<div class="actions">${btn('birthdayBack',p?'Back':'Garden')}${choice?'':btn('birthdayNext',final?'Keep the memory':'Next page','primary')}</div></div></article>`,true);
+ $('birthdayBack').onclick=()=>{if(!p)hide();else{run.p--;birthdayTurn()}};
+ if(choice)t.choices.forEach((_,k)=>$('birthdayChoice'+k).onclick=()=>{run.pick=k;run.p++;birthdayTurn()});
+ else $('birthdayNext').onclick=()=>{
+  if(!final){run.p++;birthdayTurn();return}
+  me().places.birthday={pick,fact:t.facts[pick],stamp:Date.now()};delete me().birthdayBookmark;save();hide();render();pan(330,false);
+  notify(nameOf()+', your choice changed the birthday clearing!')
  }
 }
 function gifts(){
@@ -178,3 +202,4 @@ window.addEventListener('resize',()=>pan(763,false));
 function freshLetters(){if(getLetters()){meadow=endMeadow();render(true);pan(spots[(seeds().length-1)%spots.length][0],false);notify('A family flower arrived from the Universe!')}}
 window.addEventListener('pageshow',freshLetters);window.addEventListener('storage',e=>{if(e.key===FAMILY)freshLetters()});
 load();const arrived=getLetters();save();meadow=endMeadow();render(arrived);pan(arrived?spots[(seeds().length-1)%spots.length][0]:763,false);if(arrived)notify('A family flower arrived from the Universe!');
+if(location.hash==='#birthday')birthdayParty();
