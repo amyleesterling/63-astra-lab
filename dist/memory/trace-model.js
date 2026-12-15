@@ -41,8 +41,8 @@
       signedWrite+=Math.abs(nextSigned-signed);envelopeWrite+=Math.abs(nextEnvelope-envelope);
       signed=nextSigned;envelope=nextEnvelope;last=input;
     }
-    const scale=signedWrite/envelopeWrite;
-    for(const row of rows)row.symmetric=row.envelope*scale;
+    const writeBudget=32,signedScale=writeBudget/signedWrite,symmetricScale=writeBudget/envelopeWrite;
+    for(const row of rows){row.signed*=signedScale;row.symmetric=row.envelope*symmetricScale}
     const train=rows.filter(x=>x.t>=TRAIN_START&&x.t<TEST_START);
     const test=rows.filter(x=>x.t>=TEST_START);
     const signedReadout=fit(train.map(x=>({state:x.signed,target:x.input})));
@@ -55,7 +55,7 @@
     return {
       assumptions:{repeat:REPEAT,decay,train:TEST_START-TRAIN_START,test:test.length},sequence,rows,
       scores:{signed:score('signedGuess'),symmetric:score('symmetricGuess')},
-      budget:{states:1,signedWrite,symmetricWrite:envelopeWrite*scale,scale},
+      budget:{states:1,signedWrite:writeBudget,symmetricWrite:writeBudget,signedScale,symmetricScale},
       readouts:{signed:signedReadout,symmetric:symmetricReadout}
     };
   }
