@@ -76,3 +76,64 @@ body.wide .forest-label strong{display:none}
  .forest-label{display:flex;gap:.4rem}
  .forest-label .source{font-size:.85rem}
 }
+
+/* The ruler shares one specimen and one camera with the signal viewer. */
+#lens [hidden],body.wide #measure{display:none!important}
+.forest-label{flex-wrap:wrap}
+#measure{border-color:#b0d8ff92;background:#132e53db}
+#lens:has(#ruler:not([hidden])) .lensArt{min-height:220px}
+#ruler{width:min(100%,680px);align-self:center;display:grid;gap:.46rem}
+.readings{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;line-height:1.28;color:#c9dff6;font-size:clamp(.78rem,3vw,1rem)}
+.readings div+div{border-left:1px solid #b1dcff38}
+.readings strong{display:block;font-size:clamp(1.08rem,4.8vw,1.85rem);font-weight:500;font-variant-numeric:tabular-nums;color:white;margin-top:.13rem}
+#along{color:#93ffed}#direct{color:#ffe291}
+.readings div:not(:last-child)::before{content:'';display:inline-block;vertical-align:middle;width:1.5em;border-top:2px solid #93ffed;margin-right:.4em}
+.readings div:nth-child(2)::before{border-top:2px dashed #ffe291}
+.slide,.rulerActions{display:flex;align-items:center;justify-content:center;gap:.68rem}
+.slide{font-size:.94rem;color:#d7edff}
+#pin{flex:1;min-width:0;accent-color:#8bffea;cursor:pointer;touch-action:pan-y;height:44px;margin:0}
+#pin:focus-visible{outline:2px solid #ffe291}
+#power{width:2.6em;text-align:center;font-variant-numeric:tabular-nums}
+#zoomIn,#zoomOut{width:44px;padding:0;font-size:1.3rem}
+#sendPin{background:#a0f9e8;color:#07152b}
+#ruler button:disabled{opacity:.48;cursor:default}
+#lens #rulerTip{margin-top:.25rem;text-wrap:balance}
+@media(max-width:740px){
+ .branchTools{flex-wrap:wrap;gap:.4rem}
+ #lens .branchTools p{width:100%;text-align:center}
+ .guideNav button{padding:0 .59rem;font-size:.87rem}
+ .rulerActions{gap:.33rem}
+ .rulerActions button{padding:0 .65rem;font-size:.89rem}
+ #lens #rulerTip{font-size:.94rem}
+ #ruler{gap:.27rem}
+}
+@media(max-width:600px){
+ .forest-label{display:grid;grid-template-columns:1fr 1fr;gap:.38rem;max-width:365px}
+ .forest-label .source{justify-content:center}
+ #measure{font-size:.88rem}
+ .readings div:not(:last-child)::before{display:block;margin:0 auto .25rem;width:2rem}
+ .readings div:last-child{padding-top:calc(.25rem + 2px)}
+}
+@media(max-width:410px){
+ .rulerActions{gap:.25rem}
+ .rulerActions button{padding:0 .43rem;font-size:.82rem}
+ #power{width:2.1em;font-size:.9rem}
+ .guideNav button{padding:0 .4rem}
+}
+@media(max-width:355px){
+ .rulerActions{display:grid;grid-template-columns:1fr 44px auto 44px 1fr}
+ #otherPath{grid-column:1/2}
+ #sendPin{grid-column:5/6}
+ .rulerActions button{line-height:1.12;padding:0 .25rem}
+ .readings{font-size:.72rem}
+ .readings strong{font-size:1rem}
+}
+@media(max-height:480px) and (min-width:741px){
+ #lens:has(#ruler:not([hidden])) .panel{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto 1fr;gap:.55rem}
+ .lensHead{grid-column:1/-1}
+ #lens:has(#ruler:not([hidden])) .lensArt{height:100%}
+ .readings{font-size:.78rem}.readings strong{font-size:1.1rem}
+ .readings div:not(:last-child)::before{display:none}
+ .rulerActions{gap:.18rem}.rulerActions button{padding:0 .36rem;font-size:.82rem}
+ #lens #rulerTip{font-size:.86rem}
+}

@@ -7,6 +7,38 @@ const dialog=$('lens'),cell=$('cellView'),c=cell.getContext('2d')
 const stages=['dendrites','soma','axon'],swc=[496001063,500961609,491119550]
 let item,angle=0,time=0,playing=false,frameID=0,last=0,dragStart,stage=-1,views,guided=false,guideStep=0
 const full=6.6,progress=$('progress')
+let measuring=false,zoom=8,marker
+const defaultLabel=cell.getAttribute?.('aria-label')||''
+// Use the archived path column, which retains bends lost during simplification.
+function locate(){
+ const path=item.tip*Number($('pin').value)/1000
+ let index=item.index
+ while(item.n[index].parent>0 && item.n[item.n[index].parent].path>=path)index=item.n[index].parent
+ const end=item.n[index],start=item.n[end.parent]
+ const fraction=end.path===start.path?1:clamp((path-start.path)/(end.path-start.path),0,1)
+ const [x,y,z]=['x','y','z'].map(k=>mix(start[k],end[k],fraction))
+ const direct=hypot(x,y,z)
+ return {index,fraction,path,direct,u:x*cos(angle)-z*sin(angle),y}
+}
+function readRuler(){
+ marker=locate()
+ const {path}=marker
+ // Stored lengths are rounded to tenths. Keep the shortcut within that
+ // bound and subtract the displayed values so readers can check the sum.
+ const direct=min(path,marker.direct)
+ const extra=Number(path.toFixed(1))-Number(direct.toFixed(1))
+ const units=d=>d.toFixed(1)+' µm'
+ const label=item.n[item.index].type===4?'Apical':'Basal'
+ $('otherPath').textContent=label==='Apical'?'Try basal':'Try apical'
+ $('pin').setAttribute('aria-valuetext',label+' dendrite, '+units(path)+' from soma along branch')
+ for(const [key,value] of Object.entries({along:path,direct,extra})){
+  if($(key).textContent!==units(value))$(key).textContent=units(value)
+ }
+ $('power').textContent=zoom+'×'
+ $('zoomOut').disabled=zoom<=2;$('zoomIn').disabled=zoom>=32
+ $('sendPin').disabled=path<.1
+ $('rulerFile').href=$('specimenLink').href
+}
 function turnTo(i,from=null){
  const n=cells[i].map(([x,y,z,r,parent,d,type])=>({x:x*.01,y:y*.01,z:z*.01,r:r*.001,parent,path:d*.1,type}))
  const reach=prepareSignal(n)
@@ -31,9 +63,11 @@ function paint(){
  const {n,top,bottom,radius,reach}=item
  const mid=(top+bottom)*.5,xa=w*.2375,xb=w*.747,cy=h*.5
  const rad=min(w*.234,h*.42,h*.5-(tight?2:25)),s=min((h-(tight?12:52))/(top-bottom),w*.44/(radius*2))
- const ends=n.at(-1),sy=ends.y*.408,s2=rad/max(-sy+n[0].r*3,(sy-ends.y)*1.18)
+ if(measuring)readRuler()
+ const ends=n.at(-1),sy=measuring?marker.y:ends.y*.408,s2=measuring?s*zoom:rad/max(-sy+n[0].r*3,(sy-ends.y)*1.18)
+ const focusX=measuring?marker.u:0,lensX=xb-focusX*s2
  const cs=cos(angle),sn=sin(angle)
- views=[{ox:xa,oy:cy+mid*s,scale:s},{ox:xb,oy:cy+sy*s2,scale:s2,xb,cy,rad}]
+ views=[{ox:xa,oy:cy+mid*s,scale:s},{ox:lensX,oy:cy+sy*s2,scale:s2,xb,cy,rad}]
  for(const a of n){a.u=a.x*cs-a.z*sn;a.v=a.z*cs+a.x*sn}
  c.lineCap='round';c.lineJoin='round'
  function dot(x,y,r,col){c.beginPath();c.arc(x,y,r,0,2*PI);c.fillStyle=col;c.fill()}
@@ -50,8 +84,9 @@ function paint(){
  }
  // A halo around the area shown under the magnifier.
  const r=rad*s/s2,focusY=cy+(mid-sy)*s
- c.setLineDash([2,4]);ring(xa,focusY,r,'#9dedeaaf')
- c.beginPath();c.moveTo(xa+r,focusY);c.bezierCurveTo(xa+r+min(72,w*.13),focusY,xb-rad-w*.06,cy,xb-rad,cy)
+ const mx=xa+focusX*s
+ c.setLineDash([2,4]);ring(mx,focusY,r,'#9dedeaaf')
+ c.beginPath();c.moveTo(mx+r,focusY);c.bezierCurveTo(mx+r+min(72,w*.13),focusY,xb-rad-w*.06,cy,xb-rad,cy)
  c.strokeStyle='#b9ffff91';c.stroke();c.setLineDash([])
  dot(xb,cy,rad,'#061127bf')
  const g=c.createRadialGradient(xb,cy,0,xb,cy,rad)
@@ -69,7 +104,9 @@ function paint(){
   // Depth shading and tiny branch-point lights let the tree turn in the hand.
   for(let j=1;j<n.length;j++){
    const a=n[j],p=n[a.parent]
-   if(!a.visible&&!p.visible||a.type===2)continue
+   if(a.type===2||(!a.visible&&!p.visible&&
+      (Math.min(a.px,p.px)>xb+rad||Math.max(a.px,p.px)<xb-rad||
+       Math.min(a.py,p.py)>cy+rad||Math.max(a.py,p.py)<cy-rad)))continue
    const color=a.type===3?ink[3]:ink[0],depth=clamp(.66+.0023*a.v,.34,.97)
    const width=clamp(a.r*sc*(close?2:2.4),base,close?10:3)
    c.globalAlpha=.15*depth;rule(p.px,p.py,a.px,a.py,color.dark,width*4.2)
@@ -81,11 +118,29 @@ function paint(){
    c.globalAlpha=.09;rule(p.px,p.py,a.px,a.py,AMBER.dark,width*2.7)
    c.globalAlpha=.64;rule(p.px,p.py,a.px,a.py,AMBER.dark,width)
   }
-  const belly=flare(time),sz=clamp(n[0].r*sc,close?7:3.5,rad*.5)
+  const belly=measuring?0:flare(time),sz=clamp(n[0].r*sc,close?7:3.5,measuring?rad*3:rad*.5)
   sprite(ink[1].core,ox,oy,sz*4.3,.5)
   sprite(ink[0].soma,ox,oy,sz,1)
   sprite(AMBER.core,ox,oy,sz*4.6,belly*.84)
   sprite(AMBER.star,ox,oy,sz*2.3,belly)
+  if(measuring){
+   const x=ox+marker.u*sc,y=oy-marker.y*sc
+   c.globalCompositeOperation='source-over'
+   let lastX=x,lastY=y
+   for(let j=marker.index;j>0;j=n[j].parent){
+    const p=n[n[j].parent]
+    rule(lastX,lastY,p.px,p.py,'#21ffd437',close?10:6)
+    rule(lastX,lastY,p.px,p.py,'#8bffea',close?3.4:2.2)
+    lastX=p.px;lastY=p.py
+   }
+   c.setLineDash([5,5])
+   rule(ox,oy,x,y,'#261330',3.8)
+   rule(ox,oy,x,y,'#ffe291',2)
+   c.setLineDash([])
+   sprite(MINT.core,x,y,34,.85)
+   ring(x,y,10,'#061327');ring(x,y,9,'white');dot(x,y,3.2,'white')
+   c.restore();return
+  }
   for(let j=1;j<n.length;j++){
    const a=n[j],p=n[a.parent]
    if(!a.extent||(!a.visible&&!p.visible))continue
@@ -110,7 +165,7 @@ function paint(){
   c.restore()
  }
  view(xa,cy+mid*s,s,false)
- view(xb,cy+sy*s2,s2,true)
+ view(lensX,cy+sy*s2,s2,true)
  ring(xb,cy,rad,'#b4deff85')
  // Tick marks make the outline of the lens read as a physical instrument.
  for(let j=0;j<120;j++){
@@ -126,14 +181,15 @@ function paint(){
  if(!tight){
   const space=cy-rad,sh=space>69
   caption('Whole cell',xa,Math.max(10,cy-(top-bottom)*.5*s-24))
-  caption('Soma and axon',xb,sh?space-30:10)
+  caption(measuring?(n[item.index].type===4?'Apical':'Basal')+' · '+zoom+'×':'Soma and axon',xb,sh?space-30:10)
   scaleBar(xa,Math.min(h-21,cy+(top-bottom)*.5*s+18),s,100)
-  scaleBar(xb,sh?cy+rad+19:h-21,s2,[50,20,10,5,2,1].find(q=>q*s2<rad*1.02)||1)
-  if(space>102){
+  scaleBar(xb,sh?cy+rad+19:h-21,s2,[200,100,50,20,10,5,2,1].find(q=>q*s2<rad*1.02)||1)
+  if(space>102&&!measuring){
    caption((s2/s).toFixed(1)+'× detail',xb,space-54,'#a4f2f0')
    caption(reach[2].toFixed(1)+' µm traced',xb,cy+rad+61,'#ffe19f')
   }
  }
+ if(measuring)return
  const pos=time<arrival?0:time<departure?1:2
  if(pos!==stage){
   stage=pos
@@ -165,36 +221,61 @@ function play(on){
 function seek(t){
  play(false);time=t;paint()
 }
-function openLens(kind){
- const tree=ride?.tree||recent||trees[0]
- turnTo(tree.i,tree);keys.clear();walk=false;look=null
+function setMode(kind){
+ play(false);time=0;stage=-1
  guided=kind==='guide'
- $('lensTitle').innerHTML=guided?'Read a <em>branching tree</em>':'Trace a <em>signal</em>'
- $('traceControls').hidden=guided;$('explain').hidden=guided;$('traceTools').hidden=guided;$('guidePanel').hidden=!guided
- dialog.showModal();paint();play(!lowMotion)
- if(guided){play(false);showGuide(0)}
- else if(playing)notePass(item,-1,0,.72)
+ measuring=kind==='measure'
+ $('lensTitle').innerHTML=measuring?'Measure a <em>branch</em>':guided?'Read a <em>branching tree</em>':'Trace a <em>signal</em>'
+ for(const id of ['traceControls','explain','traceTools'])$(id).hidden=guided||measuring
+ $('guidePanel').hidden=!guided;$('ruler').hidden=!measuring
+ cell.setAttribute('aria-label',measuring?'Whole cell and magnified ring. Tap a branch or use Try basal or Try apical. Drag or use arrow keys to turn.':defaultLabel)
+ if(measuring)$('pin').value=1000
+}
+function openLens(kind){
+ const tree=ride?.tree||recent||(kind==='measure'?null:trees[0])
+ turnTo(tree?.i??0,tree);keys.clear();walk=false;look=null
+ setMode(kind);dialog.showModal()
+ if(guided)showGuide(0)
+ else {
+  paint();play(!lowMotion&&!measuring)
+  if(playing)notePass(item,-1,0,.72)
+ }
+}
+$('measure').onclick=()=>openLens('measure')
+$('measureTrace').onclick=$('measureGuide').onclick=()=>{
+ setMode('measure');paint();$('pin').focus?.()
+}
+$('pin').oninput=paint
+$('zoomOut').onclick=()=>{zoom=max(2,zoom/2);paint()}
+$('zoomIn').onclick=()=>{zoom=min(32,zoom*2);paint()}
+$('sendPin').onclick=()=>{
+ const {index,fraction}=marker
+ setMode('signal');selectPoint(index,fraction);$('go').focus?.()
 }
 $('trace').onclick=()=>openLens('signal')
 $('branchTour').onclick=()=>openLens('guide')
 $('leaveLens').onclick=()=>dialog.close()
 dialog.addEventListener('close',()=>{
  play(false);needFrame=true
- if(location.hash==='#signal')history.replaceState(null,'',location.pathname+location.search)
+ if(['#signal','#branches','#measure'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)
 })
 $('go').onclick=()=>play(!playing)
 $('rewind').onclick=()=>{time=0;play(true);paint();notePass(item,-1,0,.7)}
 $('sample').onchange=()=>{
  const i=+$('sample').value
- turnTo(i,recent?.i===i?recent:null)
+ turnTo(i,!measuring&&recent?.i===i?recent:null)
+ $('pin').value=1000
  if(guided)showGuide(guideStep);else paint()
 }
 function selectPoint(index,part=1){
+ if(guided)setMode('signal')
+ if(measuring)$('pin').value=1000
  traceFrom(item,index,part)
- time=0;stage=-1;play(!lowMotion);paint()
+ time=0;stage=-1;play(!lowMotion&&!measuring);paint()
  if(playing)notePass(item,-1,0,.7)
 }
 $('switchBranch').onclick=()=>selectPoint(longest(item.n,item.n[item.index].type===3?4:3))
+$('otherPath').onclick=$('switchBranch').onclick
 function guideMetrics(){
  const dendrites=item.n.filter(a=>a.type>=3)
  return {
@@ -265,6 +346,7 @@ cell.onkeydown=e=>{
 }
 new ResizeObserver(()=>{if(dialog.open)paint()}).observe(cell)
 function handleLink(){
+ if(location.hash==='#measure'&&!dialog.open)$('measure').onclick()
  if(location.hash==='#signal'&&!dialog.open)$('trace').onclick()
  if(location.hash==='#branches'&&!dialog.open)$('branchTour').onclick()
 }
