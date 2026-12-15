@@ -598,7 +598,9 @@ $('human').setAttribute('aria-pressed',String(human));
 $('borrow').setAttribute('aria-pressed',String(!human));
 $('cellLink').href=$('humanModel').href='index.html#'+sense;
 $('cellLink').textContent='Explore '+({cold:'temperature',sight:'vision'}[sense]||sense);
-$('special').hidden=mode!==1;
+$('special').hidden=![1,2].includes(mode);
+if(mode===1){$('special').href='echo.html';$('special').textContent='Open the echo chronometer'}
+if(mode===2){$('special').href='web.html';$('special').textContent='Open the listening-web challenge'}
 }
 function switchLens(next){
 if(next===human)return;
