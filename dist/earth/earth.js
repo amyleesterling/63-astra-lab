@@ -9,7 +9,7 @@ const worlds=[
   ['Cloud catchers','The mountain has put its treetops inside a cloud. Wind pushes beads of fog onto leaves. The beads gather, grow heavier and drip to the forest floor.',1,0,0],
   ['Dressed for flight','Meet a male resplendent quetzal. The two long green ribbons grow above his tail. In breeding season they can trail nearly three feet behind him.',1.47,78,7],
   ['The flying gardener','Those little fruits are wild cousins of the avocado. A quetzal can swallow one whole, fly away, then bring the pit back up. A tree gets a ride.',1.95,-125,-45]
- ],sources:[['American Bird Conservancy · Resplendent quetzal','https://abcbirds.org/birds/resplendent-quetzal/'],['Holder · Measuring water from fog in a cloud forest (PDF)','https://ton.sdsu.edu/holder_fog_precipitation.pdf']]},
+ ],sources:[['Wenny & Levey · Where cloud forest birds leave seeds','https://pmc.ncbi.nlm.nih.gov/articles/PMC27627/'],['American Bird Conservancy · Resplendent quetzal','https://abcbirds.org/birds/resplendent-quetzal/'],['Holder · Measuring water from fog in a cloud forest (PDF)','https://ton.sdsu.edu/holder_fog_precipitation.pdf']]},
  {name:'Antarctic sea ice',loc:'Southern Ocean',accent:'#bce6ff',views:[
   ['An upside-down sky','Here the ceiling is made of frozen seawater. Tiny algae grow in the ice. Look for the pink flecks in the blue water beneath it.',1,0,0],
   ['An icy pantry','The flecks are Antarctic krill. As larvae they can begin life a kilometre down. They swim up toward the light, where young krill graze on algae under the ice.',2.07,-322,-71],
@@ -40,6 +40,8 @@ function show(i,j,force=false){
  const world=worlds[i],q=scene();
  $('title').textContent=q[0];$('text').textContent=q[1];
  $('place').textContent=world.name+'  ·  '+world.loc;
+ $('seedButton').hidden=i!==1
+ $('identifyButton').hidden=!(i===0&&j===2)
  changePlate();
  refresh();
  if(fresh||reduced||photo&&cut){z=tz;cx=tx;cy=ty}
@@ -50,7 +52,7 @@ function show(i,j,force=false){
  Array.from($('chapters').children).forEach((b,k)=>{
   b.setAttribute('aria-current',String(k===j));b.setAttribute('aria-label','View '+(k+1)+' of 3, '+world.views[k][0]);b.title=world.views[k][0]
  });
- $('identifyButton').hidden=!(i===0&&j===2);
+
  if(!reduced&&$('story').animate)$('story').animate([{opacity:.1,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:420});
  if(!photo&&fresh&&!reduced&&canvas.animate)canvas.animate([{opacity:.15},{opacity:1}],{duration:690});
  if(tour&&paused)setPause(false);
@@ -76,7 +78,7 @@ function setPause(on){
  if(on)setTour(false)
 }
 function render(now){
- if(document.hidden||$('book').open){last=0;frame=requestAnimationFrame(render);return}
+ if(document.hidden||$('book').open||$('seed').open||$('identify').open){last=0;frame=requestAnimationFrame(render);return}
  const delta=last?(now-last)*.001:.034;
  if(delta<.030){frame=requestAnimationFrame(render);return}
  const sec=min(.09,delta);last=now;
@@ -164,7 +166,7 @@ for(let world of worlds){
  }
 }
 addEventListener('keydown',e=>{
- if(e.altKey||e.metaKey||e.ctrlKey||$('book').open)return;
+ if(e.altKey||e.metaKey||e.ctrlKey||$('book').open||$('seed').open||$('identify').open)return;
  if(e.key==='ArrowRight')next(1);if(e.key==='ArrowLeft')next(-1);
  if(e.key==='+'||e.key==='=')zoom(1.2);if(e.key==='-')zoom(1/1.2);if(e.key==='0')refresh()
 });

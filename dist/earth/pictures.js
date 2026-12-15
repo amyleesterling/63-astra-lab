@@ -73,6 +73,12 @@ function switchStyle(showStill){
  show(habitat,view,true)
 }
 function openLocation(){
+ if(location.hash==='#seed'){
+  show(1,2)
+  openSeed()
+  return
+ }
+ if($('seed').open)$('seed').close()
  const n=shots.findIndex(q=>q[0]===location.hash.slice(1));
  if(n===-1)show(0,0);
  else show(Math.floor(n/3),n%3);

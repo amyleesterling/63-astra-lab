@@ -7,6 +7,7 @@
 <title>Earth, Elsewhere · Lumi’s Laboratory</title>
 <link rel="stylesheet" href="../lab.css">
 <link rel="stylesheet" href="earth.css">
+<link rel="stylesheet" href="seed.css">
 <link rel="icon" href="../star.svg"></head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -55,6 +56,7 @@
 <div id="chapters" role="group" aria-label="Views"></div>
 <button id="forward">Next view</button>
 <button id="tour" aria-pressed="false"><svg><use href="#play"/></svg><span>Play tour</span></button>
+<button id="seedButton" aria-haspopup="dialog" hidden>Follow a seed</button>
 <button id="identifyButton" hidden>Match this whale</button>
 </div>
 </main>
@@ -94,6 +96,77 @@
 <p class="modelNote"><strong>Observed science.</strong> Researchers use fluke pigmentation, shape and scars to identify whales across sightings. <strong>Teaching model.</strong> This is an AI-generated scene, and cards A and B are edited versions made for this puzzle. It does not identify a real whale.</p>
 <a class="sourceLink" href="https://www.fisheries.noaa.gov/species/humpback-whale" target="_blank" rel="noopener">NOAA Fisheries · Humpback photo-identification</a>
 </dialog>
+<dialog id="seed" aria-labelledby="seedTitle">
+ <button class="close" id="seedClose" aria-label="Return to the cloud forest">×</button>
+ <div class="caption">Monteverde · Costa Rica</div>
+ <h2 id="seedTitle">A tree with wings</h2>
+ <p>Two birds eat fruit from the same laurel. Follow the gold seeds. Where will each one land?</p>
+ <div id="ravine">
+  <svg viewBox="0 0 1000 500" role="img" aria-labelledby="flightDesc">
+   <title id="flightDesc">A shaded tree on the left and a sunny gap on the right.</title>
+   <defs>
+    <linearGradient id="branchShade" x2="0" y2="1"><stop stop-color="#89a549"/><stop offset=".33" stop-color="#394926"/><stop offset="1" stop-color="#112327"/></linearGradient>
+    <linearGradient id="crest" x2=".8" y2="1"><stop stop-color="#c3ff6b"/><stop offset=".33" stop-color="#02b582"/><stop offset="1" stop-color="#00363e"/></linearGradient>
+    <radialGradient id="fruitGlow" cx=".3" cy=".25" r=".7"><stop stop-color="#fffcbd"/><stop offset=".55" stop-color="#ffc945"/><stop offset="1" stop-color="#a65b08"/></radialGradient>
+    <g id="seedLeaf"><path d="M0 0Q14 -36 56 -21Q33 9 0 0" fill="url(#crest)"/><path d="M0 0Q18 -13 52 -21" stroke="#f0ff93" stroke-width="1.3"/></g>
+    <g id="sapling" stroke="#ccf378" stroke-width="4"><path d="M0 0Q-6 -31 4 -62"/><use href="#seedLeaf" transform="translate(1 -43) rotate(-10)"/><use href="#seedLeaf" transform="translate(-2 -28) scale(-.8 .8)"/><use href="#seedLeaf" transform="translate(3 -57) rotate(-49) scale(.65)"/></g>
+    <g id="pit"><circle r="22" fill="#ffcb413d" stroke="#fff2af" stroke-width="2"/><ellipse rx="10" ry="14" transform="rotate(28)" fill="url(#fruitGlow)" stroke="#fffbca" stroke-width="2"/></g>
+   </defs>
+   <g id="perches" fill="url(#branchShade)">
+    <path d="M-12 192Q65 210 161 199L124 211L-12 224ZM-10 335Q143 257 345 265L381 261Q347 277 270 281Q144 290 -10 377Z"/>
+    <path d="M1010 338Q912 204 779 175L726 174L763 184Q882 209 1010 391ZM885 220L891 143L878 117L884 152L872 216Z" fill="#243131"/>
+    <path d="M1000 329Q912 204 778 175L726 174" stroke="#cecf8e" stroke-width="3"/>
+    <g id="leaves"></g>
+   </g>
+   <g id="tracks" stroke-width="4" stroke-dasharray="3 10" stroke-linecap="round"></g>
+   <g id="bird">
+    <g id="plumes" stroke-linecap="round" stroke-width="6" stroke="#43efbd"></g>
+    <path d="M-9 -3L-76 18L-73 29L7 10Z" fill="#0b2231"/>
+    <path d="M-8 8L-8 18L-1 18M6 8L6 18L14 18" stroke="#392712" stroke-width="3" id="feet"/>
+    <path id="breast" d="M-38 5Q-8 -31 32 -19C39 27 -1 20 -38 5Z"/>
+    <path id="mantle" d="M-42 8Q-23 -20 19 -23L30 -9Q14 7 -42 8Z"/>
+    <g id="headBird">
+     <path id="crown" d="M0 -11L-3 -30L3 -27L0 -35Q34 -44 37 -18Q26 4 0 -11Z"/>
+     <path id="bill" d="M33 -23Q48 -22 51 -15L33 -14Z"/>
+     <path id="wattles" d="M36 -20Q50 -13 41 10M32 -15Q22 5 33 18M29 -15Q16 -1 21 15" stroke="#181c22" stroke-width="2.4"/>
+     <circle cx="24" cy="-23" r="5" fill="#061319" stroke="#9b9b75"/><circle cx="25" cy="-25" r="1.6" fill="white"/>
+    </g>
+    <g id="wing"></g>
+   </g>
+   <use id="flyingPit" href="#pit"/>
+   <g id="landings"></g>
+   <g id="sprouts"><use href="#sapling" x="391" y="437"/><use href="#sapling" x="836" y="437"/></g>
+   <g id="nearLeaves"></g>
+  </svg>
+  <span id="flightStage"></span>
+ </div>
+ <div class="flightButtons" role="group" aria-label="Follow either bird">
+  <button id="quetzalFly" aria-pressed="true">Fly with quetzal</button>
+  <button id="bellFly" aria-pressed="false">Fly with bellbird</button>
+ </div>
+ <div class="flightBar">
+  <button id="flightPlay">Play</button>
+  <input id="flightTime" type="range" min="0" max="1000" value="0" aria-label="From fruit to forest floor">
+  <button id="flightEnd">Land</button>
+ </div>
+ <p id="discovery" role="status"></p>
+ <div id="prediction" hidden>
+  <p>Which group’s seeds had a better chance of becoming a living seedling one year later?</p>
+  <div class="flightButtons"><button id="nearGuess">Quetzals &amp; three others</button><button id="farGuess">Bellbirds</button></div>
+ </div>
+ <div id="outcome" hidden>
+  <p id="verdict" role="status"></p>
+  <button id="seedReset">Try again</button>
+ </div>
+ <details><summary>Inside the field study</summary>
+ <p>In 1993 and 1995, researchers followed birds carrying seeds of <i>Ocotea endresiana</i>. They protected seeds from hungry mammals until germination and checked back after a year.</p>
+ <p>Of 56 bellbird seeds, 59% landed more than 40 meters from the nearest fruiting tree of this species. Separately, 52% landed in canopy gaps. The other 128 seeds were carried by quetzals, guans, toucanets and robins combined.</p>
+ <p>The AI-generated forest, drawn birds, gold markers, flight paths and sprouts are illustrations. Distances and time are compressed. The two flights show possibilities. Individual seeds can fail in either place.</p>
+ <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC27627/" target="_blank" rel="noopener">Wenny &amp; Levey (1998) · Read the study</a>
+ </details>
+</dialog>
+<script src="seed-route.js"></script>
+<script src="seed.js"></script>
 <script src="worlds.js"></script>
 <script src="pictures.js"></script>
 <script src="id-model.js"></script>

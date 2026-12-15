@@ -1,0 +1,41 @@
+.actions{flex-wrap:wrap;row-gap:5px}
+.actions [hidden],#seed [hidden]{display:none!important}
+#seedButton{background:#cafbd7;color:#052621;min-height:44px;padding:0 1rem;border-radius:30px}
+#seed{width:min(800px,96vw);max-height:94dvh;padding:clamp(14px,3vw,30px);background:linear-gradient(130deg,#123f40,#041827 65%);overflow:auto;overscroll-behavior:contain}
+#seed h2{font-size:clamp(30px,5vw,48px);margin:.6rem 36px .45rem 0}
+#seed p{max-width:100%;margin:0 0 12px;line-height:1.4}
+#seed .caption{font-size:.8rem;margin:6px 46px 0 0}
+#ravine{isolation:isolate;position:relative;overflow:hidden;aspect-ratio:2;border-radius:16px;background:radial-gradient(ellipse at 78% 25%,#f4ffba,#72a9a0 43%,#093531 80%);box-shadow:0 6px 18px #0012196b}
+#seed[open] #ravine:before{content:"";position:absolute;inset:0;background:url(ravine.webp) center/cover;z-index:-1}
+#ravine svg{display:block;width:100%;height:100%;stroke:none;fill:none}
+#bird,#flyingPit,#landings{filter:drop-shadow(0 3px 4px #031a24af)}
+#flightStage{position:absolute;left:2%;bottom:4%;font-weight:600;font-size:clamp(13px,2vw,16px);background:#041f25e8;border-radius:20px;padding:5px 12px}
+.flightButtons,.flightBar{display:flex;gap:10px;align-items:center}
+.flightButtons{margin:.85rem 0 .3rem}
+#seed button:not(.close){min-height:44px;padding:.45rem .85rem;border-radius:24px;border:1px solid #cefcef6b}
+.flightButtons button{flex:1}
+#seed button[aria-pressed=true],#seed #seedReset{background:#c2ffde;color:#042922}
+#seed .seen:before{content:"✓";font-weight:700}
+#flightTime{min-width:0;flex:1;accent-color:#ffdc72;cursor:pointer;height:44px;touch-action:pan-y}
+#flightPlay{min-width:5.5rem}
+#seed #discovery{color:#d2f8ee;margin:10px 0 0}
+#prediction,#outcome{margin-top:1rem;padding-top:.85rem;border-top:1px solid #d3fdf639}
+#outcome strong{color:#ffe49a}
+#seed summary{color:#bdeddb;padding:.85rem 0;cursor:pointer;min-height:44px}
+#seed details p{color:#c5dcdf}
+#seed :focus-visible{outline:2px solid #ffe49a;outline-offset:2px}
+@media(max-width:490px){
+ #seed .flightButtons{gap:.4rem}
+ #seed button:not(.close){font-size:.89rem;padding:.4rem .55rem;gap:4px}
+ #seed .caption{font-size:.74rem;letter-spacing:.08em}
+ #seedClose{top:9px;right:9px}
+ #flightStage{font-size:.8rem;padding:3px 8px}
+}
+
+@media(max-width:640px){
+ #flightStage{top:3%;bottom:auto;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.81rem;padding:2px 9px}
+ #ravine{padding-top:26px;aspect-ratio:auto;background:#082626}
+ #seed[open] #ravine:before{top:26px}
+ #ravine svg{height:auto;aspect-ratio:2}
+ #flightStage{top:2px}
+}
