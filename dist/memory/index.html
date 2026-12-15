@@ -50,5 +50,30 @@
 <p>Our stars illustrate an abstract routing model. They simulate neither gravitation nor a nervous system. A persistent trace is a modest kind of memory. Whether there is anything it <em>feels like</em> to be the thing carrying that trace remains a separate question.</p>
 <blockquote>What would have to change for a system to use its past to make a better guess about its future?</blockquote>
 <p>Follow the question into <a href="../tomorrow/">The First Tomorrow</a>. A tiny forager has just one bit of memory and a million oceans to try it in.</p>
-<footer><a href="#sky">Return to the stars</a><a href="../">Laboratory</a></footer></div></section>
-</main><script src="model.js"></script><script src="memory.js"></script></body></html>
+ </div></section>
+<section id="bridge">
+<div class="bridgeInner">
+<p class="label">Bridge experiment · trace to prediction</p>
+<h2>Can a trace make a better guess?</h2>
+<p class="bridgeLead">A memory that merely lasts is not yet useful. Here, a stream of left and right pulses leaves a continuous trace. One mechanism keeps direction; its matched control keeps only reversal-invariant change. Both get one stored number and exactly the same total write budget.</p>
+<div class="traceGrid">
+ <div class="traceStage"><canvas id="traceCanvas" role="img"></canvas><div class="traceKey"><span class="signed">Signed trace</span><span class="symmetric">Symmetric control</span><span class="pulse">Future pulses</span></div></div>
+ <div class="traceControls">
+  <div class="traceToggle" role="group" aria-label="Choose pulse order"><button id="structured" aria-pressed="true">Structured order</button><button id="shuffled" aria-pressed="false">Shuffle time</button></div>
+  <label for="decay">Trace carried forward <output id="decayValue" for="decay">0.78</output></label><input id="decay" type="range" min=".40" max=".95" step=".01" value=".78">
+  <div class="scoreCards"><div><span>Direction-sensitive</span><strong id="signedScore">—</strong></div><div><span>Symmetric control</span><strong id="symmetricScore">—</strong></div></div>
+  <p id="traceVerdict" class="verdict" aria-live="polite"></p>
+  <div class="budget"><span>Stored states</span><b>1 each</b><span>Matched write budget</span><b id="writeBudget">—</b></div>
+  <button class="download" id="traceCsv">Download this trial · CSV</button>
+ </div>
+</div>
+<details><summary>Rules, equal-budget control and a way to prove it wrong</summary>
+<p>The source repeats its previous side with probability 0.82. It supplies 256 deterministic pulses. The first 32 settle the traces, the next 96 choose each trace’s best threshold and the final 128 score predictions that neither readout has seen.</p>
+<div class="math">signed: mₜ = λmₜ₋₁ + (1 − λ)uₜ<br>symmetric: qₜ = λqₜ₋₁ + (1 − λ)|uₜ − uₜ₋₁|/2</div>
+<p>The signed state changes sign when every direction is reversed. The control does not: it remembers when direction changed, but not which direction occurred. Each system stores one continuous number. We rescale the control so ∑|Δq| exactly equals ∑|Δm|. That is an explicit write-activity proxy, not a measurement in joules; rescaling cannot restore direction information that was discarded.</p>
+<p><strong>Falsification test:</strong> scrambling temporal order preserves every pulse and the write budget. The signed advantage should collapse toward chance. If it survives the shuffle, or if the symmetric control predicts equally well, this mechanism has not shown that direction helps. Try it above.</p>
+<p>This toy model is not spacetime, a neuron or sentience. It tests one bridge only: whether a physical trace can carry information that improves a future guess. <a href="https://doi.org/10.1103/PhysRevLett.109.120604">Still and colleagues</a> connect prediction to thermodynamic cost in a physical framework. <a href="../tomorrow/#build">The First Tomorrow</a> asks whether an evolving creature can find a useful memory rule.</p>
+</details>
+</div></section>
+<footer><a href="#sky">Return to the stars</a><a href="../">Laboratory</a></footer>
+</main><script src="model.js"></script><script src="memory.js"></script><script src="trace-model.js"></script><script src="trace.js"></script></body></html>
