@@ -110,6 +110,37 @@ case 'pond':
  art=outdoor(true)+luna(205,174,1.1)+waves(315,ocean)+op(.55,e(205,461,90,83,cream))+ripples(321,73)+p('M318 679Q388 422 650 383V677Z',leaf)+bea(472,345,1.12,-6)+foliage(9);break;
 case 'snail':
  art=outdoor()+p('M-1 429Q300 351 645 467V640H-1Z',leaf)+l('M-24 416Q54 488 255 455T529 517T115 571',cream,9)+ani('sail',snail(353,347,3.4))+star(231,454,22)+foliage(16);break;
+case 'mudbank':{
+ // A wide, screen-only theatre. It shares the book's puppets and ink.
+ const layer=(name,content)=>'<g id="mud-'+name+'">'+content+'</g>';
+ const flowers=(x,y,s)=>g(x,y,s,0,
+   l('M0 4Q3 -24 -8 -49M0 0Q16 -26 34 -31','#15615e',5)+
+   p('M0 0Q-33 2 -35 -27Q-8 -24 0 0M0 0Q9 -19 36 -14Q28 2 0 0',teal)+
+   g(-8,-46,1,0,around(6,()=>e(0,-10,6,11,cream))+c(0,0,7,gold))+
+   g(34,-31,.64,0,around(5,()=>e(0,-10,7,11,gold))+c(0,0,7,red)));
+ const evening=grad('#28235f','#ed80a0'),water=grad('#52c5ca','#36789a');
+ art=r(0,0,800,450,evening)+repeat(62,()=>c(rand(800),rand(190),rand(1.8)+.5,cream,.75))
+ +halo(465,107,54,cream)+c(465,107,48,sun)+op(.56,cloud(287,125,.7)+cloud(761,70,.7))
+ +p('M0 163Q99 89 249 164T550 161Q708 77 800 110V250H0Z','#625593')
+ +p('M0 204Q65 119 245 196Q399 226 610 171Q748 140 800 191V230H0Z','#204b6c')
+ +r(0,209,800,126,water)+repeat(38,i=>l('M'+rand(780)+' '+(212+rand(81))+'h'+(9+rand(35)),i%3?sky:cream,1.5))
+ +repeat(7,i=>l('M'+(435+rand(24))+' '+(215+i*8)+'h'+(23+rand(37)),'#ffeaaa',3))
+ +p('M0 259Q196 311 343 283Q472 253 620 297L800 241V450H0Z',leaf)
+ +p('M-5 289C211 347 287 247 512 318S666 291 805 314V450H-5Z',grad('#e6a980','#ffd698'))
+ +repeat(90,()=>c(rand(800),313+rand(140),rand(3)+.8,'#9d4b59',.32))
+ +e(617,343,138,19,'#c57f63')
+ +p('M479 323Q499 272 579 269L655 270Q700 276 735 328Q612 358 482 337Z','#575579')
+ +e(604,279,86,15,'#aba3bf')+l('M560 283Q609 274 658 281','#f6d6ba',4)
+ +flowers(753,321,1.4)+flowers(32,295,1.2)
+ +PipTrail.steps.map((x,i)=>layer('step'+i,g(x,337+(i%2?12:-6),1,79+i*4,
+   l('M-15 -11L0 0L15 -11M0 10V-23','#ffdfa9',10)+l('M-15 -13L0 -2L15 -13M0 8V-25','#753e50',7)))).join('')
+ +layer('shadow',e(0,0,53,10,'#442344'))
+ +layer('pip',layer('walk',pip(0,0,.95))+layer('fly',pip(0,0,.95,0,true)))
+ +layer('witness',bea(174,286,.83,4,'wave')+g(478,157,1.25,-7,pip(0,0,1,0,true,true)))
+ +layer('snail',snail(602,264,.76,true))
+ +p('M0 386Q178 438 366 417Q634 373 800 389V459H0Z','#115867')
+ +repeat(16,i=>flowers(i*54,443+rand(25),.52+rand(.69)));
+ break;}
 case 'tracks':
  art=r(0,0,640,640,grad('#d89d80','#ffe5aa'))+repeat(110,i=>c(rand(640),rand(640),rand(4),red,.23))+repeat(3,i=>repeat(2,j=>g(64+i*79+j*45,552-i*87+25*j,1,28+j*8,l('M-17 -12L0 0L15 -13M0 11V-25','#985660',7))))+l('M262 302Q320 83 653 73',cream,4,'5 13')+foliage(16)+g(658,0,1,180,foliage(12)).replace('658 0','658 640');break;
 case 'chat':

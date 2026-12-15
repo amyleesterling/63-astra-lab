@@ -78,6 +78,27 @@ for(const [slug,pages] of data){
  assert(pages.length>=8)
  for(const [art,t]of pages)assert(t.length>0&&art.includes('</svg>')&&!/NaN|undefined/.test(art),slug)
 }
+const trail=require('./dist/letters/trail-model.js')
+for(let k=0;k<=1000;k++){
+ const fly=trail.frame('fly',k/1000),hop=trail.frame('hop',k/1000)
+ assert.equal(fly.prints,hop.prints)
+ assert.equal(fly.prints,Math.min(4,Math.floor(k/125)))
+ if(k<=500)assert.deepEqual(fly,hop)
+ else assert(fly.air&&!hop.air)
+}
+assert(trail.frame('fly',1).y<trail.frame('hop',1).y)
+for(const [a,b] of [['hop','fly'],['fly','hop']]){
+ let state=trail.finish(trail.start(),a)
+ assert.equal(trail.finish(state,a).phase,'try')
+ state=trail.finish(state,b)
+ assert.equal(state.phase,'guess')
+ assert.equal(trail.choose(state,'flight').phase,'guess')
+ assert.equal(trail.choose(state,'prints').phase,'ask')
+}
+const bank=vm.runInNewContext(read('dist/letters/trail-model.js')+'\n'+read('dist/letters/art.js')+'\npicture("mudbank")')
+assert.equal((bank.match(/id="mud-step/g)||[]).length,4)
+assert(!/NaN|undefined/.test(bank))
+console.log('Pip’s two routes verified at 1,001 positions. Both orders, repeated choices and four identical prints passed.')
 const cloud=vm.runInNewContext(read('dist/garden/art.js')+'\n'+read('dist/garden/places.js')+'\n({story:raincloudStory,art:cloudLibraryArt,landmark:cloudLandmark})')
 assert.equal(cloud.story.pages.length,10)
 assert.equal(cloud.story.choices.length,2)

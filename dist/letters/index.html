@@ -4,7 +4,7 @@
 <title>Letters From the Universe · Lumi’s Laboratory</title>
 <meta name="theme-color" content="#101431">
 <link rel="stylesheet" href="../lab.css"><link rel="stylesheet" href="letters.css">
-<script src="books.js" defer></script><script src="art.js" defer></script><script src="carbon-model.js" defer></script><script src="read.js" defer></script>
+<script src="books.js" defer></script><script src="art.js" defer></script><script src="carbon-model.js" defer></script><link rel="stylesheet" href="trail.css"><script src="trail-model.js" defer></script><script src="trail.js" defer></script><script src="read.js" defer></script>
 <link rel="icon" href="../star.svg"></head>
 <body>
 <header>
@@ -38,7 +38,7 @@
   <div class="counter"><span id="count"></span><div id="marks"></div></div>
   <button id="next" class="primary">Next</button>
  </div>
- <div id="options"><button id="carbonButton" hidden aria-haspopup="dialog">Follow Dot</button><button id="narrate" hidden>Read aloud</button><button id="motion">Pause motion</button></div>
+ <div id="options"><button id="trailButton" hidden aria-haspopup="dialog">Find Pip’s tracks</button><button id="carbonButton" hidden aria-haspopup="dialog">Follow Dot</button><button id="narrate" hidden>Read aloud</button><button id="motion">Pause motion</button></div>
 </main>
 <dialog id="facts" aria-labelledby="factsTitle">
 <button class="close" autofocus>Close</button><h2 id="factsTitle">Behind the letter</h2>
@@ -58,5 +58,27 @@
   <a href="https://science.nasa.gov/earth/earth-observatory/the-carbon-cycle/" target="_blank" rel="noopener noreferrer">Explore NASA’s carbon cycle</a>
  </section>
  <button id="carbonReset" class="reset">Start the passport again</button>
+</dialog>
+<dialog id="trail" aria-labelledby="trailTitle">
+ <div class="trailTop"><span>Bea’s field notebook</span><button id="trailClose">Close</button></div>
+ <h2 id="trailTitle">Where the footprints end</h2>
+ <div id="mudStage" role="img"></div>
+ <div class="trailControls">
+  <button id="mudPlay">Play</button>
+  <input type="range" id="mudTime" min="0" max="1000" value="1000" aria-label="Replay Pip’s steps">
+  <button id="mudOnly" aria-pressed="false">Just mud</button>
+ </div>
+ <div id="mudChoices" aria-label="Try both possibilities" role="group">
+  <button id="mudFly">Fly away</button><button id="mudHop">Hop onto stone</button>
+ </div>
+ <div id="mudPrompt" role="status"></div>
+ <div id="mudGuess" hidden>
+  <button id="mudProof">Pip flew.</button><button id="mudFact">The prints stop.</button>
+ </div>
+ <button id="mudAsk" hidden>Ask Pip</button>
+ <div id="mudEnding" hidden>
+  <p><strong>Try it together.</strong> Press four footprints into play dough. From the last print, fly your fingers away or hop onto the table. Invite someone to guess from the marks alone.</p>
+  <div><button id="mudAgain">Play again</button><button id="mudReturn">Back to Bea</button></div>
+ </div>
 </dialog>
 </body></html>

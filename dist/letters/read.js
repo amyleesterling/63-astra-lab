@@ -104,15 +104,19 @@ function showShelf(){
   if(chosen)$('choice-'+chosen)?.focus({preventScroll:true})
 }
 function route(){
-  const slug=location.hash.slice(1);const found=books.find(a=>a.slug===slug);
+  const fromTrail=location.hash==='#tracks';
+  if($('trail').open)$('trail').close();
+  const slug=fromTrail?'yesterday':location.hash.slice(1);const found=books.find(a=>a.slug===slug);
   if(!found)return showShelf();
   $('volumes').replaceChildren();
   b=found;chosen=b.slug;page=0;reader.hidden=false;shelf.hidden=true;
   document.title=b.title+' · Letters From the Universe';$('title').textContent=b.title;
   $('noteText').innerHTML='<p>'+b.note+'</p>'+b.refs.map(([label,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>').join('');
+  $('trailButton').hidden=b.slug!=='yesterday';
   $('carbonButton').hidden=b.slug!=='atom';
   if(b.slug==='eyes')$('noteText').insertAdjacentHTML('afterbegin','<a href="../senses/#sight">Follow starlight into a human eye</a>');
-  showPage(0);$('next').focus({preventScroll:true});
+  showPage(fromTrail?b.pages.findIndex(p=>p[0]==='tracks'):0);$('next').focus({preventScroll:true});
+  if(fromTrail)openTrail();
 }
 function showPage(to){
   stop();if(!b||to<0||to>b.pages.length)return;
@@ -179,7 +183,7 @@ carbonRoute.onclick=e=>{
 carbon.addEventListener('click',e=>{if(e.target===carbon)carbon.close()});
 window.addEventListener('hashchange',route);
 document.addEventListener('keydown',e=>{
-  if(!b||$('facts').open||carbon.open||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(!b||$('facts').open||carbon.open||$('trail').open||e.altKey||e.metaKey||e.ctrlKey)return;
   if(e.key==='ArrowRight'){e.preventDefault();forward()}
   else if(e.key==='ArrowLeft'){e.preventDefault();back()}
   else if(e.key==='Escape'){closeBook()}

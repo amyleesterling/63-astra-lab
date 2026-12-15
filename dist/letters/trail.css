@@ -1,0 +1,37 @@
+#options{flex-wrap:wrap;row-gap:0}
+#trailButton{font-weight:700;color:var(--gold);text-decoration:underline;text-underline-offset:.27rem}
+#trail{width:min(94vw,740px);max-height:95dvh;overflow:auto;overscroll-behavior:contain;padding:clamp(14px,3vw,28px);border:1px solid #ebd5fa66;border-radius:22px;color:var(--cream);background:linear-gradient(150deg,#3a265c,#121839 65%);box-shadow:0 16px 70px #07051d99}
+#trail::backdrop{background:#090b23d9;backdrop-filter:blur(6px)}
+.trailTop,.trailControls,#mudChoices,#mudGuess,#mudEnding div{display:flex;gap:10px;align-items:center}
+.trailTop{justify-content:space-between;color:#bdebe9}
+.trailTop span{font-size:.82rem;text-transform:uppercase;letter-spacing:.13em;font-weight:700}
+#trail h2{font-size:clamp(1.65rem,4.6vw,2.95rem);line-height:1.12;letter-spacing:-.03em;color:#ffe09c;margin:0 0 14px}
+#mudStage{border-radius:15px;overflow:hidden;width:min(100%,73vh);margin:auto;background:#383465}
+#mudStage svg{width:100%;display:block}
+#mudStage:not(.playing) svg *{animation-play-state:paused}
+#trail button{border:1px solid #e3f8ff65;border-radius:28px;font-weight:600;padding:.48rem .95rem}
+#trail button:hover{background:#acf9ff1e}
+#trail button:disabled{opacity:.56;cursor:default}
+#trail #trailClose{border:0;padding:0 .35rem}
+.trailControls{margin:.55rem auto;font-size:.9rem}
+#trail .trailControls button{min-width:5.35rem;padding:.4rem .62rem}
+#mudTime{flex:1;min-width:0;accent-color:#f7ce81;height:44px;margin:0;cursor:pointer}
+#mudTime:focus-visible{outline:2px solid #91edff}
+#mudChoices button,#mudGuess button,#mudEnding button{flex:1}
+#trail #mudChoices button[aria-pressed=true],#trail #mudAsk,#trail #mudReturn{background:#ffdf98;color:#211a41}
+#mudPrompt{font:400 clamp(1.1rem,2.4vw,1.38rem)/1.4 Display,Georgia,serif;margin:.75rem auto 0;text-wrap:pretty}
+#mudEnding p{color:#beede4;line-height:1.4;margin:.85rem 0}
+#mudChoices,#mudGuess,#mudAsk{margin-top:.7rem}
+@media(max-width:500px){
+ #trail button{font-size:.93rem;padding:.48rem .45rem}
+ #trail .trailControls button{font-size:.88rem;min-width:4.7rem;padding:.35rem}
+ #mudChoices,#mudGuess,.trailControls{gap:6px}
+ .trailTop span{font-size:.75rem;letter-spacing:.08em}
+}
+@media(max-height:510px) and (min-width:640px){
+ #trail{width:96vw;padding:12px}
+ #mudStage{width:49%;float:left;margin:0 16px 12px 0}
+ #trail h2{font-size:1.5rem}
+ #mudPrompt{font-size:1.08rem}
+ #trail button{padding:.4rem;font-size:.9rem}
+}
