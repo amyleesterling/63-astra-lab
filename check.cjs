@@ -295,14 +295,14 @@ const sprites=[],ctx={
 }
 function element(){
  const handlers={}
- return {getContext:()=>ctx,open:false,querySelector:element,clientWidth:860,clientHeight:540,
+ return {style:{},getContext:()=>ctx,open:false,querySelector:element,clientWidth:860,clientHeight:540,
   setAttribute(k,v){this[k]=String(v)},addEventListener(k,v){handlers[k]=v},showModal(){this.open=true},close(){this.open=false;handlers.close?.()}}
 }
 const ids=new Map(Array.from(html.matchAll(/id="([a-zA-Z0-9]+)"/g),m=>[m[1],element()]))
 function el(id){assert(ids.has(id),'Missing '+id);return ids.get(id)}
 const world={location:{hash:''},innerWidth:720,innerHeight:480,devicePixelRatio:1,requestAnimationFrame:()=>1,cancelAnimationFrame(){},ResizeObserver:class{observe(){}},setTimeout(){},clearTimeout(){},matchMedia:()=>({matches:false}),window:{addEventListener(){}},document:{getElementById:el,createElement:element,addEventListener(){}},assert}
 vm.createContext(world)
-for(const file of ['cells.js','grove.js','lens.js'])vm.runInContext(fs.readFileSync(path.join(dir,file),'utf8'),world,{filename:file})
+for(const file of ['cells.js','grove.js','paths.js','lens.js'])vm.runInContext(fs.readFileSync(path.join(dir,file),'utf8'),world,{filename:file})
 vm.runInContext(`
 for(let i=0;i<3;i++){
  const b=trees.find(x=>x.i===i)
@@ -419,6 +419,22 @@ for(let i=0;i<3;i++){
  $('measureTrace').onclick()
  assert.equal($('along').textContent,half)
 }
+$('pairMode').onclick()
+for(let i=0;i<3;i++){
+ $('sample').value=i;$('sample').onchange()
+ assert.equal($('along').textContent,[202.5,428.6,345.2][i]+' µm')
+ assert.equal($('direct').textContent,[18.7,30.9,15.8][i]+' µm')
+ $('goFork').onclick()
+ assert.equal($('fromA').textContent,'At fork · '+[130.1,185.5,178.7][i]+' µm')
+ $('atB').onclick()
+ assert.equal($('fromA').textContent,'At B · '+$('along').textContent)
+ $('neighbors').onclick()
+ assert.equal($('along').textContent,[194.5,485,294.6][i].toFixed(1)+' µm')
+ $('atA').onclick()
+ assert.equal($('fromA').textContent,'At A · 0.0 µm')
+}
+$('singleMode').onclick()
+assert(!$('singleSlide').hidden&&$('twoStops').hidden)
 $('leaveLens').onclick()
 pause();const then=t;advance(.5);assert.equal(then,t)
 Object.assign(cam,{x:0,y:4,z:0,yaw:0,pitch:.2})
@@ -514,4 +530,38 @@ console.log('Electric Forest passed · 194 axon points, single-branch selection,
  }
  assert(read('dist/senses/pond.js').includes("href='flights.html'"))
  console.log(cases+' bee puzzles passed. Unique matches, hidden clues, retries and three twelve-spot scent maps verified.')
+}
+
+// Independently walk an undirected graph of the raw integer data.
+// Count each pair once, including routes whose only shared point is the soma.
+{
+ const {cells,tipRoute,tipAt}=vm.runInNewContext(read('dist/forest/cells.js')+'\n'+read('dist/forest/paths.js')+'\n({cells,tipRoute,tipAt})')
+ let checked=0
+ for(const rows of cells){
+  const adj=rows.map(()=>[])
+  const n=rows.map(([x,y,z,r,parent,d],i)=>{
+   if(i){adj[i].push(parent);adj[parent].push(i)}
+   return {x:x/100,y:y/100,z:z/100,parent,path:d/10}
+  })
+  for(let a=1;a<n.length;a++)if(adj[a].length===1&&rows[a][6]>=3){
+   const walk=[[a,-1,0]]
+   while(walk.length){
+    const [b,prev,len]=walk.pop()
+    if(b>a&&adj[b].length===1&&rows[b][6]>=3){
+     const route=tipRoute(n,a,b)
+     assert(Math.abs(route.path-len/10)<1e-8)
+     assert(Math.abs(route.direct-Math.hypot(...[0,1,2].map(k=>rows[a][k]-rows[b][k]))/100)<1e-8)
+     assert.equal(route.fork,route.ids.reduce((p,q)=>rows[p][5]<rows[q][5]?p:q))
+     for(const [d,id] of [[0,a],[route.first,route.fork],[route.path,b]]){
+      const point=tipAt(n,route,d,1.7)
+      for(const key of ['x','y','z'])assert(Math.abs(point[key]-n[id][key])<1e-7)
+     }
+     checked++
+    }
+    for(const j of adj[b])if(j!==prev)walk.push([j,b,len+Math.abs(rows[b][5]-rows[j][5])])
+   }
+  }
+ }
+ assert.equal(checked,4918)
+ console.log(checked+' dendritic tip pairs verified by independent tree walks, with 3D chords, meeting points and both ends.')
 }

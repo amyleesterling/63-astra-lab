@@ -7,7 +7,57 @@ const dialog=$('lens'),cell=$('cellView'),c=cell.getContext('2d')
 const stages=['dendrites','soma','axon'],swc=[496001063,500961609,491119550]
 let item,angle=0,time=0,playing=false,frameID=0,last=0,dragStart,stage=-1,views,guided=false,guideStep=0
 const full=6.6,progress=$('progress')
-let measuring=false,zoom=8,marker
+let measuring=false,zoom=8,marker,pair=false,route,tips,preset=0
+const neighbors=[[[276,563],[576,668]],[[398,439],[393,439]],[[340,467],[329,434]]]
+const singleTip=$('rulerTip').textContent
+const units=d=>d.toFixed(1)+' µm'
+function chooseTips(a,b){
+ route=tipRoute(item.n,a,b)
+ for(const [id,here,other] of [['tipA',a,b],['tipB',b,a]]){
+  $(id).innerHTML=tips.map((j,i)=>'<option value="'+j+'"'+(other===j?' disabled':'')+'>'+(i+1)+'</option>').join('')
+  $(id).value=here
+ }
+ $('cursor').max=round(route.path*10);$('cursor').value=0
+ $('firstLeg').style.width=100*route.first/route.path+'%'
+ $('chord').style.width=min(100,100*route.direct/route.path)+'%'
+ $('goFork').textContent=route.fork?'Find fork':'Find soma'
+ const at=route.fork?'fork':'soma'
+ $('rulerTip').textContent='A to '+at+' is '+units(route.first)+'. '+(route.fork?'Fork':'Soma')+' to B is '+units(route.second)+'. Slide to follow the tree. Drag to turn. The gold shortcut measures space between tips.'
+ $('rulerFile').href=$('specimenLink').href
+}
+function resetTips(){
+ tips=item.n.map((a,j)=>j).filter(j=>item.n[j].type>=3&&!item.n[j].children)
+ preset=0;chooseTips(...neighbors[item.i][0])
+}
+function pairMode(on){
+ pair=on
+ for(const id of ['otherPath','sendPin','singleSlide'])$(id).hidden=on
+ for(const id of ['tipPair','twoStops','goFork','fromA'])$(id).hidden=!on
+ $('pairMode').setAttribute('aria-pressed',on)
+ $('singleMode').setAttribute('aria-pressed',!on)
+ $('routeLabel').textContent=on?'Along tree':'Along branch'
+ if(on){
+  resetTips()
+  $('lensTitle').innerHTML='The <em>detour</em>'
+  cell.setAttribute('aria-label','Two dendritic tips. Drag or use arrows to turn. Select tips below. The magnifier follows the ruler along the tree.')
+ }else{
+  $('rulerTip').textContent=singleTip
+  $('lensTitle').innerHTML='Measure a <em>branch</em>'
+  cell.setAttribute('aria-label','Whole cell and magnified ring. Tap a branch or use Try basal or Try apical. Drag or use arrow keys to turn.')
+ }
+}
+$('pairMode').onclick=()=>{if(!pair){pairMode(true);paint()}}
+$('singleMode').onclick=()=>{if(pair){pairMode(false);paint()}}
+$('tipA').onchange=$('tipB').onchange=()=>{chooseTips(+$('tipA').value,+$('tipB').value);paint()}
+$('neighbors').onclick=()=>{
+ preset=(preset+1)%neighbors[item.i].length
+ chooseTips(...neighbors[item.i][preset]);paint()
+}
+function moveToDistance(value){$('cursor').value=round(value*10);paint()}
+$('goFork').onclick=()=>moveToDistance(route.first)
+$('atA').onclick=()=>moveToDistance(0)
+$('atB').onclick=()=>moveToDistance(route.path)
+$('cursor').oninput=paint
 const defaultLabel=cell.getAttribute?.('aria-label')||''
 // Use the archived path column, which retains bends lost during simplification.
 function locate(){
@@ -21,13 +71,19 @@ function locate(){
  return {index,fraction,path,direct,u:x*cos(angle)-z*sin(angle),y}
 }
 function readRuler(){
- marker=locate()
+ if(pair){
+  const d=Number($('cursor').value)/10
+  marker={...tipAt(item.n,route,d,angle),path:route.path,direct:route.direct}
+  const stop=d===0?'At A':abs(d-route.first)<.01?(route.fork?'At fork':'At soma'):abs(d-route.path)<.01?'At B':'From A'
+  $('fromA').textContent=stop+' · '+units(d)
+  $('cursor').setAttribute('aria-valuetext',units(d)+' from A, '+stop)
+ }else marker=locate()
  const {path}=marker
  // Stored lengths are rounded to tenths. Keep the shortcut within that
  // bound and subtract the displayed values so readers can check the sum.
  const direct=min(path,marker.direct)
  const extra=Number(path.toFixed(1))-Number(direct.toFixed(1))
- const units=d=>d.toFixed(1)+' µm'
+
  const label=item.n[item.index].type===4?'Apical':'Basal'
  $('otherPath').textContent=label==='Apical'?'Try basal':'Try apical'
  $('pin').setAttribute('aria-valuetext',label+' dendrite, '+units(path)+' from soma along branch')
@@ -126,6 +182,29 @@ function paint(){
   if(measuring){
    const x=ox+marker.u*sc,y=oy-marker.y*sc
    c.globalCompositeOperation='source-over'
+   if(pair){
+    const A=n[route.a],B=n[route.b],F=n[route.fork]
+    for(const edge of [true,false])for(let k=1;k<route.ids.length;k++){
+     const a=n[route.ids[k-1]],b=n[route.ids[k]]
+     const color=route.distances[k]<=route.first+.001?'#8bffea':'#d6a2ff'
+     if(edge)rule(a.px,a.py,b.px,b.py,'#02132bc9',close?7:4)
+     else rule(a.px,a.py,b.px,b.py,color,close?3.7:2.2)
+    }
+    c.setLineDash([5,4]);rule(A.px,A.py,B.px,B.py,'#ffe291',2);c.setLineDash([])
+    for(const [point,letter,color,side] of [[A,'A','#8bffea',-1],[B,'B','#e5c3ff',1]]){
+     dot(point.px,point.py,4,color)
+     const offset=side*(A.px>B.px?-1:1)*17
+     const tx=clamp(point.px+offset,11,w-11),ty=clamp(point.py,12,h-12)
+     if(!close||hypot(point.px-xb,point.py-cy)<rad){
+      dot(tx,ty,10,'#031129');ring(tx,ty,10,color);caption(letter,tx,ty,color)
+     }
+    }
+    dot(F.px,F.py,4,'white')
+    ring(F.px,F.py,6,'#fff')
+    sprite(MINT.core,x,y,28,.7)
+    ring(x,y,10,'#061327');ring(x,y,9,'white');dot(x,y,2.5,'white')
+    c.restore();return
+   }
    let lastX=x,lastY=y
    for(let j=marker.index;j>0;j=n[j].parent){
     const p=n[n[j].parent]
@@ -181,7 +260,7 @@ function paint(){
  if(!tight){
   const space=cy-rad,sh=space>69
   caption('Whole cell',xa,Math.max(10,cy-(top-bottom)*.5*s-24))
-  caption(measuring?(n[item.index].type===4?'Apical':'Basal')+' · '+zoom+'×':'Soma and axon',xb,sh?space-30:10)
+  caption(pair?'Ruler · '+zoom+'×':measuring?(n[item.index].type===4?'Apical':'Basal')+' · '+zoom+'×':'Soma and axon',xb,sh?space-30:10)
   scaleBar(xa,Math.min(h-21,cy+(top-bottom)*.5*s+18),s,100)
   scaleBar(xb,sh?cy+rad+19:h-21,s2,[200,100,50,20,10,5,2,1].find(q=>q*s2<rad*1.02)||1)
   if(space>102&&!measuring){
@@ -224,16 +303,19 @@ function seek(t){
 function setMode(kind){
  play(false);time=0;stage=-1
  guided=kind==='guide'
- measuring=kind==='measure'
+ measuring=kind==='measure'||kind==='detour'
+ pair=false
  $('lensTitle').innerHTML=measuring?'Measure a <em>branch</em>':guided?'Read a <em>branching tree</em>':'Trace a <em>signal</em>'
  for(const id of ['traceControls','explain','traceTools'])$(id).hidden=guided||measuring
  $('guidePanel').hidden=!guided;$('ruler').hidden=!measuring
  cell.setAttribute('aria-label',measuring?'Whole cell and magnified ring. Tap a branch or use Try basal or Try apical. Drag or use arrow keys to turn.':defaultLabel)
- if(measuring)$('pin').value=1000
+ if(measuring){$('pin').value=1000;pairMode(kind==='detour')}
 }
 function openLens(kind){
  const tree=ride?.tree||recent||(kind==='measure'?null:trees[0])
- turnTo(tree?.i??0,tree);keys.clear();walk=false;look=null
+ if(kind==='detour')turnTo(2)
+ else turnTo(tree?.i??0,tree)
+ keys.clear();walk=false;look=null
  setMode(kind);dialog.showModal()
  if(guided)showGuide(0)
  else {
@@ -257,7 +339,7 @@ $('branchTour').onclick=()=>openLens('guide')
 $('leaveLens').onclick=()=>dialog.close()
 dialog.addEventListener('close',()=>{
  play(false);needFrame=true
- if(['#signal','#branches','#measure'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)
+ if(['#signal','#branches','#measure','#detour'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)
 })
 $('go').onclick=()=>play(!playing)
 $('rewind').onclick=()=>{time=0;play(true);paint();notePass(item,-1,0,.7)}
@@ -265,6 +347,7 @@ $('sample').onchange=()=>{
  const i=+$('sample').value
  turnTo(i,!measuring&&recent?.i===i?recent:null)
  $('pin').value=1000
+ if(pair)resetTips()
  if(guided)showGuide(guideStep);else paint()
 }
 function selectPoint(index,part=1){
@@ -321,7 +404,7 @@ cell.onpointermove=e=>{
  angle=dragStart.angle+(e.clientX-dragStart.x)*.015;paint()
 }
 cell.onpointerup=e=>{
- if(dragStart?.id!==e.pointerId||dragStart.moved||!views)return
+ if(pair||dragStart?.id!==e.pointerId||dragStart.moved||!views)return
  const box=cell.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top
  const {xb,cy,rad}=views[1],close=hypot(x-xb,y-cy)<=rad
  const {ox,oy,scale}=views[+close]
@@ -346,6 +429,7 @@ cell.onkeydown=e=>{
 }
 new ResizeObserver(()=>{if(dialog.open)paint()}).observe(cell)
 function handleLink(){
+ if(location.hash==='#detour'&&!dialog.open)openLens('detour')
  if(location.hash==='#measure'&&!dialog.open)$('measure').onclick()
  if(location.hash==='#signal'&&!dialog.open)$('trace').onclick()
  if(location.hash==='#branches'&&!dialog.open)$('branchTour').onclick()

@@ -75,7 +75,7 @@ body.wide #trace,body.wide #branchTour,body.wide .forest-label a span{display:no
 <h3>Find a path</h3>
 <p>Tap a dendrite to start a pulse at the ring. Tap a soma, the cell body, to try one of its side branches. The camera stops gliding and the other trees dim so you can watch a single path inward. The signal is an illustration. Tapping selects a place on a tracing, without identifying a real synapse.</p>
 <p>Choose <em>Trace a signal</em> to replay your path up close. Tap another dendrite there or use <em>Switch branch</em> to compare a long and short route. Turn the model or pause and drag the time slider.</p>
-<p>Choose <em>Measure</em> to slide a ring along a dendrite. The solid line follows the branch. The dashed line joins the ring to the soma center through space. Both readings use three dimensions. Scale bars measure the flat view. Between stored points we estimate position and distance by linear interpolation along the simplified tracing.</p>
+<p>Choose <em>Measure</em> to slide a ring along a dendrite. The solid line follows the branch. The dashed line joins the ring to the soma center through space. Switch to <em>Tip to tip</em> to measure between two traced ends. Follow the parent links back to the first point the paths share, then out to the other tip. The slider measures geometry only. A crossing on the screen tells us nothing about synapses. The preset pairs are selected for large detours among tips 12 to 80 µm apart whose paths meet before the soma. Tip numbers count traced ends in this display. Both readings use three dimensions. Scale bars measure the flat view. Between stored points we estimate position and distance by linear interpolation along the simplified tracing.</p>
 <p>Choose <em>Branch ride</em> in the forest to travel along the selected path and then along the available axon. With sound on, you’ll hear chimes at forks, a lower note at the soma and a rising tone when the output begins.</p>
 <h3>Could the light go the other way?</h3>
 <p>Inputs change the voltage across a dendrite’s membrane. Those changes can spread along the branch and combine. If the voltage near the beginning of the axon reaches threshold, a spike typically starts there and travels along the axon. A spike can also <a href="https://pubmed.ncbi.nlm.nih.gov/8107777/" target="_blank" rel="noopener">travel back into the dendrites</a>. Here we follow the forward route.</p>
@@ -108,15 +108,25 @@ body.wide #trace,body.wide #branchTour,body.wide .forest-label a span{display:no
 <canvas id="cellView" tabindex="0" aria-label="Single neuron and magnified view around the soma. Tap a dendrite or use Switch branch. Drag or use the left and right keys to turn the cell."></canvas>
 </div>
 <section id="ruler" hidden aria-label="Dendrite ruler">
+ <div class="measures"><button id="singleMode" aria-pressed="true">Tip to soma</button><button id="pairMode" aria-pressed="false">Tip to tip</button></div>
+ <div id="tipPair" hidden>
+  <label>A <select id="tipA" aria-label="Tip A"></select></label>
+  <label>B <select id="tipB" aria-label="Tip B"></select></label>
+  <button id="neighbors">Next pair</button>
+ </div>
  <div class="readings" aria-live="polite" aria-atomic="true">
-  <div>Along branch<strong id="along"></strong></div>
+  <div><span id="routeLabel">Along branch</span><strong id="along"></strong></div>
   <div>Straight line<strong id="direct"></strong></div>
   <div>Extra distance<strong id="extra"></strong></div>
  </div>
- <label class="slide">Soma<input type="range" id="pin" min="0" max="1000" step="1" value="1000" aria-label="Position along dendrite">Start</label>
- <div class="rulerActions"><button id="otherPath">Basal branch</button><button id="zoomOut" aria-label="Zoom out">−</button><span id="power"></span><button id="zoomIn" aria-label="Zoom in">+</button><button id="sendPin">Trace from ring</button></div>
+ <div id="twoStops" hidden>
+  <div class="tape" aria-hidden="true"><div id="firstLeg"></div><div id="chord"></div></div>
+  <div class="slide"><button id="atA" aria-label="Start at A">A</button><input type="range" id="cursor" min="0" step="1" aria-label="Distance from tip A along tree"><button id="atB" aria-label="Finish at B">B</button></div>
+ </div>
+ <label id="singleSlide" class="slide">Soma<input type="range" id="pin" min="0" max="1000" step="1" value="1000" aria-label="Position along dendrite">Start</label>
+ <div class="rulerActions"><button id="goFork" hidden>Find fork</button><button id="otherPath">Basal branch</button><button id="zoomOut" aria-label="Zoom out">−</button><span id="power"></span><button id="zoomIn" aria-label="Zoom in">+</button><output id="fromA" hidden></output><button id="sendPin">Trace from ring</button></div>
  <p id="rulerTip">Slide the ring toward the soma. Tap a branch or drag to turn. Both distances use all three dimensions. One micrometer (µm) is a thousandth of a millimeter.</p>
- <p class="traceCredit"><a id="rulerFile" href="https://celltypes.brain-map.org/" target="_blank" rel="noopener">Allen Institute · SWC file</a> · Estimated between traced points · Scale bars show the flat view</p>
+ <p class="traceCredit"><a id="rulerFile" href="https://celltypes.brain-map.org/" target="_blank" rel="noopener">Allen Institute · SWC file</a> · 3D estimates · Flat scale bars · Geometry only</p>
 </section>
 <div class="lesson" id="traceControls">
 <div class="stages" role="group" aria-label="Jump to a stage">
@@ -138,5 +148,5 @@ body.wide #trace,body.wide #branchTour,body.wide .forest-label a span{display:no
 </section>
 </div>
 </dialog>
-<script src="cells.js"></script><script src="grove.js"></script><script src="lens.js"></script>
+<script src="cells.js"></script><script src="grove.js"></script><script src="paths.js"></script><script src="lens.js"></script>
 </body></html>
