@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../lab.css">
 <link rel="stylesheet" href="earth.css">
 <link rel="stylesheet" href="seed.css">
+<link rel="stylesheet" href="drift.css">
 <link rel="icon" href="../star.svg"></head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -56,6 +57,7 @@
 <div id="chapters" role="group" aria-label="Views"></div>
 <button id="forward">Next view</button>
 <button id="tour" aria-pressed="false"><svg><use href="#play"/></svg><span>Play tour</span></button>
+<button id="driftButton" aria-haspopup="dialog" hidden>Drift with krill</button>
 <button id="seedButton" aria-haspopup="dialog" hidden>Follow a seed</button>
 <button id="identifyButton" hidden>Match this whale</button>
 </div>
@@ -165,6 +167,37 @@
  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC27627/" target="_blank" rel="noopener">Wenny &amp; Levey (1998) · Read the study</a>
  </details>
 </dialog>
+<dialog id="drift" aria-labelledby="driftTitle">
+ <button class="close" id="driftClose" aria-label="Return to sea ice">×</button>
+ <div class="caption">Antarctic winter · A drift model</div>
+ <h2 id="driftTitle">The traveling ceiling</h2>
+ <p>Ride the ice. A young krill leaves patch B at sunset and drifts with the water. <strong>Tap the patch you think it will reach by morning.</strong></p>
+ <div id="currentRow" role="group" aria-label="Water speed compared with ice">
+  <span>Water moves</span>
+  <button id="slower">Slower</button><button id="together">Same speed</button><button id="faster">Faster</button>
+ </div>
+ <div id="polarScene">
+  <div id="icePlate"></div>
+  <canvas id="shoal" aria-hidden="true"></canvas>
+  <div id="patches" role="group" aria-label="Predict the morning ice patch">
+   <button aria-label="Patch A">A</button><button aria-label="Patch B">B</button><button aria-label="Patch C">C</button>
+  </div>
+  <span id="icePhase"></span>
+ </div>
+ <div id="iceClock">
+  <button id="icePlay">Play</button>
+  <input aria-label="Time from daylight to next morning" id="iceTime" type="range" min="0" max="1000" step="1" value="0">
+  <button id="iceEnd">Dawn</button>
+ </div>
+ <p id="iceReport" role="status"></p>
+ <details><summary>What did divers see?</summary>
+  <p>On a winter expedition in the southwest Atlantic sector of the Southern Ocean, researchers saw krill larvae sheltering under rough ice and feeding on scraps there by day. After sunset the larvae spread through the top 20 meters of water. Ice and water can drift apart. That could bring the larvae to fresh patches of food.</p>
+  <p>Our camera stays with the ice. The krill follow the water horizontally during part of the night. We chose water speeds of half, equal to, or one and a half times the ice speed, all to the right. The distances, three patches and timing are invented. The drawn krill are enlarged against an AI-generated ice scene. The gold dots mark the route.</p>
+  <a href="https://epic.awi.de/id/eprint/46092/1/Meyeretal2017.pdf" target="_blank" rel="noopener">Meyer and colleagues (2017) · Read the study, Figure 4</a>
+ </details>
+</dialog>
+<script src="drift-model.js"></script>
+<script src="drift.js"></script>
 <script src="seed-route.js"></script>
 <script src="seed.js"></script>
 <script src="worlds.js"></script>

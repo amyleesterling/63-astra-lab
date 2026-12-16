@@ -14,7 +14,7 @@ const worlds=[
   ['An upside-down sky','Here the ceiling is made of frozen seawater. Tiny algae grow in the ice. Look for the pink flecks in the blue water beneath it.',1,0,0],
   ['An icy pantry','The flecks are Antarctic krill. As larvae they can begin life a kilometre down. They swim up toward the light, where young krill graze on algae under the ice.',2.07,-322,-71],
   ['One deep breath','These emperor penguins fly underwater on their wings. A typical dive lasts three to six minutes. Most take them 100 to 200 metres down.',1.47,76,-8]
- ],sources:[['Australian Antarctic Program · Life cycle of krill','https://www.antarctica.gov.au/about-antarctica/animals/krill/'],['Australian Antarctic Program · Emperor penguin dives','https://www.antarctica.gov.au/about-antarctica/animals/penguins/emperor-penguin/how-deep-can-they-dive/']]},
+ ],sources:[['Meyer et al. · Winter drift of krill larvae','https://doi.org/10.1038/s41559-017-0368-3'],['Australian Antarctic Program · Life cycle of krill','https://www.antarctica.gov.au/about-antarctica/animals/krill/'],['Australian Antarctic Program · Emperor penguin dives','https://www.antarctica.gov.au/about-antarctica/animals/penguins/emperor-penguin/how-deep-can-they-dive/']]},
  {name:'A garden leaf',loc:'At dawn',accent:'#e5ffb2',views:[
   ['Bead of morning','A cool leaf can turn invisible water vapour in the air into liquid. Imagine standing here at the size of a dewdrop, just as the sun arrives.',1,0,0],
   ['A little world','Why does the water hold together? Its molecules attract one another. Surface tension pulls a tiny drop into a rounded shape. Gravity flattens it a little.',1.58,84,10],
@@ -41,6 +41,7 @@ function show(i,j,force=false){
  $('title').textContent=q[0];$('text').textContent=q[1];
  $('place').textContent=world.name+'  ·  '+world.loc;
  $('seedButton').hidden=i!==1
+ $('driftButton').hidden=i!==2
  $('identifyButton').hidden=!(i===0&&j===2)
  changePlate();
  refresh();
@@ -78,7 +79,7 @@ function setPause(on){
  if(on)setTour(false)
 }
 function render(now){
- if(document.hidden||$('book').open||$('seed').open||$('identify').open){last=0;frame=requestAnimationFrame(render);return}
+ if(document.hidden||$('book').open||$('seed').open||$('drift').open||$('identify').open){last=0;frame=requestAnimationFrame(render);return}
  const delta=last?(now-last)*.001:.034;
  if(delta<.030){frame=requestAnimationFrame(render);return}
  const sec=min(.09,delta);last=now;
@@ -166,7 +167,7 @@ for(let world of worlds){
  }
 }
 addEventListener('keydown',e=>{
- if(e.altKey||e.metaKey||e.ctrlKey||$('book').open||$('seed').open||$('identify').open)return;
+ if(e.altKey||e.metaKey||e.ctrlKey||$('book').open||$('seed').open||$('drift').open||$('identify').open)return;
  if(e.key==='ArrowRight')next(1);if(e.key==='ArrowLeft')next(-1);
  if(e.key==='+'||e.key==='=')zoom(1.2);if(e.key==='-')zoom(1/1.2);if(e.key==='0')refresh()
 });

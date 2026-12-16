@@ -73,6 +73,13 @@ function switchStyle(showStill){
  show(habitat,view,true)
 }
 function openLocation(){
+ if(location.hash!=='#drift'&&$('drift').open)$('drift').close()
+ if(location.hash==='#drift'){
+  if($('seed').open)$('seed').close()
+  show(2,0)
+  openDrift()
+  return
+ }
  if(location.hash==='#seed'){
   show(1,2)
   openSeed()

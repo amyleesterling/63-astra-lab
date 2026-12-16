@@ -3,6 +3,25 @@ const M = require('./dist/memory/model.js')
 const echo = require('./dist/senses/echo-model.js')
 const earthHtml = fs.readFileSync('./dist/earth/index.html','utf8')
 const earthJs = fs.readFileSync('./dist/earth/earth.js','utf8')
+const drift=require('./dist/earth/drift-model.js')
+for(const mode of [0,1,2]){
+ const phases=new Set()
+ for(let j=0;j<=1000;j++){
+  const f=drift.frame(mode,j/1000)
+  phases.add(f.phase)
+  const elapsed=Math.min(560,Math.max(0,j-250))/560
+  assert(Math.abs(f.x-(.5+(mode-1)*.29*elapsed))<1e-9)
+  assert(f.y>=.305&&f.y<=.755)
+  assert(Math.abs(f.water-f.ice*(mode+1)/2)<1e-9)
+  if(j<=80||j>=970)assert.equal(f.y,.305)
+  if(j>=330&&j<=730)assert.equal(f.y,.755)
+ }
+ assert.deepEqual([...phases],['Daylight','Sunset','Night','Sunrise','Morning'])
+ assert.equal(drift.landing(mode),'ABC'[mode])
+}
+for(const id of ['drift','iceTime','iceEnd','driftButton','icePlay','driftClose'])assert(earthHtml.includes('id="'+id+'"'))
+assert(earthHtml.includes('Meyeretal2017.pdf'))
+console.log('Three ice-relative journeys passed at 1,001 times each, including all five phases and dawn positions.')
 const routes=require('./dist/earth/seed-route.js')
 for(let i=0;i<2;i++){
  const first=routes.frame(i,0),last=routes.frame(i,1)
@@ -197,12 +216,12 @@ require('node:child_process').execFileSync(process.execPath,[baseDir+'analysis/c
  const distance=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]))
  assert(bonds.some(([a,b])=>a===10&&b===11))
  for(const d of [distance(retinal[10],retinal[11]),distance(lys296.at(-1),retinal[14])])assert(d>1.2&&d<1.5,d)
- for(const f of ['forest/cover','earth/pacific','earth/flukes','earth/forest','earth/ice','earth/dew','senses/bee','senses/bloom','senses/garden']){
+ for(const f of ['forest/cover','earth/pacific','earth/flukes','earth/forest','earth/ice','earth/pack','earth/dew','senses/bee','senses/bloom','senses/garden']){
    const bytes=fs.readFileSync('dist/'+f+'.webp')
    assert.equal(bytes.toString('ascii',8,12),'WEBP',f)
    assert.equal(bytes.readUInt32LE(4)+8,bytes.length,f)
  }
- console.log('All eight prediction pairs, molecular landmarks in 1U19 and nine WebP assets checked.')
+ console.log('All eight prediction pairs, molecular landmarks in 1U19 and ten WebP assets checked.')
 }
 
 {
