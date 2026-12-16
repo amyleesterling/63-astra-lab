@@ -104,19 +104,23 @@ function showShelf(){
   if(chosen)$('choice-'+chosen)?.focus({preventScroll:true})
 }
 function route(){
+  const fromPie=location.hash==='#orbit';
+  if($('picnic').open)$('picnic').close();
   const fromTrail=location.hash==='#tracks';
   if($('trail').open)$('trail').close();
-  const slug=fromTrail?'yesterday':location.hash.slice(1);const found=books.find(a=>a.slug===slug);
+  const slug=fromPie?'moon':fromTrail?'yesterday':location.hash.slice(1);const found=books.find(a=>a.slug===slug);
   if(!found)return showShelf();
   $('volumes').replaceChildren();
   b=found;chosen=b.slug;page=0;reader.hidden=false;shelf.hidden=true;
   document.title=b.title+' · Letters From the Universe';$('title').textContent=b.title;
   $('noteText').innerHTML='<p>'+b.note+'</p>'+b.refs.map(([label,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>').join('');
+  $('picButton').hidden=b.slug!=='moon';
   $('trailButton').hidden=b.slug!=='yesterday';
   $('carbonButton').hidden=b.slug!=='atom';
   if(b.slug==='eyes')$('noteText').insertAdjacentHTML('afterbegin','<a href="../senses/#sight">Follow starlight into a human eye</a>');
-  showPage(fromTrail?b.pages.findIndex(p=>p[0]==='tracks'):0);$('next').focus({preventScroll:true});
+  showPage(fromPie?b.pages.findIndex(p=>p[0]==='pie'):fromTrail?b.pages.findIndex(p=>p[0]==='tracks'):0);$('next').focus({preventScroll:true});
   if(fromTrail)openTrail();
+  if(fromPie)openPicnic();
 }
 function showPage(to){
   stop();if(!b||to<0||to>b.pages.length)return;
@@ -154,6 +158,7 @@ function closeBook(){history.replaceState(null,'',location.pathname+location.sea
 function forward(){if(page===b.pages.length)closeBook();else showPage(page+1)}
 function back(){if(page===0)closeBook();else showPage(page-1)}
 $('back').onclick=closeBook;$('prev').onclick=back;$('next').onclick=forward;
+$('picButton').onclick=()=>{stop();openPicnic()};
 $('motion').onclick=()=>{stopped=!stopped;settings()};
 $('notes').onclick=()=>{stop();$('facts').showModal()};
 $('facts').querySelector('button').onclick=()=>$('facts').close();
@@ -183,7 +188,7 @@ carbonRoute.onclick=e=>{
 carbon.addEventListener('click',e=>{if(e.target===carbon)carbon.close()});
 window.addEventListener('hashchange',route);
 document.addEventListener('keydown',e=>{
-  if(!b||$('facts').open||carbon.open||$('trail').open||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(!b||$('facts').open||$('picnic').open||carbon.open||$('trail').open||e.altKey||e.metaKey||e.ctrlKey)return;
   if(e.key==='ArrowRight'){e.preventDefault();forward()}
   else if(e.key==='ArrowLeft'){e.preventDefault();back()}
   else if(e.key==='Escape'){closeBook()}

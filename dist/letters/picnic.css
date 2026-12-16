@@ -1,0 +1,39 @@
+#picButton{color:var(--gold);font-weight:bold;text-decoration:underline;text-underline-offset:4px}
+#picnic{color:var(--cream);width:min(95vw,910px);max-height:95dvh;padding:clamp(14px,3vw,28px);border-radius:24px;border:1px solid #c1bbf669;background:linear-gradient(145deg,#302950,#10173a 57%,#18264a);box-shadow:0 20px 80px #05071b;overflow:auto;overscroll-behavior:contain}
+#picnic::backdrop{background:#06091ad9;backdrop-filter:blur(6px)}
+#picnic h2{font:400 clamp(2rem,5vw,3rem)/1.14 Display,Georgia,serif;color:#ffdf9d;letter-spacing:-.04em}
+.picTop,.picRow{display:flex;align-items:center;gap:8px}
+.picTop{justify-content:space-between}
+.picTop span,.picLabel{color:#a2e4ef;letter-spacing:.13em;text-transform:uppercase;font-size:.78rem;font-weight:700}
+#picGoal{margin:.5rem 0 1rem;max-width:58ch;font-size:1.09rem;text-wrap:pretty}
+.picLayout{display:grid;align-items:center;grid-template-columns:1.32fr 1fr;gap:clamp(14px,2.3vw,26px)}
+#picSky{display:block;width:100%;border-radius:17px;border:1px solid #9acaee42}
+#picnic button{border-radius:30px;border:1px solid #d9ecff80;padding:.45rem .7rem;font-size:.94rem;font-weight:700}
+#picnic button:hover{background:#afdaff1c}
+#picnic button:disabled{opacity:.5}
+#picnic #picClose{border:none;color:#e3e6f9}
+#picnic button[aria-pressed=true],#picnic #picLetter{background:#ffdd91;color:#261743}
+#picnic #picPlay{min-width:5.25rem;background:#a1eff1;color:#111b40}
+#picTime{flex:1;min-width:0;cursor:pointer;accent-color:#ffdc88;height:44px;margin:0}
+#picTime:focus-visible,#picnic summary:focus-visible{outline:2px solid #9ffaff;outline-offset:3px}
+#picCut{min-width:6.5rem}
+.picLabel{margin:1.1rem 0 .4rem}
+#picSpeeds button{flex:1}
+#picResult{font:400 1.16rem/1.4 Display,Georgia,serif;min-height:4.2em;margin-top:1rem;text-wrap:pretty}
+#picLetter{margin-top:.8rem}
+#picReply{margin-top:1rem;padding:1rem;color:#262047;background:#fff3d8;border-radius:4px;box-shadow:0 7px 20px #090e2899;font:1.08rem/1.4 Display,Georgia,serif}
+#picReply p+p{margin-top:.7rem;font:1rem/1.4 Body,sans-serif}
+#picnic details{margin-top:1rem;color:#cbd9f2;font-size:.95rem}
+#picnic summary{cursor:pointer;color:#a2e4ef;padding:.7rem 0;font-weight:700}
+#picnic details p{margin:0 0 .65rem;max-width:65ch}
+@media(max-width:760px){
+ #picnic{width:min(96vw,520px);padding:12px 16px}
+ .picLayout{grid-template-columns:1fr;gap:9px}
+ #picSky{max-width:46svh;justify-self:center}
+ #picGoal{margin:.35rem 0 .75rem;font-size:1rem}
+ .picLabel,#picResult,#picnic details{margin-top:.65rem}
+ #picnic button{padding:.4rem .45rem;font-size:.89rem}
+ #picnic #picPlay{min-width:4.5rem}
+ #picCut{min-width:5.8rem}
+ #picResult{font-size:1.08rem}
+}

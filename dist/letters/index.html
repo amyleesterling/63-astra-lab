@@ -4,7 +4,8 @@
 <title>Letters From the Universe · Lumi’s Laboratory</title>
 <meta name="theme-color" content="#101431">
 <link rel="stylesheet" href="../lab.css"><link rel="stylesheet" href="letters.css">
-<script src="books.js" defer></script><script src="art.js" defer></script><script src="carbon-model.js" defer></script><link rel="stylesheet" href="trail.css"><script src="trail-model.js" defer></script><script src="trail.js" defer></script><script src="read.js" defer></script>
+<script src="books.js" defer></script><script src="art.js" defer></script><script src="carbon-model.js" defer></script><link rel="stylesheet" href="trail.css"><script src="trail-model.js" defer></script><script src="trail.js" defer></script><link rel="stylesheet" href="picnic.css"><script src="picnic-model.js" defer></script><script src="picnic.js" defer></script>
+<script src="read.js" defer></script>
 <link rel="icon" href="../star.svg"></head>
 <body>
 <header>
@@ -38,7 +39,7 @@
   <div class="counter"><span id="count"></span><div id="marks"></div></div>
   <button id="next" class="primary">Next</button>
  </div>
- <div id="options"><button id="trailButton" hidden aria-haspopup="dialog">Find Pip’s tracks</button><button id="carbonButton" hidden aria-haspopup="dialog">Follow Dot</button><button id="narrate" hidden>Read aloud</button><button id="motion">Pause motion</button></div>
+ <div id="options"><button id="picButton" aria-haspopup="dialog" hidden>Catch the pie</button><button id="trailButton" hidden aria-haspopup="dialog">Find Pip’s tracks</button><button id="carbonButton" hidden aria-haspopup="dialog">Follow Dot</button><button id="narrate" hidden>Read aloud</button><button id="motion">Pause motion</button></div>
 </main>
 <dialog id="facts" aria-labelledby="factsTitle">
 <button class="close" autofocus>Close</button><h2 id="factsTitle">Behind the letter</h2>
@@ -80,5 +81,76 @@
   <p><strong>Try it together.</strong> Press four footprints into play dough. From the last print, fly your fingers away or hop onto the table. Invite someone to guess from the marks alone.</p>
   <div><button id="mudAgain">Play again</button><button id="mudReturn">Back to Bea</button></div>
  </div>
+</dialog>
+<dialog id="picnic" aria-labelledby="picTitle" aria-describedby="picGoal">
+ <div class="picTop"><span>Moon mail &nbsp; / &nbsp; 03</span><button id="picClose">Back to book</button></div>
+ <h2 id="picTitle">Pie in the sky</h2>
+ <p id="picGoal">Pip parked a pie on the far side of Earth. Give the Moon a sideways start. Can you pick up lunch and get home?</p>
+ <div class="picLayout">
+  <svg id="picSky" viewBox="-177 -137 354 274" role="img" aria-label="The Moon starts left of Earth. A strawberry pie waits on the right.">
+   <defs>
+    <radialGradient id="picSpace" cx=".23" cy=".2" r=".93"><stop stop-color="#493575"/><stop offset=".5" stop-color="#182755"/><stop offset="1" stop-color="#080e28"/></radialGradient>
+    <radialGradient id="picHalo"><stop stop-color="#65ffff" stop-opacity=".7"/><stop offset=".53" stop-color="#4296ec" stop-opacity=".5"/><stop offset="1" stop-color="#416dff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="picWater" cx=".27" cy=".25" r=".8"><stop stop-color="#93f6ff"/><stop offset=".57" stop-color="#379be0"/><stop offset="1" stop-color="#19326a"/></radialGradient>
+    <radialGradient id="picDusk" cx=".24" cy=".26" r=".78"><stop offset=".58" stop-color="#372660" stop-opacity="0"/><stop offset=".98" stop-color="#221443" stop-opacity=".62"/><stop offset="1" stop-color="#79e8ff" stop-opacity=".5"/></radialGradient>
+    <radialGradient id="picLight" cx=".32" cy=".25" r=".78"><stop stop-color="#fffddf"/><stop offset=".65" stop-color="#ffe2b7"/><stop offset="1" stop-color="#ec9a81"/></radialGradient>
+    <clipPath id="picDisc"><circle r="35"/></clipPath>
+   </defs>
+   <rect x="-177" y="-137" width="354" height="274" fill="url(#picSpace)"/>
+   <g id="picStars" fill="#fff9d2"/>
+   <circle r="74" fill="url(#picHalo)"/>
+   <g clip-path="url(#picDisc)">
+    <circle r="35" fill="url(#picWater)"/>
+    <path fill="#74e5bc" d="M-38 -18Q-23 -37 -6 -36L-1 -29L-9 -25L-10 -20L-17 -20L-14 -14L-4 -15L-6 -9L-11 -6L-13 0L-22 -3L-23 -9L-30 -9ZM-12 0L-2 2L7 9L4 16L-1 18L-7 31L-10 22L-9 15L-15 9ZM8 -35L13 -26L10 -20L17 -17L12 -10L19 -8L11 1L16 9L21 10L23 26L30 16L41 -23Z"/>
+    <path stroke="#fffce9" fill="none" stroke-width="2.1" stroke-linecap="round" opacity=".78" d="M-32 -16Q-22 -21 -17 -18T0 -19M-30 13Q-27 10 -21 11M3 18Q10 15 15 16T30 12M3 -5L9 -6"/>
+    <circle r="35" fill="url(#picDusk)"/>
+   </g>
+   <circle r="35" fill="none" stroke="#b9f4ff"/>
+   <g fill="none" stroke-linecap="round">
+    <path id="picHistory" stroke="#c2bdfc" stroke-width="1.6" stroke-dasharray="1 5"/>
+    <path id="picTrace" stroke="#ffdb86" stroke-width="2.2"/>
+    <path id="picFuture" stroke="#ffdb86" stroke-width="2.2" stroke-dasharray="2 4"/>
+    <path id="picFree" stroke="#91fcff" stroke-width="2.2" stroke-dasharray="2 4"/>
+    <circle id="picBound" r="5" stroke="#ffe299" stroke-width="2" fill="#efaa56"/>
+    <circle id="picFloat" r="5" stroke="#91fcff" stroke-width="2"/>
+   </g>
+   <g id="picPie">
+    <circle r="22" fill="none" stroke="#ffb0cb" stroke-dasharray="1 5" stroke-width="1.4"/>
+    <path fill="#84dcfc" d="M-15 0H15L11 8H-10Z"/>
+    <ellipse rx="16" ry="6.5" fill="#cf3458" stroke="#ffd284" stroke-width="2"/>
+    <path stroke="#ffe09a" stroke-width="2.2" stroke-linecap="round" d="M-12 -3L-6 4M-6 -5L2 5M2 -5L9 4M-12 2L-3 -5M-6 5L5 -5M2 5L12 -3"/>
+    <path fill="#fa5e6e" d="M0 -2C-12 -10 -3 -13 0 -10C6 -14 9 -8 0 -2"/>
+    <path fill="#8aebb8" d="M0 -9L-6 -13L0 -12L4 -15L3 -10Z"/>
+   </g>
+   <g id="picMoon">
+    <circle r="15" fill="url(#picLight)" stroke="#fff4c8"/>
+    <path fill="#daa37c" opacity=".55" d="M-10 -7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M4 -10a3 3 0 1 0 6 0a3 3 0 1 0-6 0M-9 9a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/>
+    <g fill="#382347"><ellipse cx="-5" cy="-1" rx="1.25" ry="2.15"/><ellipse cx="5" cy="-1" rx="1.25" ry="2.15"/></g>
+    <g fill="#ec8f7f"><ellipse cx="-8" cy="2.5" rx="2.7" ry="1.4"/><ellipse cx="8" cy="2.5" rx="2.7" ry="1.4"/></g>
+    <path d="M-3 3Q0 7 3 3" stroke="#542440" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+   </g>
+   <path id="picArrow" fill="none" stroke="#fff3bd" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/>
+  </svg>
+  <div class="picDesk">
+   <div class="picRow">
+    <button id="picPlay">Play</button>
+    <input id="picTime" type="range" min="0" value="0" aria-label="Move the Moon through its trip">
+    <button id="picCut" aria-pressed="false">Let go here</button>
+   </div>
+   <div class="picLabel">Starting speed</div>
+   <div id="picSpeeds" class="picRow" role="group" aria-label="Starting speed">
+    <button>Still</button><button>Slow</button><button>Faster</button>
+   </div>
+   <p role="status" id="picResult"></p>
+   <button id="picLetter" hidden>Read the Moon’s reply</button>
+   <div id="picReply" tabindex="-1" hidden><p>Dear Pip,<br>I missed Earth. I didn’t miss lunch. Please send a fork. I’ll be back in one lap.<br><i>Love, the Moon</i></p>
+   <p>P.S. Trace my circle in the air. Freeze at the top. If Earth let go, which way would your finger go? Try it on the slider.</p></div>
+  </div>
+ </div>
+ <details><summary>Could a pie really wait there?</summary>
+ <p>Only in our story! A pie left still would fall toward Earth too. The real Moon takes about 27 days to go around Earth once against the stars. It keeps moving sideways while gravity bends its path.</p>
+ <p>Our model holds Earth still. Double the distance from its center and the pull drops to a quarter. We made the worlds big and close, skipped the Sun and sped up time. The dotted paths compare equal moments with and without Earth’s pull. In real life we can’t switch it off.</p>
+ <a href="https://science.nasa.gov/learn/basics-of-space-flight/chapter3-3/" target="_blank" rel="noopener noreferrer">NASA · Gravity and motion</a> · <a href="https://science.nasa.gov/moon/facts/" target="_blank" rel="noopener noreferrer">Moon facts</a>
+ </details>
 </dialog>
 </body></html>

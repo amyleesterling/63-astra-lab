@@ -584,3 +584,34 @@ console.log('Electric Forest passed · 194 axon points, single-branch selection,
  assert.equal(checked,4918)
  console.log(checked+' dendritic tip pairs verified by independent tree walks, with 3D chords, meeting points and both ends.')
 }
+
+{
+ const {flight,coast,ahead,dt}=require('./dist/letters/picnic-model.js')
+ let count=0
+ for(const speed of [0,.85,1]){
+  const {frames,pie,touch}=flight(speed)
+  assert.equal(touch,speed===0)
+  assert.equal(pie>=0,speed===1)
+  const closest=Math.min(...frames.map(p=>Math.hypot(p.x,p.y)))
+  if(speed){
+   // Analytic periapsis and period from the starting energy, GM = r0 = 1.
+   assert(Math.abs(closest-speed**2/(2-speed**2))<.0001)
+   assert(Math.abs((frames.length-1)*dt-2*Math.PI/(2-speed**2)**1.5)<dt*1.1)
+  }else assert(closest<=.5 && closest>.49)
+  for(const [i,p] of frames.entries()){
+   count++
+   const r=Math.hypot(p.x,p.y)
+   assert(Math.abs(p.x*p.vy-p.y*p.vx-speed)<1e-10)
+   assert(Math.abs((p.vx**2+p.vy**2)/2-1/r-speed**2/2+1)<.0001)
+   if(speed===1)assert(Math.hypot(p.x+Math.cos(i*dt),p.y+Math.sin(i*dt))<.0001)
+   if(i%40===0){
+    const n=touch?Math.min(146,frames.length-1-i):146
+    const q=coast(p,n),a=ahead(p,n).at(-1)
+    assert(Math.abs((q.x-p.x)*p.vy-(q.y-p.y)*p.vx)<1e-10)
+    assert(Math.hypot(a.x,a.y)<Math.hypot(q.x,q.y))
+    if(i+n<frames.length)assert.deepEqual(a,frames[i+n])
+   }
+  }
+ }
+ console.log(count+' Moon positions checked against orbital mechanics, with three endings and tangent comparisons.')
+}
