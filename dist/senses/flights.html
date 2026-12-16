@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070921">
+<title>Three Flights · Museum of Borrowed Senses</title>
+<link rel="icon" href="../star.svg">
+<link rel="stylesheet" href="../lab.css">
+<link rel="stylesheet" href="flights.css">
+<script defer src="flight-model.js"></script>
+<script defer src="flights.js"></script>
+</head>
+<body>
+<header><a href="pond.html#0"><img src="../star.svg" alt="" width="30">Animal Pond</a><a href="#notes">Field notes ↓</a></header>
+<main>
+<section id="meadow" aria-labelledby="title">
+<div id="intro">
+<p class="label" id="progress"></p>
+<h1 id="title" tabindex="-1"></h1>
+<p id="task"></p>
+<div class="toggle" role="group" aria-label="Light on the three choices" id="lenses">
+<button id="visible" aria-pressed="true">Human view</button><button id="uv" aria-pressed="false">UV map</button>
+</div>
+<p id="key"></p>
+</div>
+<div id="board">
+<div id="reference">
+<div id="sample" role="img"></div>
+<img id="bee" src="bee.webp" alt="" width="300" height="300">
+</div>
+<button id="peek" hidden>See the pattern again</button>
+<div id="flowers" role="group" aria-label="Choose a matching flower">
+<button></button><button></button><button></button>
+</div>
+</div>
+<div id="feedback">
+<p id="message" role="status" aria-live="polite"></p>
+<button id="next" hidden></button>
+</div>
+</section>
+<section id="notes">
+<p class="label">Field notes · Bumblebees</p>
+<h2>What does a circle smell like?</h2>
+<p>Imagine twelve drops of the very same perfume. Put them in a ring, then in three little bunches. The smell stays the same. Where you meet it changes.</p>
+<p>In <a href="https://pubmed.ncbi.nlm.nih.gov/29899070/">an experiment by Lawson and colleagues</a>, bumblebees learned arrangements of scent on artificial flowers. Later they preferred unscented flowers with visual marks in the arrangement they had learned. A shape could be a clue across two senses.</p>
+<h3>What the light carries</h3>
+<p>Two petals can reflect similar visible light and very different amounts of ultraviolet light. Our eyes usually miss that difference. <a href="https://pubmed.ncbi.nlm.nih.gov/20711523/">Measurements in <i>Bombus impatiens</i></a> put the peaks of three types of light receptor near 347 nm (ultraviolet), 424 nm (blue) and 539 nm (green). Those numbers are peaks, not limits.</p>
+<h3>What we invented</h3>
+<p>These blossoms are illustrations. We gave them imaginary patterns. In the first two flights, ice blue stands for stronger UV reflection. In the last, gold marks where perfume would be, and the choices have visible white spots. Your screen supplies neither the fragrance nor a bee’s experience of color. The game tests how you match shapes.</p>
+<footer><a href="pond.html#0">Match a pair</a><a href="index.html#sight">Human sight</a><a href="#meadow">Fly up ↑</a></footer>
+</section>
+</main>
+</body></html>

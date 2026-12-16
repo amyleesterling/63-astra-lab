@@ -16,7 +16,7 @@ const species=[
 // Each human exercise isolates a clue or removes a visual translation.
 // None of these scenes is a reconstruction of a creature's subjective view.
 const comparisons=[
-['A violet invitation','All three flowers look violet. Switch to Animal clues to uncover their ultraviolet patterns.','Your lens filters most ultraviolet light. Switch to Animal clues to see the hidden patterns.','Your eye’s cornea and lens absorb most ultraviolet light before it can reach the retina. These golden flowers illustrate what a person might see. The violet marks in Animal clues make ultraviolet contrast visible on your screen.','sight','https://pmc.ncbi.nlm.nih.gov/articles/PMC4763141/'],
+['A violet invitation','All three flowers look violet. Switch to Animal clues to uncover their ultraviolet patterns.','Your lens filters most ultraviolet light. Switch to Animal clues to see the hidden patterns.','Your eye’s cornea and lens absorb most ultraviolet light before it can reach the retina. These violet flowers illustrate what a person might see. The blue marks in Animal clues make ultraviolet contrast visible on your screen.','sight','https://pmc.ncbi.nlm.nih.gov/articles/PMC4763141/'],
 ['How far is the shore?','Turn on sound. Tap low for a nearby bank or high for a distant one. Listen for the echo.','Double the distance and the echo takes twice as long. Try a new height.','People can learn to judge distance by listening to echoes. Here an invented bank is 20 to 170 meters away. The second chime waits for a round trip at about 343 meters per second in air. The rings mark departure and return. In Animal clues the much shorter delays are stretched out.','hearing','https://pmc.ncbi.nlm.nih.gov/articles/PMC3441954/'],
 ['A fingertip on a string','Pluck the web. Watch the silk wobble. Which leg is closest?','Your fingertips can feel a vibrating string. Switch to Animal clues to follow the signal.','When a string shakes against a fingertip, it moves the skin. Several kinds of touch receptor respond. Pacinian corpuscles are especially sensitive to brisk vibration. Here you see the shake and can turn on sound to hear a musical cue.','touch','https://www.ncbi.nlm.nih.gov/books/NBK542288/'],
 ['A pebble in plain sight','Drag the pebble close to the fish. Can you tell what changed in the water?','Your eyes can track the stone. Switch to Animal clues to reveal the electric field.','Here the moving stone reflects visible light. Photoreceptors at the back of your eyes turn that light into signals. The curved lines in Animal clues give the invisible electric field a visible shape.','sight','https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work'],
@@ -598,7 +598,8 @@ $('human').setAttribute('aria-pressed',String(human));
 $('borrow').setAttribute('aria-pressed',String(!human));
 $('cellLink').href=$('humanModel').href='index.html#'+sense;
 $('cellLink').textContent='Explore '+({cold:'temperature',sight:'vision'}[sense]||sense);
-$('special').hidden=![1,2].includes(mode);
+$('special').hidden=![0,1,2].includes(mode);
+if(mode===0){$('special').href='flights.html';$('special').textContent='Three flights'}
 if(mode===1){$('special').href='echo.html';$('special').textContent='Open the echo chronometer'}
 if(mode===2){$('special').href='web.html';$('special').textContent='Open the listening-web challenge'}
 }

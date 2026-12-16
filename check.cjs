@@ -456,3 +456,42 @@ console.log('Electric Forest passed · 194 axon points, single-branch selection,
  assert.equal(tide.csv().trim().split('\n').length,5761)
  console.log('Paddle sweep verified. 752 two-kick cases, mirrored trajectories, three paired intervals and 5,760 export rows passed.')
 }
+
+// The three flights must have one answer under every shuffle and target.
+{
+ const flights=require('./dist/senses/flight-model.js')
+ let cases=0
+ for(let stage=0;stage<3;stage++){
+  const configs=new Set()
+  for(const first of [.1,.4,.8])for(const second of [.25,.75])for(const target of [.1,.6,.9]){
+   const draws=[first,second,target]
+   const state=flights.make(stage,()=>draws.shift())
+   configs.add([state.target,...state.choices].join(','))
+   const answer=state.choices.indexOf(state.target)
+   assert.equal(new Set(state.choices).size,3)
+   assert(answer>=0)
+   if(stage<2)assert.equal(flights.match(state,answer),state)
+   const ready={...state,uv:true,covered:stage===1}
+   for(let i=0;i<3;i++){
+    const result=flights.match(ready,i)
+    assert.equal(result.done,i===answer)
+    if(!result.done){
+     assert.deepEqual(flights.match(result,i).miss,[i])
+     assert(flights.match(result,answer).done)
+    }else{
+     assert(!result.covered)
+     assert.equal(flights.match(result,(i+1)%3),result)
+    }
+   }
+  }
+  assert.equal(configs.size,[6,12,18][stage])
+  cases+=configs.size
+ }
+ for(const id of [3,4,5]){
+  const points=flights.dots(id)
+  assert.equal(new Set(points.map(p=>p.join(','))).size,12)
+  for(const [x,y] of points)assert(Math.hypot(x-100,y-100)<=73)
+ }
+ assert(read('dist/senses/pond.js').includes("href='flights.html'"))
+ console.log(cases+' bee puzzles passed. Unique matches, hidden clues, retries and three twelve-spot scent maps verified.')
+}
