@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The tide that forgot just enough · Lumi’s Laboratory</title>
+<link rel="icon" href="../../star.svg">
+<link rel="stylesheet" href="../../lab.css">
+<link rel="stylesheet" href="../experiment.css">
+<link rel="stylesheet" href="tide.css">
+<script defer src="tide.js"></script>
+<script defer src="play.js"></script>
+</head>
+<body>
+<header><a href="../#bridge"><img src="../../star.svg" width="34" alt="">Shape of a Memory</a><a href="../../tomorrow/#build">Pip’s workshop ↗</a></header>
+<main>
+<p class="label">The First Tomorrow · Experiment 02</p>
+<h1>How much should a tide <em>forget?</em></h1>
+<p class="lead">In the Return ocean, Pip’s next meal often lands where it fell <strong>two turns ago</strong>. Each splash nudges a tiny paddle left or right. Can you make the older splash survive the newer one?</p>
+<div class="modes" role="group" aria-label="Choose an ocean">
+<button data-p=".9" aria-pressed="true">Return</button><button data-p=".1" aria-pressed="false">Switch</button><button data-p=".5" aria-pressed="false">Random</button>
+</div>
+<p id="rule"></p>
+<div class="benchTide">
+<section class="plot">
+<div class="row"><strong>Correct guesses</strong><span class="small">96 oceans · 512 bets each</span></div>
+<svg id="graph" role="img" aria-label="Accuracy across twenty amounts of carry"></svg>
+<div class="row"><label for="carry">How much motion survives?</label><output id="amount" for="carry"></output></div>
+<input type="range" min="0" max="19" value="5" id="carry">
+<div class="row small"><span>Forget it all</span><span>Keep 95%</span></div>
+<div id="scores" aria-live="polite"></div>
+<p class="small">Signed keeps the direction and size of each push. Symmetric keeps only size. Sign only reads which way the signed paddle points. Shading shows approximate 95% intervals for the means.</p>
+</section>
+<section class="game">
+<div class="row"><strong>Make a bet</strong><span class="small" id="turn"></span></div>
+<svg id="pool" viewBox="0 0 340 176" role="img" aria-label="Two past splashes and a forecast"></svg>
+<p id="clue"></p>
+<div class="bets"><button id="left">← Left</button><button id="right">Right →</button><button id="next" hidden>Next meal →</button></div>
+<p role="status" id="result"></p>
+</section>
+</div>
+<section class="notes">
+<h2>Read the ripple</h2>
+<p>A right splash adds about 16 to the paddle’s motion. A left splash subtracts about 16. Suppose the paddle reads +11. Take away the latest push of about +16 and you get −5. There’s an older <em>left</em> hiding inside that <em>right</em>.</p>
+<p>Try <button class="jump" data-k="0">0% carry</button>, <button class="jump" data-k="5">25%</button> and <button class="jump" data-k="19">95%</button>. At zero the old push vanishes. At a quarter it survives. At almost full carry, older pushes can drown it out. Switch to <strong>Random</strong> to make even a perfect memory useless for predicting the next meal.</p>
+<p id="finding"></p>
+<details><summary>Why does a quarter work so well?</summary>
+<p>Try to push the paddle past 23. Even at 23, a quarter rounds to 6. The biggest next push adds 17, putting you right back at 23. The same limit holds on the left.</p>
+<p>So the newest splash of 15 or 17 always wins the direction contest. Even with a push of 6 against it, at least 9 remains. A quarter of 9 rounds to 2. That means the older splash contributes at least 2 in its direction, while estimating the newest push as 16 can be off by only 1. Subtract it and the older direction always survives.</p>
+<p>That explains the flat top of the curve around 25%. Once the paddle recovers the older side perfectly, the remaining mistakes come from the ocean itself.</p>
+</details>
+<details><summary>What counts as a fair test?</summary>
+<p>The paddle is an invented model of damped motion. Each ocean starts with two independent fair sides. From then on a meal copies the side two turns back with probability 0.9, 0.1 or 0.5. A separate draw gives each splash strength 15 or 17 with equal probability. There is no sensor for the next meal.</p>
+<div class="math">Bet first. Then update.<br>x′ = round(λx) + side × strength<br>y′ = round(λy) + strength</div>
+<p>Both paddles start at zero. Each gets one signed 10-bit register, one update per meal and the same absolute input on every turn, even during warmup. The largest possible magnitude stays below 351. Left is −1, right is +1. Rounding ties go away from zero. Carry λ runs from 0 to 0.95 in steps of 0.05.</p>
+<p>The symmetric paddle y always turns the same way, so reversing every side leaves it unchanged. The signed paddle x reverses with the input. Both use the same fixed decoder. Subtract 16 times the sign of the reading, take the sign of what remains and reverse that guess in Switch. Zero counts as positive. The third line reads only the sign of x to test whether direction alone suffices.</p>
+<p>We supply the ocean rule to the decoder. The paddle stores no separate last meal. We match the magnitude of the applied impulses, not the resulting displacement or dissipated energy. These numbers measure no joules. Unlike the <a href="../#bridge">first trial</a>, no trace is rescaled using future data.</p>
+</details>
+<details><summary>Can the result fail? Inspect the numbers</summary>
+<p>Test the specific claim at 25% carry. In both structured oceans the lower endpoint for the signed advantage over the symmetric paddle should exceed 30 percentage points. In Random the entire interval should sit inside ±3 points. A miss on any check counts against this prediction. These are exploratory checks chosen for this model.</p>
+<p id="test"></p>
+<p>After 128 warmup meals, score 512 fresh bets per seed. No fitting. Each seed gives one accuracy per method. Intervals use mean ± 1.96 sample standard errors across 96 seeds, with differences taken within seed before averaging. They describe simulation variability at each setting. They do not cover the whole sweep jointly. The same draws are reused across settings.</p>
+<p>Every row in the table comes from the <a href="tide.js">simulation source</a>. Run <code>node tide.js &gt; worlds.csv</code> to repeat the sweep with Mulberry32 seeds 1 through 96. The playable ocean uses seed 1. Changing controls keeps the turn number.</p>
+<button class="download" id="export">Download all 5,760 paired trials · CSV</button>
+<div class="tableBox"><table><caption id="caption"></caption><thead><tr><th>Carry</th><th>Signed</th><th>Symmetric</th><th>Sign only</th><th>Gap ± margin (points)</th></tr></thead><tbody id="rows"></tbody></table></div>
+</details>
+<h2>What did we give Pip?</h2>
+<p>In <a href="../../tomorrow/#build">Pip’s original workshop</a>, a bit can hold two values. Here a paddle can take many more values, and we designed the reader ourselves. That extra room matters. This test asks what a fading physical variable could encode. It cannot tell us whether anything feels the splash, or whether spacetime remembers.</p>
+<p class="small">For two real research questions behind this toy, see <a href="https://www.nature.com/articles/ncomms1476">Appeltant and colleagues on computing with a dynamical node</a> and <a href="https://doi.org/10.1103/PhysRevLett.109.120604">Still and colleagues on prediction and dissipation</a>. Neither paper tested this paddle.</p>
+</section>
+</main>
+<footer><a href="../../">Laboratory</a><a href="../../tomorrow/#atlas">A million oceans ↗</a></footer>
+</body></html>

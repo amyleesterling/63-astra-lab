@@ -424,3 +424,35 @@ assert(sprites.length>100)
 console.log('Three branch rulers passed. Checked zoom limits, rotation, both arbors and transfer to the signal viewer.')
 console.log('Electric Forest passed · 194 axon points, single-branch selection, inward travel, soma timing, outward propagation, nine camera rides and viewer controls.')
 }
+
+// Every possible pair of kicks from a bounded history at 25% carry.
+{
+ const tide=require('./dist/memory/tide/tide.js')
+ const kicks=[-17,-15,15,17]
+ for(let start=-23;start<=23;start++)for(const old of kicks)for(const last of kicks){
+  const prev=tide.fade(start,5)+old
+  const now=tide.fade(prev,5)+last
+  assert(Math.abs(prev)<=23 && Math.abs(now)<=23)
+  assert.equal(Math.sign(now),Math.sign(last))
+  assert.equal(Math.sign(tide.residual(now)),Math.sign(old))
+ }
+ for(const p of [.1,.5,.9]){
+  const world=tide.ocean(p,1)
+  const mirror={...world,side:world.side.map(x=>-x)}
+  const data=tide.sweep(p)
+  assert.equal(data.length,20)
+  for(const {k,runs} of data){
+   const a=tide.run(world,p,k,true),b=tide.run(mirror,p,k,true)
+   assert.equal(a.drive,b.drive)
+   assert.equal(a.hits,runs[0].hits)
+   a.steps.forEach(({x,y},i)=>{
+    assert(x===-b.steps[i].x && y===b.steps[i].y)
+    assert(Math.abs(x)<=350 && y<=350)
+   })
+  }
+  const {mean,half}=data[5].gap
+  assert(p===.5?Math.abs(mean)+half<3:mean-half>30)
+ }
+ assert.equal(tide.csv().trim().split('\n').length,5761)
+ console.log('Paddle sweep verified. 752 two-kick cases, mirrored trajectories, three paired intervals and 5,760 export rows passed.')
+}

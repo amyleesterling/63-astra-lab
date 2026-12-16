@@ -1,0 +1,31 @@
+body{background:radial-gradient(ellipse at 24% 0,#142c51,transparent 50rem),#030b1b}
+main,header,footer{width:min(92vw,1120px);margin:auto}
+main{margin:clamp(1rem,3vw,3rem) auto 4rem}
+h1{font-size:clamp(2.45rem,5vw,4.65rem)}
+.lead,.notes{font-size:clamp(1.04rem,1.6vw,1.16rem);color:#dbeafc;max-width:43rem}
+.modes,.bets{display:flex;gap:.45rem}
+.modes button,.bets button{border:1px solid #aadeff60;border-radius:30px;min-height:45px;padding:.55rem 1.35rem}
+.modes [aria-pressed=true],.bets button{background:#adf7ef;color:#052032;font-weight:bold}
+.bets button{flex:1}.bets #next{background:var(--gold)}
+#rule{color:var(--gold);margin:.7rem 0 1.3rem}
+.benchTide{display:grid;grid-template-columns:1.5fr 1fr;gap:1.25rem}
+.plot,.game{min-width:0;border:1px solid var(--rule);border-radius:22px;background:#05142ccd;padding:clamp(.9rem,2vw,1.6rem);font-variant-numeric:tabular-nums}
+.game{background:radial-gradient(ellipse at 50% 30%,#14486b,transparent 70%),#081934}
+#graph,#pool{width:100%;display:block;margin:.65rem auto;overflow:visible}
+#graph{height:clamp(194px,20vw,250px);cursor:crosshair}
+#pool{max-width:410px}
+#carry{height:36px}
+#amount{font-size:1.35rem}
+#scores{display:grid;grid-template-columns:repeat(3,1fr);font-size:.93rem;gap:.6rem;margin-top:1rem}
+#scores b{font:clamp(1.5rem,3vw,2.25rem) Display,serif;display:block;color:inherit}
+#scores div{border-top:3px solid;padding-top:.35rem}
+#scores div:nth-child(2){border-top-style:dashed}
+#scores div:nth-child(3){border-top-style:dotted}
+#scores p{grid-column:1/-1;margin:.35rem 0 0}
+#clue,#result{line-height:1.6}#result{color:var(--gold)}
+.plot p:last-child{margin-bottom:0}
+.notes{margin:auto;line-height:1.65}
+.jump{text-decoration:underline;color:var(--blue);text-underline-offset:.2em}
+.tableBox{overflow:auto;margin-top:1rem}caption{text-align:left;color:var(--gold)}td,th{white-space:nowrap}
+@media(max-width:790px){.benchTide{grid-template-columns:1fr}.game,.plot{scroll-margin:1rem}.modes button{flex:1;padding:.4rem}.row{flex-wrap:wrap}.label{font-size:.75rem}.math{font-size:1.05rem;padding-left:.65rem}header{font-size:.87rem}#scores{font-size:.82rem;gap:.3rem}#scores p{font-size:1rem}}
+@media(max-width:390px){header img{display:none}#pool{width:104%;margin-left:-2%}}
