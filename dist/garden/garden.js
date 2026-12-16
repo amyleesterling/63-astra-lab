@@ -42,6 +42,8 @@ function render(highlight=false){
  image+=hit('cottage',1200,383,288,294,svg(cottage()),'Open the book cottage','Book cottage');
  const rain=data.places?.raincloud;
  image+=hit('raincloud',1070,207,336,206,svg(cloudLandmark(rain?.pick)),'Visit the library inside the raincloud',rain?'Cloud library · changed':'Cloud library');
+ const pier=data.places?.harbor;
+ image+=hit('pier',523,199,230,143,svg(harborLandmark(pier?.pick),'0 0 300 180'),'Visit Teacup Harbor',pier?(pier.pick?'Singing boats':'Singing stars'):'Where Ding Went');
  const birthday=data.places?.birthday;
  image+=hit('birthday',330,345,278,210,svg(birthdayLandmark(birthday?.pick),'0 0 300 180'),'Visit the birthday clearing',birthday?'Birthday clearing · changed':'An egg’s birthday');
  image+=hit('fig',707,427,304,304,svg(dragon(data.visits?(1+data.visits%4):1)),'Visit Fig the dragon',data.visits?'Fig':'Hello, '+selected+'!');
@@ -58,7 +60,7 @@ function render(highlight=false){
  });
  if(!N)image+=hit('seed',813,624,126,126,svg(oval(60,100,44,11,'#20735146')+leaf(61,89,.94,-42)+leaf(61,88,1.15,51)+path('M24 66H98L89 104Q60 117 33 104Z',grad('roof'))+line('M23 69H98','#ffac88',13)+sparkle(61,89,.7)+sparkle(34,21,.64),'0 0 120 120'),'Plant a story');
  $('land').innerHTML=image;
- $('fig').onclick=talk;$('cottage').onclick=books;$('raincloud').onclick=cloudLibrary;$('birthday').onclick=birthdayParty;if($('seed'))$('seed').onclick=books;
+ $('pier').onclick=()=>openHarbor();$('fig').onclick=talk;$('cottage').onclick=books;$('raincloud').onclick=cloudLibrary;$('birthday').onclick=birthdayParty;if($('seed'))$('seed').onclick=books;
  patch.forEach((s,i)=>$('bloom'+i).onclick=()=>bloom(s));
  for(let i=1;i<=4;i++)if($('friend'+i))$('friend'+i).onclick=()=>bloom(data.seeds.slice().reverse().find(s=>s.book===i));
  for(let i=0;i<3;i++)$('fly'+i).onclick=()=>{
@@ -67,11 +69,12 @@ function render(highlight=false){
  }
 }
 function show(html,reading=false,focus=''){
+ quietCups();
  const modal=$('modal');modal.className=reading?'reading':'';$('page').innerHTML=html;
  if(!modal.open)modal.showModal();modal.scrollTop=0;
  let dest=(focus&&$(focus))||$('modalTitle');if(dest){dest.setAttribute('tabindex','-1');dest.focus({preventScroll:true})}
 }
-function hide(){$('modal').close();run=null}
+function hide(){quietCups();$('modal').close();run=null}
 function btn(id,label,c=''){return `<button class="pill ${c}" id="${id}">${label}</button>`}
 function mini(fig){return svg(fig,'0 0 300 300','class="mini"')}
 function profiles(){
@@ -81,9 +84,13 @@ function profiles(){
 function talk(){
  let f=me(),before=f.visits++,last=f.last;f.last=Date.now();save();render();
  const days=Math.floor((f.last-last)/86400000),friend=f.seeds.slice().reverse().find(s=>s.fact);
- const place=f.places?.birthday||f.places?.raincloud;
+ const pier=f.places?.harbor;
+ const place=[pier,f.places?.birthday,f.places?.raincloud].filter(Boolean).sort((a,b)=>b.stamp-a.stamp)[0];
  let words=before?(days>0?'It’s been '+days+' day'+(days===1?'':'s')+'! ':'This is visit '+f.visits+'! ')+(f.pet?'I kept '+esc(f.pet)+' safe. ':'')+(place?esc(place.fact):friend?esc(friend.fact):'We should plant a story together.'):'I’m Fig. I have one tooth, two wings and a pocket for everything you read. May I keep a little treasure for you?';
- show(mini(dragon(1+before%4))+'<h2 id="modalTitle">Hello, '+nameOf()+'!</h2><p class="hero">'+words+'</p><div class="actions">'+(f.pet?btn('gift','Trade treasures')+btn('myseeds','My flowers','primary'):btn('gift','Pick a treasure','primary'))+btn('toBooks','Find a book')+'</div>');
+ if(!before&&place)words='I’m Fig. '+esc(place.fact);
+ const reply=pier&&validTune(pier.notes);
+ show(mini(dragon(1+before%4))+'<h2 id="modalTitle">Hello, '+nameOf()+'!</h2><p class="hero">'+words+'</p>'+(reply?'<h3>Teacup Harbor</h3>'+tuneStrip(pier.notes):'')+'<div class="actions">'+(f.pet?btn('gift','Trade treasures')+btn('myseeds','My flowers','primary'):btn('gift','Pick a treasure','primary'))+btn('toBooks','Find a book')+'</div>');
+ if(reply)wireCups(pier.notes);
  $('gift').onclick=gifts;$('toBooks').onclick=books;if($('myseeds'))$('myseeds').onclick=journal;
 }
 function cloudLibrary(){
@@ -153,7 +160,9 @@ function books(){
  const resume=bookmark?'<div class="actions">'+btn('resume','Continue '+esc(bookmark.t.title)+' · page '+(bookmark.p+1),'primary')+'</div>':'';
  const mix=remix(me()),menu=mix?[...tales,mix]:[...tales];
  let cards=menu.map((t,i)=>`<button class="book" id="book${i}">${plate(i,t,0,null,true)}<span>${esc(t.title)}</span><small>${i===5?'Your story mix':me().seeds.some(s=>s.book===i)?'Read again':'Read together'}</small></button>`).join('');
+ cards='<button class="book" id="pierBook">'+harborArt(3,null,[])+'<span>Where Ding Went</span><small>'+(me().harborBookmark?'Continue · page '+(me().harborBookmark.p+1):me().places?.harbor?'Play your tune':'Make a tune')+'</small></button>'+cards;
  show('<h2 id="modalTitle">The book cottage</h2><p>'+(mix?'Two of your friends have written a story together.':'Finish two different garden stories to make a brand-new mix.')+'</p>'+resume+'<div class="books">'+cards+'</div><div class="actions">'+btn('outside','I read a book elsewhere','primary')+btn('myseeds','My flowers')+'<a class="pill" href="../letters/">Letters From the Universe</a></div>');
+ $('pierBook').onclick=()=>openHarbor();
  if(bookmark)$('resume').onclick=()=>{run={...bookmark};turn()};
  menu.forEach((t,i)=>$('book'+i).onclick=()=>start(i,t));$('outside').onclick=addBook;$('myseeds').onclick=journal;
 }
@@ -190,7 +199,7 @@ function plant(s){
  $('world').appendChild(dot);setTimeout(()=>dot.remove(),2500)}
 }
 $('close').onclick=hide;$('modal').addEventListener('click',e=>{if(e.target===$('modal'))hide()});
-$('modal').addEventListener('close',()=>run=null);
+$('modal').addEventListener('close',()=>{if(!$('modal').open){quietCups();run=null}});
 $('reader').onclick=profiles;$('shelf').onclick=books;$('talk').onclick=talk;
 $('prev').onclick=()=>{meadow--;render();pan(785)};$('next').onclick=()=>{meadow++;render();pan(785)};$('meadow').onclick=journal;
 $('modal').addEventListener('keydown',e=>{
@@ -203,3 +212,4 @@ function freshLetters(){if(getLetters()){meadow=endMeadow();render(true);pan(spo
 window.addEventListener('pageshow',freshLetters);window.addEventListener('storage',e=>{if(e.key===FAMILY)freshLetters()});
 load();const arrived=getLetters();save();meadow=endMeadow();render(arrived);pan(arrived?spots[(seeds().length-1)%spots.length][0]:763,false);if(arrived)notify('A family flower arrived from the Universe!');
 if(location.hash==='#birthday')birthdayParty();
+if(location.hash==='#runaway')openHarbor();

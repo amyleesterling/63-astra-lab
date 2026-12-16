@@ -28,3 +28,27 @@ form{display:grid;gap:18px;max-width:400px;margin:auto}input{padding:16px;border
 @media(max-width:650px){.sheet{padding:32px 16px 24px}.sheet h2{padding:0 24px}#brand{width:100%}h1{font-size:8.3vw}#count{font-size:.86rem}.books{grid-template-columns:1fr 1fr;gap:10px}.book{font-size:.94rem}#dock button{padding:14px 18px;font-size:1rem}.spread{display:block;min-height:0}.scene svg{height:min(33dvh,310px)}.words{padding:18px 19px;gap:13px}.words h2{padding:0;font-size:1.3rem}.words p{font-size:1.13rem}.words .actions{gap:6px}.sheet .actions .pill{padding:12px 14px}.list button{min-width:110px}header .pill{font-size:.88rem}.tag{font-size:.86rem}}
 @media(max-height:560px){#brand{top:14px;width:56%}h1{font-size:4.1vw}#count{margin-top:3px;font-size:.8rem}#dock{bottom:8px}#dock button{font-size:.9rem;padding:10px 15px}#hints,#save{display:none}#paths{top:19vh}#paths .pill{min-height:34px;height:34px;padding:3px 10px}.tag{display:none}.words{padding:20px}.scene svg{max-height:57vh}.words h2{padding-right:40px}.words .eyebrow{margin-right:50px}.sheet .mini{width:125px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.confetti{display:none}}
+
+#pier .tag{background:#dcfbff}
+.harbor .scene{background:linear-gradient(#101641 5%,#454497 40%,#245187 60%,#101641 95%)}
+.harbor .words{gap:13px}
+.harbor #reply:empty{display:none}
+.harbor .choices button:last-child{background:#c4f4ef;border-color:#8bd9d9;color:#154a65}
+.dingFloat{animation:float 3.7s ease-in-out infinite}
+.dingPlayer{margin:8px auto 20px;max-width:380px;width:100%}
+.harbor .dingPlayer{margin:0}
+.dingKeys,.dingScore{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;text-align:center}
+.dingKeys button{padding:10px 2px 14px;min-height:46px;border-radius:8px 8px 30px 30px;box-shadow:inset 0 -6px #17244518}
+.dingScore span{font-weight:600;margin:7px 0;border-radius:20px;line-height:1.8;background:#e9e5fb}
+.dingScore .dingLit{color:white;background:#5137a0}
+.answerNote .ring{opacity:0}
+.answerNote.dingLit .ring{opacity:1}
+.dingPlayer .actions{justify-content:center;align-items:center}
+.dingPlayer .pill{padding:9px 13px}
+#cupStatus{min-width:5em}
+@media(max-width:650px){
+ .harbor .words{padding:15px;gap:10px}
+ .harbor .scene svg{height:min(31dvh,285px)}
+ .harbor .words:has(.dingKeys) p{font-size:1.04rem}
+ .harbor:has(.dingKeys) .scene svg{height:min(25dvh,240px)}
+}

@@ -121,6 +121,26 @@ for(let p=0;p<birthday.story.pages.length;p++)for(const choice of [0,1]){
  assert(art.includes('</svg>')&&!/NaN|undefined/.test(art),'birthday art '+p)
 }
 for(const choice of [undefined,0,1])assert(!/NaN|undefined/.test(birthday.landmark(choice)))
+const pier=vm.runInNewContext(['art','places','sound'].map(name=>read('dist/garden/'+name+'.js')).join('\n')+'\n({dingStory,harborArt,harborLandmark,validTune,replyFact})')
+assert.equal(pier.dingStory.length,10)
+assert.notEqual(pier.harborLandmark(0),pier.harborLandmark(1))
+for(const bad of [null,[0,1,2,0],[0,-1],[3],['0']])assert(!pier.validTune(bad))
+const replies=new Set()
+for(let j=0;j<27;j++){
+ const notes=[j%3,Math.floor(j/3)%3,Math.floor(j/9)]
+ assert(pier.validTune(notes))
+ for(const k of [0,1]){
+  const scene=pier.harborArt(9,k,notes)
+  assert.equal((scene.match(/data-beat=/g)||[]).length,3)
+  replies.add(pier.replyFact(k,notes))
+ }
+}
+assert.equal(replies.size,54)
+for(let p=0;p<10;p++)for(const k of [0,1]){
+ const scene=pier.harborArt(p,k,p<5?[]:[0,2,1])
+ assert(scene.endsWith('</svg>')&&!/NaN|undefined/.test(scene),'harbor art '+p)
+}
+console.log('Teacup Harbor verified. Ten spreads, 27 tunes, two landmarks and 54 distinct memories.')
 const gardenJs=read('dist/garden/garden.js')
 for(const marker of ["location.hash==='#birthday'",'birthdayBookmark','your choice changed the birthday clearing'])assert(gardenJs.includes(marker),marker)
 console.log('Egg birthday verified. Ten illustrated pages, equal sisters, two persistent endings and a direct route passed.')
