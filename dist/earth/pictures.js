@@ -73,6 +73,14 @@ function switchStyle(showStill){
  show(habitat,view,true)
 }
 function openLocation(){
+ if(location.hash!=='#lens'&&$('lens').open)$('lens').close()
+ if(location.hash==='#lens'){
+  if($('seed').open)$('seed').close()
+  if($('drift').open)$('drift').close()
+  show(3,2)
+  openLens()
+  return
+ }
  if(location.hash!=='#drift'&&$('drift').open)$('drift').close()
  if(location.hash==='#drift'){
   if($('seed').open)$('seed').close()

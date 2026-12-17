@@ -42,6 +42,7 @@ function show(i,j,force=false){
  $('place').textContent=world.name+'  ·  '+world.loc;
  $('seedButton').hidden=i!==1
  $('driftButton').hidden=i!==2
+ $('lensButton').hidden=i!==3
  $('identifyButton').hidden=!(i===0&&j===2)
  changePlate();
  refresh();
@@ -79,7 +80,7 @@ function setPause(on){
  if(on)setTour(false)
 }
 function render(now){
- if(document.hidden||$('book').open||$('seed').open||$('drift').open||$('identify').open){last=0;frame=requestAnimationFrame(render);return}
+ if(document.hidden||$('book').open||$('seed').open||$('lens').open||$('drift').open||$('identify').open){last=0;frame=requestAnimationFrame(render);return}
  const delta=last?(now-last)*.001:.034;
  if(delta<.030){frame=requestAnimationFrame(render);return}
  const sec=min(.09,delta);last=now;
@@ -167,7 +168,7 @@ for(let world of worlds){
  }
 }
 addEventListener('keydown',e=>{
- if(e.altKey||e.metaKey||e.ctrlKey||$('book').open||$('seed').open||$('drift').open||$('identify').open)return;
+ if(e.altKey||e.metaKey||e.ctrlKey||$('book').open||$('seed').open||$('lens').open||$('drift').open||$('identify').open)return;
  if(e.key==='ArrowRight')next(1);if(e.key==='ArrowLeft')next(-1);
  if(e.key==='+'||e.key==='=')zoom(1.2);if(e.key==='-')zoom(1/1.2);if(e.key==='0')refresh()
 });

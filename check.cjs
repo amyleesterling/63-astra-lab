@@ -758,3 +758,37 @@ console.log('Glasshouse Hill passed · 660 spreads, 60 memories and 60 landmarks
  }
  console.log('Dendrite Harp passed · 24 tip-to-soma routes and '+tests+' MIDI files with every rest pattern.')
 }
+{
+ const lens=require('./dist/earth/lens-model.js')
+ // Independent Cartesian Snell check. Refracting a unit direction through
+ // a boundary scales its tangential component by n_in / n_out.
+ function bend([u,v],[x,z],ratio){
+  const t=(u*z-v*x)*ratio,k=Math.sqrt(1-t*t)
+  return [t*z+k*x,-t*x+k*z]
+ }
+ for(let k=-98;k<=98;k++){
+  const b=k/100,f=-Math.sqrt(1-b*b)
+  const [u,v]=bend([0,1],[-b,-f],.75)
+  const length=-2*(b*u+f*v),x=b+u*length,z=f+v*length
+  const [p,q]=bend([u,v],[x,z],4/3)
+  for(const d of [5,9]){
+   const ray=lens.ray(b,d)
+   assert(Math.abs(ray.source-(x+p*(d-z)/q))<1e-9)
+   assert(Math.abs(lens.ray(b,d,1).source-b)<1e-10)
+  }
+ }
+ for(let i=-100;i<=100;i++){
+  const x=i/100,a=lens.locate(x,5),b=lens.locate(x,9)
+  assert(Math.abs(a.source-x)<1e-8&&Math.abs(b.source-x)<1e-8)
+  if(i)assert(a.b*x<0&&b.b*x<0&&Math.abs(b.b)<Math.abs(a.b))
+ }
+ for(const d of [5,9]){
+  const m=lens.map(101,721,9,d),mid=50*101+50
+  assert.equal(m[mid],360*721+360)
+  assert(m[mid+15]%721<360&&m[mid-15]%721>360)
+  assert(m[mid+1515]<m[mid]&&m[mid-1515]>m[mid])
+  assert.equal(m[0],-1)
+ }
+ assert(earthHtml.includes('id="lensButton"')&&earthJs.includes("$('lensButton').hidden=i!==3"))
+ console.log('Dew lens passed · 394 vector ray comparisons, 201 daisy positions and both image axes.')
+}

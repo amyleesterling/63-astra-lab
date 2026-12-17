@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="earth.css">
 <link rel="stylesheet" href="seed.css">
 <link rel="stylesheet" href="drift.css">
+<link rel="stylesheet" href="lens.css">
 <link rel="icon" href="../star.svg"></head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -57,6 +58,7 @@
 <div id="chapters" role="group" aria-label="Views"></div>
 <button id="forward">Next view</button>
 <button id="tour" aria-pressed="false"><svg><use href="#play"/></svg><span>Play tour</span></button>
+<button id="lensButton" aria-haspopup="dialog" hidden>Move a flower</button>
 <button id="driftButton" aria-haspopup="dialog" hidden>Drift with krill</button>
 <button id="seedButton" aria-haspopup="dialog" hidden>Follow a seed</button>
 <button id="identifyButton" hidden>Match this whale</button>
@@ -196,6 +198,30 @@
   <a href="https://epic.awi.de/id/eprint/46092/1/Meyeretal2017.pdf" target="_blank" rel="noopener">Meyer and colleagues (2017) · Read the study, Figure 4</a>
  </details>
 </dialog>
+<dialog id="lens" aria-labelledby="lensTitle">
+ <button class="close" id="lensClose" aria-label="Return to dew">×</button>
+ <div class="caption">Garden optics · A water lens</div>
+ <h2 id="lensTitle">Which way will it go?</h2>
+ <p>Push the daisy to the right. Watch the gold center inside the drop. Can you make the two centers line up again?</p>
+ <div id="lensPair">
+  <div><canvas id="daisy" aria-hidden="true"></canvas><span>In the garden</span></div>
+  <div id="bead"><canvas id="refraction" aria-hidden="true"></canvas><span>In the drop</span></div>
+ </div>
+ <div id="windRow"><label for="wind">Daisy</label><input id="wind" type="range" min="-100" max="100" value="-70" step="1"><button id="breeze">Play breeze</button></div>
+ <div id="dewModes"><span>Flower distance</span><button id="closeBloom" aria-pressed="true">Near</button><button id="farBloom" aria-pressed="false">Far</button><button id="centerBloom">Line up</button></div>
+ <p id="dewResult" role="status"></p>
+ <div id="rayScene"><canvas id="dewRay" aria-hidden="true"></canvas></div>
+ <p id="rayNote">Looking down from above, follow one ray from the daisy to the camera. An off-center ray bends twice, once going into water and once coming out.</p>
+ <details><summary>Why does it flip? See a real photograph</summary>
+  <p>Light changes speed as it passes between air and water. At a slant, that changes its direction too. Physicists call this refraction. For our distant daisy, light from the right crosses the middle line and reaches the camera on the left. The same trick swaps top and bottom. Look where the stem went!</p>
+  <p>Mila Zinkova photographed a pink flower upside down in raindrops after a shower. Here the white daisy and breeze are invented. We calculate the view through a perfect sphere using Snell’s law, with refractive indices of 1 for air and 4/3 for water. Near and far place a flat garden 5 and 9 drop radii from the center. Both are beyond the focus.</p>
+  <p>The garden window stays at the same scale for comparison. The camera collects parallel rays. The diagram follows the sideways motion only. Glints and scenery beyond the garden are painted. Real drops can flatten against a leaf.</p>
+  <a href="https://epod.usra.edu/blog/2011/07/raindrop-refraction.html">Raindrop Refraction · Mila Zinkova and Jim Foster, USRA</a>
+  <a href="https://openstax.org/books/university-physics-volume-3/pages/1-3-refraction">Snell’s law · OpenStax University Physics</a>
+ </details>
+</dialog>
+<script src="lens-model.js"></script>
+<script src="lens.js"></script>
 <script src="drift-model.js"></script>
 <script src="drift.js"></script>
 <script src="seed-route.js"></script>

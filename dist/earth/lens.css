@@ -1,0 +1,35 @@
+#lensButton{background:#e5ffb2;color:#0b291d;min-height:44px;border-radius:25px;padding:0 15px}
+#lens{width:min(810px,96vw);padding:clamp(14px,2.5vw,25px);max-height:96dvh;overscroll-behavior:contain;overflow:auto;background:radial-gradient(ellipse at 15% 15%,#163f41,transparent 65%),#051c27}
+#lens .caption{margin:6px 42px 0 0;color:#dbffb3}
+#lens h2{font-size:clamp(29px,4.2vw,46px);margin:8px 30px 8px 0}
+#lens p{max-width:none;line-height:1.4;margin-bottom:10px}
+#lensPair{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:16px;overflow:hidden}
+#lensPair>div,#rayScene{position:relative;overflow:hidden}
+#lensPair>div{aspect-ratio:1/1;background:#132c21}
+#lens[open] #bead{background:url(dew.webp) 39% 48.5% /224% auto}
+#lens canvas{cursor:default;pointer-events:none;touch-action:pan-y}
+#lens #refraction{width:76%;height:76%;inset:8.5% 12%;border-radius:50%;box-shadow:0 0 0 1px #eeffdfba,0 0 9px #faffb8ab}
+#lensPair span{position:absolute;bottom:0;left:0;right:0;text-align:center;background:linear-gradient(transparent,#021619eb 60%);padding:7% 0 2%;font-size:clamp(13px,2vw,16px);font-weight:bold}
+#windRow,#dewModes{display:flex;align-items:center;gap:10px;margin:8px 0}
+#wind{flex:1;min-width:0;margin:0;height:44px;accent-color:#edffae;cursor:pointer;touch-action:pan-y}
+#lens button:not(.close){min-height:44px;border:1px solid #d8fff95e;border-radius:25px;padding:0 16px}
+#lens button[aria-pressed=true],#breeze{background:#deffb5;color:#08261e}
+#breeze{min-width:126px}
+#centerBloom{margin-left:auto}
+#lens #dewResult{margin:12px 0;color:#edffce;min-height:2.8em}
+#rayScene{background:#02131c;border-radius:15px;height:clamp(125px,18vw,156px)}
+#lens #rayNote{margin:9px 0 12px;color:#bfdfec}
+#lens summary{cursor:pointer;border-top:1px solid #c5fce24a;padding:13px 0;color:#deffb5}
+#lens :focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:540px){
+ #lensClose{right:7px;top:7px}
+ #lens .caption{font-size:11px;letter-spacing:.09em}
+ #lens button:not(.close){padding:0 10px;font-size:14px}
+ #windRow,#dewModes{gap:6px;font-size:14px}
+ #dewModes{flex-wrap:wrap}
+ #breeze{min-width:110px}
+ #lens #dewResult{min-height:4.2em}
+}
+@media(max-height:820px) and (min-width:630px){
+ #lensPair{max-width:min(100%,84dvh);margin:auto}
+}
