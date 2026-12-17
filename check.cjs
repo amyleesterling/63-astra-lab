@@ -669,3 +669,37 @@ console.log('Electric Forest passed · 194 axon points, single-branch selection,
  }
  console.log('Crooked compass passed · all 28 states, both error laws, every prediction and all 7,488 paired rows independently reproduced.')
 }
+
+{
+ const rain=require('./dist/senses/rain-model.js')
+ const gains=[1,.94,1.05,.91,1.02,.97,1.04,.92]
+ function expected(source,leg,size){
+  const gap=Math.abs(source-leg)
+  return Math.round(size*gains[leg]/gains[source]*Math.exp(-.72*Math.min(gap,8-gap)**2))
+ }
+ let cases=0
+ for(let r=0;r<8;r++){
+  const showers=rain.game(r,r%2?-1:1)
+  assert.equal(showers.length,3)
+  for(const [j,t] of showers.entries()){
+   for(let i=0;i<8;i++){
+    const b=expected(t.big,i,100),s=expected(t.small,i,[34,29,22][j])
+    assert.equal(t.both[i],b+s)
+    assert.equal(t.residual[i],s)
+    assert.equal(t.heavy[i],b)
+    assert.equal(rain.act('big',t,i),i===t.big?'subtract':'big')
+    assert.equal(rain.act('subtract',t,i),'subtract')
+    assert.equal(rain.act('small',t,i),i===t.small?'found':'small')
+    if(i!==t.big)assert(t.both[i]<t.both[t.big])
+    if(i!==t.small)assert(t.residual[i]<t.residual[t.small])
+   }
+   assert.equal(rain.act('subtract',t,'remove'),'small')
+   assert.equal(t.both.filter(x=>x>t.both[t.runner]).length,1)
+   assert.equal(t.runner===t.small,j===2)
+   cases++
+  }
+ }
+ assert(webHtml.includes('href="rain.html"'))
+ assert(read('dist/journal/index.html').includes('../senses/rain.html'))
+ console.log(cases+' two-drop puzzles verified across all orientations, including retries, subtraction and misleading second peaks.')
+}

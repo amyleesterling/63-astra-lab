@@ -1,0 +1,59 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:1rem/1.45 Body,system-ui,sans-serif}
+button,a{touch-action:manipulation;cursor:pointer}
+button{min-height:44px;font:inherit}
+:focus-visible{outline:3px solid #ffe5a1;outline-offset:3px}
+:root{--blue:#9eeef6;--muted:#bad4e2;--gold:#ffdf98;--line:#9ceaff40}
+body{color:#f5fbff;background:radial-gradient(ellipse at 19% 17%,#10445570,transparent 47%),radial-gradient(ellipse at 70% 20%,#25315c70,transparent 52%),#030c19}
+a{text-underline-offset:4px;color:var(--blue)}
+header,footer,.key,.actions,#compare{display:flex;align-items:center;justify-content:space-between;gap:.65rem}
+header,#play{width:min(93vw,1250px);margin:auto}
+header{min-height:68px;font-size:.95rem}
+header a{display:flex;align-items:center;gap:.55rem;text-decoration:none}
+#play{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(335px,1fr);grid-template-areas:"web intro" "web desk";gap:1rem clamp(1.5rem,5vw,5rem);align-items:center;min-height:calc(94svh - 68px);padding:1rem 0 3rem}
+.intro{grid-area:intro;align-self:end}
+h1,h2,h3{font:400 clamp(3.25rem,5.7vw,5rem)/1.05 Display,Georgia,serif;letter-spacing:-.045em;margin:0}
+h1 i{color:var(--blue)}
+.label{text-transform:uppercase;font-size:.78rem;font-weight:bold;color:var(--gold);letter-spacing:.14em;margin:0 0 .7rem}
+#task{font-size:clamp(1.05rem,1.6vw,1.24rem);margin:.9rem 0 .4rem;text-wrap:pretty}
+#stage{position:relative;grid-area:web;width:100%;aspect-ratio:1;isolation:isolate;border-radius:46% 46% 48% 48%;box-shadow:0 0 60px #5dc1e013}
+#silk{width:100%;height:100%;display:block;border-radius:inherit}
+button{border:1px solid var(--line);border-radius:33px;background:#061a30;font-weight:700;color:#defbff}
+button:hover{border-color:#f7e0a3}
+#choices button{position:absolute;transform:translate(-50%,-50%);width:clamp(44px,4.3vw,58px);height:clamp(44px,4.3vw,58px);background:#021326dd;border:1px solid #c3f3ff94;box-shadow:0 0 15px #052035;font-size:1.08rem}
+#choices .big{color:#082037;background:var(--gold);box-shadow:0 0 24px #ffce7485}
+#choices .small{color:#082037;background:var(--blue);box-shadow:0 0 24px #70eafa85}
+#choices .tried{border:2px dashed #ffb2d4}
+.desk{grid-area:desk;align-self:start;min-width:0}
+.key{color:var(--muted);font-size:.92rem;border-top:1px solid var(--line);padding-top:1rem}
+.key strong{color:#fff}
+#readings{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(4px,.7vw,10px);margin:.8rem 0}
+.meter{text-align:center;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;height:clamp(126px,21svh,178px);font-variant-numeric:tabular-nums;font-size:.86rem;background:linear-gradient(transparent,#8ecefd08);color:var(--muted)}
+.meter b{font-size:1rem;padding-top:.35rem;color:#fff}
+.meter i{width:84%;height:calc((100% - 45px) * var(--size));border-radius:7px 7px 0 0;background:linear-gradient(#c2fbff,#51c0ef 70%,#166895);box-shadow:0 -3px 15px #7cdfff26;transition:height .55s}
+[data-view=heavy] i{background:linear-gradient(#fff0bd,#eca452)}
+#compare{gap:.35rem;margin:.8rem 0 0}
+#compare button{flex:1;padding:.4rem .12rem;font-size:.91rem}
+#compare [aria-pressed=true]{background:var(--blue);color:#03172c}
+#feedback{color:#d2e4f4;min-height:3em;line-height:1.45;margin:1rem 0 .65rem;text-wrap:pretty}
+#action{flex:1;background:var(--gold);color:#102034;min-height:48px}
+#wave{padding:0 1rem}
+#notes{border-top:1px solid var(--line);width:min(92vw,710px);margin:auto;padding:3rem 0;font-size:1.08rem;line-height:1.65;color:#c6dcea}
+h2{font-size:clamp(2rem,5vw,3.45rem);color:#fff}
+h3{font-size:1.65rem;color:var(--gold);margin-top:2rem;letter-spacing:-.02em}
+footer{border-top:1px solid var(--line);margin-top:2rem;padding:1rem 0;flex-wrap:wrap;font-size:1rem}
+@media(max-width:810px){
+ header{min-height:50px;font-size:.88rem}
+ #play{max-width:550px;grid-template-columns:1fr;grid-template-areas:"intro" "web" "desk";gap:.55rem;padding:.4rem 0 2rem;min-height:auto}
+ #stage{width:min(100%,max(300px,44svh));max-width:100%;justify-self:center}
+ .label{font-size:.7rem;margin:0 0 .35rem}
+ h1{font-size:clamp(2.25rem,8vw,3.3rem)}
+ #task{font-size:1rem;margin:.35rem 0 0}
+ .key{font-size:.86rem;padding-top:.45rem}
+ #readings{margin:.4rem 0}
+ .meter{height:clamp(96px,14svh,128px);font-size:.8rem}
+ #feedback{margin:.55rem 0;font-size:.96rem}
+ #compare button{font-size:.85rem}
+}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
