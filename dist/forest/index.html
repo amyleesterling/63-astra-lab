@@ -45,7 +45,11 @@ body.wide #trace,body.wide #branchTour,body.wide .forest-label a span{display:no
 @media(max-height:480px){.forest-label{gap:.5rem}.forest-label a span,.forest-label #trace svg{display:none}.forest-label #trace{font-size:.88rem;padding:0 .6rem}footer{gap:0}.forest-label{flex-wrap:wrap}footer nav{max-width:58%}}
 </style>
 <link rel="stylesheet" href="lens.css">
-</head>
+<style>
+footer .title .forest-label .harp{color:#a1fff2;border-color:#8effe688;font-size:.91rem}
+body.wide .harp{display:none}
+@media(max-width:600px){.forest-label .harp{grid-column:1/-1}}
+</style></head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas><canvas id="grove" aria-label="A three-dimensional forest of mouse neurons. Drag to look, tap a dendrite to send a pulse inward or select Branch ride to follow that path."></canvas>
 <div class="vignette"></div>
@@ -60,6 +64,7 @@ body.wide #trace,body.wide #branchTour,body.wide .forest-label a span{display:no
 <button id="branchTour" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V10M12 15L5 9M12 12L19 5M5 9V3M19 5V1"/></svg>Branch tour</button>
 <a class="back vr" href="xr.html">Web VR</a>
 <button id="measure" aria-haspopup="dialog">Measure</button>
+<a class="back harp" href="harp.html">♫ Branch harp</a>
 <div class="source"><strong>Pyramidal neurons</strong><a href="https://celltypes.brain-map.org/" rel="noopener" target="_blank">Allen Cell Types<span> Database</span></a></div></div></div>
 <nav>
 <button id="tour" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M7 5V19 M16 5V19" stroke-width="3.5"/></svg><span>Pause</span></button>

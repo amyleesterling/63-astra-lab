@@ -723,3 +723,38 @@ for(const dyes of [null,[],[1],[1,'3'],[0,6],[1,2,3]])assert(!glassTest.glassVal
 assert.equal(glassFacts.size,60)
 assert.equal(glassHouses.size,60)
 console.log('Glasshouse Hill passed · 660 spreads, 60 memories and 60 landmarks.')
+{
+ const {Harp,cells}=vm.runInNewContext(read('dist/forest/cells.js')+'\n'+read('dist/forest/harp-model.js')+'\n({Harp,cells})')
+ const expected=[[38,40,47,52,57,59,69,74],[38,40,50,52,57,59,64,76],[40,42,52,54,57,59,62,66]]
+ let tests=0
+ for(const [s,points] of cells.entries()){
+  const keys=Harp.keys(points)
+  assert.deepEqual(Array.from(keys,k=>k.midi),expected[s])
+  const ends=points.map((v,i)=>i).filter(i=>points[i][6]>=3&&!points.some(p=>p[4]===i))
+  for(const k of keys){
+   assert.equal(ends[k.tip-1],k.id)
+   assert.equal(k.path[0],k.id);assert.equal(k.path.at(-1),0)
+   let d=0
+   for(let i=1;i<k.path.length;i++){
+    const a=points[k.path[i-1]],b=k.path[i]
+    assert.equal(a[4],b);assert(a[6]>=3);assert(a[5]>=points[b][5]);d+=a[5]-points[b][5]
+   }
+   assert.equal(k.length,d/10);assert(Math.abs(k.hz-220*2**((k.midi-57)/12))<1e-6)
+  }
+  for(const bpm of [56,100,156])for(let mask=0;mask<256;mask++){
+   const score=Harp.motif.map((v,i)=>mask&(1<<i)?null:v)
+   const file=Buffer.from(Harp.song(keys,score,bpm))
+   assert.equal(file.toString('ascii',0,4),'MThd');assert.equal(file.readUInt16BE(12),96)
+   assert.equal(file.toString('ascii',14,18),'MTrk');assert.equal(file.readUInt32BE(18),file.length-22)
+   assert.equal(file.readUIntBE(26,3),Math.round(6e7/bpm))
+   let i=32,time=0
+   function advance(){let delta=0,b;do{b=file[i++];delta=delta*128+(b&127)}while(b&128);time+=delta}
+   for(const [j,v] of score.entries())if(v!==null){
+    advance();assert.equal(time,j*96);assert.equal(file[i++],144);assert.equal(file[i++],expected[s][v]);assert(file[i++]>0)
+    advance();assert.equal(time,j*96+76);assert.equal(file[i++],128);assert.equal(file[i++],expected[s][v]);assert.equal(file[i++],0)
+   }
+   advance();assert.equal(time,768);assert.equal(file.subarray(i).toString('hex'),'ff2f00');tests++
+  }
+ }
+ console.log('Dendrite Harp passed · 24 tip-to-soma routes and '+tests+' MIDI files with every rest pattern.')
+}

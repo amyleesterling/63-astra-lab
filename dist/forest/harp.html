@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Dendrite Harp · Electric Forest</title>
+<meta name="theme-color" content="#040b1d">
+<link rel="icon" href="../star.svg"><link rel="stylesheet" href="../lab.css"><link rel="stylesheet" href="harp.css">
+</head>
+<body>
+<header><a href="./">‹ Electric Forest</a><button id="mute" aria-pressed="false">Mute</button></header>
+<main>
+<section class="glass" aria-label="Playable neuron">
+ <canvas id="tree" aria-hidden="true"></canvas>
+ <div id="tips"></div>
+ <p id="readout" role="status"></p>
+</section>
+<section class="studio">
+ <div class="intro"><span class="cap">Mouse visual cortex · Pyramidal neurons</span>
+ <h1>The <em>Dendrite</em> Harp</h1>
+ <p>Play the loop. Tap a numbered key or a glowing tip to write a note, then switch cells to hear the same pattern on a different tree.</p></div>
+ <label class="cell">Allen specimen <select id="specimen">
+ <option value="0">485574832 · Layer 5</option><option value="1">486111903 · Layer 5</option><option value="2">479704527 · Layer 4</option>
+ </select></label>
+ <div class="row"><h2 id="title">Firefly Round</h2><button id="play">▶ Play loop</button></div>
+ <div id="beats" role="group" aria-label="Select a beat to edit"></div>
+ <div class="row edit"><span id="cursor"></span><button id="rest">Rest</button><button id="clear">Clear</button><button id="reset">Restore tune</button></div>
+ <label class="tempo">Tempo <input id="speed" type="range" min="56" max="156" value="100" step="2"><output id="bpm" for="speed">100 bpm</output></label>
+ <div class="row export"><a id="download" download="firefly.mid">Save MIDI ↓</a><span id="audio" role="status">Use keys 1–8 or tap the tree.</span></div>
+ <details><summary>How does a branch become a note?</summary>
+ <p>Imagine eight harp strings stretched along a cell. Pluck the longest one, then the shortest. The light follows each twist back to the cell body, called the soma. Which one sounds higher?</p>
+ <p>We picked eight dendrite tips by sorting all the tips from longest to shortest along their paths. We used the same eight positions in each list, from the first to the last. Tip numbers in the readout match those in <a href="./#detour">The Detour</a>. A micrometer (µm) is one thousandth of a millimeter.</p>
+ <p>I started at D2 for 760 µm. Each time the length halves, climb three steps in D major pentatonic (D, E, F♯, A, B). Between steps I round to the nearest note. The pitches, light and timing are invented. These cells were traced in three dimensions. We have no recordings of them making music.</p>
+ <p>Pick a beat to replace it. The outline moves to the next spot when you play a tip or add a rest. The moving dot keeps time. When the page has focus, Space starts or stops the loop. MIDI saves one pass with the current notes and tempo. Other players may give it a different voice.</p>
+ </details>
+ <footer>Allen Institute for Brain Science · <a href="https://celltypes.brain-map.org/">Allen Cell Types Database</a> · Simplified tracings · <a href="https://alleninstitute.org/legal/terms-of-use">Noncommercial use</a> · <a id="source" href="https://api.brain-map.org/api/v2/well_known_file_download/496001063">Original SWC</a></footer>
+</section>
+</main>
+<script src="cells.js"></script><script src="harp-model.js"></script><script src="harp.js"></script>
+</body></html>
