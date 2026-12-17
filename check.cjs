@@ -703,3 +703,23 @@ console.log('Electric Forest passed · 194 axon points, single-branch selection,
  assert(read('dist/journal/index.html').includes('../senses/rain.html'))
  console.log(cases+' two-drop puzzles verified across all orientations, including retries, subtraction and misleading second peaks.')
 }
+const glassTest=vm.runInNewContext(['art','glass'].map(name=>read('dist/garden/'+name+'.js')).join('\n')+'\n({glassValid,glassArt,glassFact,glassLandmark})')
+const glassFacts=new Set(),glassHouses=new Set()
+for(let i=0;i<6;i++)for(let j=0;j<6;j++)for(const pick of [0,1]){
+ const m={p:10,dyes:[i,j],pick}
+ assert.equal(glassTest.glassValid(m),i!==j)
+ if(i===j)continue
+ glassFacts.add(glassTest.glassFact(m))
+ glassHouses.add(glassTest.glassLandmark(m))
+ for(let p=0;p<=10;p++){
+  const page={p,dyes:m.dyes.slice(0,Math.max(0,p-5)),pick:p<=7?null:pick}
+  assert(glassTest.glassValid(page))
+  const art=glassTest.glassArt(page,p!==6&&p!==8)
+  assert(art.endsWith('</svg>')&&!/undefined|NaN/.test(art))
+ }
+ assert.notEqual(glassTest.glassArt(m,false),glassTest.glassArt(m,true))
+}
+for(const dyes of [null,[],[1],[1,'3'],[0,6],[1,2,3]])assert(!glassTest.glassValid({p:10,pick:1,dyes}))
+assert.equal(glassFacts.size,60)
+assert.equal(glassHouses.size,60)
+console.log('Glasshouse Hill passed · 660 spreads, 60 memories and 60 landmarks.')

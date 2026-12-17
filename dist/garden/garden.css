@@ -52,3 +52,15 @@ form{display:grid;gap:18px;max-width:400px;margin:auto}input{padding:16px;border
  .harbor .words:has(.dingKeys) p{font-size:1.04rem}
  .harbor:has(.dingKeys) .scene svg{height:min(25dvh,240px)}
 }
+#glass{z-index:1}#glass .tag{pointer-events:auto;background:#e4faff;bottom:90%}
+.glass .scene,#glassBook svg{background:radial-gradient(ellipse at 50% 65%,#486da0,#242458 62%,#0f163a)}
+.glass .words{gap:13px}
+.inks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.inks button,.doorPlay button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:17px;border:1px solid #a4bddb;background:#f6fbff;color:var(--ink);padding:6px;font-size:1rem}
+.inks i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1px #21305235}
+.inks button:hover:enabled,.doorPlay button:hover{background:#ddf3ff}
+.doorPlay{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.96rem}
+.doorPlay button{padding:8px 15px}
+@media(prefers-reduced-motion:no-preference){.glass .scene svg{animation:petals .4s ease-out}
+@keyframes petals{from{opacity:.62;transform:scale(.95)}to{opacity:1;transform:scale(1)}}}
+@media(max-width:650px){.glass .words{padding:14px;gap:10px}.glass .scene svg{height:min(30dvh,280px)}.glass:has(.inks) .scene svg{height:min(24dvh,220px)}.glass .words p{font-size:1.06rem}.inks button{font-size:.91rem}.glass .actions .pill{font-size:.91rem;padding:10px}.glass .words h2{padding:0}}
