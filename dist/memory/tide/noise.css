@@ -1,0 +1,23 @@
+.benchTide{grid-template-columns:1fr 1.13fr;align-items:start}
+.modes{margin-top:.65rem}
+.modes button{flex:1;padding:.5rem .25rem;font-size:.95rem}
+#amount,#rule{color:var(--gold)}
+#rule{margin-bottom:.65rem}
+#error{height:36px}
+#lens,#curve{width:100%;display:block;overflow:visible}
+#lens{max-width:480px;margin:auto}
+#curve{cursor:crosshair}
+.picker{justify-content:center;gap:.65rem}
+.picker button,.picker select{border:1px solid #aeecff80;border-radius:30px;height:44px;background:#08182c}
+.picker select{font:inherit;color:var(--gold);padding:0 .6rem;margin-left:.3rem;cursor:pointer}
+.picker button{font-size:1.7rem;width:44px}
+#story p,#numbers p{margin:.6rem 0 0}
+#story strong,#tests strong{color:var(--gold)}
+#numbers{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:.6rem}
+#numbers div{border-top:3px solid #89ffee;padding-top:.5rem;color:#89ffee}
+#numbers div+div{border-top:dashed #ffe2a3;color:#ffe2a3}
+#numbers b{display:block;font:clamp(1.8rem,4vw,2.55rem) Display,serif}
+#numbers p{grid-column:1/-1}
+code{overflow-wrap:anywhere}
+footer{padding-bottom:3rem}
+@media(max-width:800px){.benchTide{grid-template-columns:1fr}.game,.plot{padding:1rem}.picker{gap:.3rem}.modes button{font-size:.88rem}.lead{margin-bottom:.9rem}.jump{min-height:32px}header{gap:.7rem}header a:last-child{text-align:right}}

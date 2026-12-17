@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The crooked compass · Lumi’s Laboratory</title>
+<link rel="icon" href="../../star.svg">
+<link rel="stylesheet" href="../../lab.css">
+<link rel="stylesheet" href="../experiment.css">
+<link rel="stylesheet" href="tide.css">
+<link rel="stylesheet" href="noise.css">
+<script defer src="tide.js"></script><script defer src="noise.js"></script><script defer src="compass.js"></script>
+</head>
+<body>
+<header><a href="../"><img width="34" src="../../star.svg" alt="">Shape of a Memory</a><a href="../../tomorrow/#build">The First Tomorrow ↗</a></header>
+<main>
+<p class="label">Experiment 03 &nbsp; / &nbsp; The crooked compass</p>
+<h1>Can a bigger error <em>help?</em></h1>
+<p class="lead">Pip needs to know where lunch fell two turns ago. A little paddle remembers, but its dial slips. First it slips exactly four ticks either way. Try <button class="jump" id="eight">eight ticks</button>. Then let it slip by <button class="jump" id="vary">any amount up to eight</button>.</p>
+<div class="benchTide">
+<section class="game" aria-label="Inspect the signed paddle">
+<div class="row"><label for="error">Biggest slip</label><output id="amount" for="error">4 ticks</output></div>
+<input id="error" type="range" min="0" max="12" value="4">
+<div class="modes" aria-label="Dial error" role="group"><button id="exact" aria-pressed="true">Exact size</button><button id="spread" aria-pressed="false">Up to this size</button></div>
+<svg id="lens" viewBox="0 0 360 225" role="img" aria-label="Possible histories of one reading"></svg>
+<div class="row picker"><button id="prev" aria-label="Previous reading">‹</button><label>Dial reads <select id="reading"></select></label><button id="next" aria-label="Next reading">›</button></div>
+<div role="status" id="story"></div>
+</section>
+<section class="plot" aria-label="Prediction results">
+<div class="row"><strong>Where will lunch fall next?</strong><span class="small">96 oceans × 512 guesses</span></div>
+<div id="oceans" class="modes" role="group" aria-label="Ocean rule">
+<button aria-pressed="true">Return</button><button aria-pressed="false">Switch</button><button aria-pressed="false">Random</button>
+</div>
+<p class="small" id="rule"></p>
+<svg id="curve" viewBox="0 0 360 205" role="img" aria-label="Accuracy at each slip size"></svg>
+<div id="numbers" aria-live="polite"></div>
+<p class="small">The solid line follows a paddle that keeps the direction and size of each splash. Its dashed twin keeps only size. Both get the same dial errors. The pale line shows the signed paddle under the other error rule.</p>
+<button class="download" id="reset">Reset to the four-tick puzzle</button>
+</section>
+</div>
+<section class="notes">
+<h2>Two pasts, one number</h2>
+<p>Imagine a splash on the left, then one on the right. The paddle might land at +12. Two rights might give +20. A dial that adds four to the first or takes four from the second shows <strong>+16 either way</strong>. No reader can always tell those pasts apart.</p>
+<p>Now add eight to +12. The dial shows +20. If it slipped the other way, the paddle would have to be at +28. It can’t get there! At exactly eight, every possible reading has one explanation. Allow smaller slips too and the puzzle comes back.</p>
+<p>Try <strong>Random</strong>. Even if you recover the past perfectly, you still need a world in which the past tells you something about tomorrow.</p>
+<details><summary>How does a splash leave a trace?</summary>
+<p>In <a href="./">the fading paddle experiment</a> each meal pushes a paddle by 15 or 17 ticks with equal probability. A quarter of the old motion survives. We round to the nearest integer, ties away from zero. The signed paddle x takes left as −1 and right as +1. The symmetric paddle y always adds the size. Reversing all sides reverses x and leaves y unchanged.</p>
+<div class="math">x′ = round(x / 4) + side × size<br>y′ = round(y / 4) + size</div>
+<p>Start both at zero. Even at 23, a quarter rounds to six and the next push adds at most 17. The latest push always sets the sign. The previous push contributes at least two ticks after fading. Subtract 16 in the latest direction and the remaining sign reveals the older side, since the newest size differs from 16 by just one.</p>
+<p>We build a list of all possible signed states by applying every push until the list stops changing. For each dial reading we gather all states that can produce it. Each distinct state gets one vote for the older side. Return follows the majority, Switch reverses it, and Random uses the Return rule. Ties always predict right. This simple vote ignores how often each state occurs.</p>
+<p>Both paddles have one signed 10-bit register, one update per meal, equal absolute pushes and the same fixed lookup table. The table knows the error rule and the ocean rule. It never sees the true error or a future meal. Changing the dial setting also changes this table. Noisy readings never feed back into storage. This tests reading a memory, leaving damage to storage an open question.</p>
+</details>
+<details><summary>Does the result survive a fair comparison?</summary>
+<p>Exact size means either −a or +a with equal probability. Up to this size gives every integer from −a to +a equal probability. At zero both are silent. We match maximum slip across rules. The variable slip usually has a smaller average size. These are different error distributions, so this result gives no general reason to add noise.</p>
+<p>Each ocean begins with two independent fair meals. Subsequent meals copy the side two turns back with probability 0.9, 0.1 or 0.5. After 128 warmup meals we predict before every update. For each of 512 predictions we average over every allowed error exactly. The possible errors are alternatives for one meal. They do not count as independent trials.</p>
+<p>The same 96 Mulberry32 seeds (1–96) run across settings. Margins are 1.96 sample standard errors across oceans, taking paired differences first. These approximate 95% intervals describe simulation variation for individual comparisons. They do not jointly cover the sweep.</p>
+<p><strong>What would break the idea?</strong> One ambiguous reading at exactly eight would disprove perfect decoding. Our exploratory accuracy check requires the lower bounds for both gains below to exceed 10 percentage points in both patterned oceans. In Random the entire signed advantage interval at exactly eight must stay within ±3 points.</p>
+<div id="tests"></div>
+<p>These are invented paddles and meals. We match input magnitudes, with no claim about energy in joules. Neither accurate guesses nor lasting traces demonstrate sentience or a law of spacetime.</p>
+</details>
+<details><summary>Inspect all settings and reproduce the data</summary>
+<p>Save <a href="noise.js">noise.js</a> and <a href="tide.js">tide.js</a> together. Run <code>node noise.js &gt; noise.csv</code>. Divide correct cases by total cases for each seed. The table follows the selected ocean and error rule.</p>
+<button class="download" id="export">Download 7,488 paired rows · CSV</button>
+<div class="tableBox" tabindex="0" role="region" aria-label="Accuracy and paired differences"><table><caption id="caption"></caption><thead><tr><th>Slip</th><th>Signed %</th><th>Symmetric %</th><th>Gap ± margin (points)</th></tr></thead><tbody id="rows"></tbody></table></div>
+</details>
+<p class="small">The question draws on <a href="https://www.nature.com/articles/ncomms1476">Appeltant and colleagues’ single dynamical node</a> and <a href="https://doi.org/10.1103/PhysRevLett.109.120604">Still and colleagues’ work on prediction and dissipation</a>. The dial is our own model.</p>
+</section>
+</main>
+<footer><a href="./">← Experiment 02</a><a href="../../tomorrow/#atlas">A million oceans ↗</a></footer>
+</body></html>

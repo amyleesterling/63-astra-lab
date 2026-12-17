@@ -615,3 +615,57 @@ console.log('Electric Forest passed · 194 axon points, single-branch selection,
  }
  console.log(count+' Moon positions checked against orbital mechanics, with three endings and tangent comparisons.')
 }
+
+{
+ const N=require('./dist/memory/tide/noise.js'),T=require('./dist/memory/tide/tide.js')
+ const round=x=>Math.sign(x)*Math.round(Math.abs(x)/4)
+ // Independently enumerate the past labels by retaining the last two pushes.
+ let states=new Map([[0,[0,0]]])
+ for(let i=0;i<16;i++){
+  const next=new Map()
+  for(const [x,[last]] of states)for(const j of [-17,-15,15,17]){
+   const key=round(x)+j, pair=[Math.sign(j),last]
+   if(next.has(key))assert.deepEqual(next.get(key),pair)
+   next.set(key,pair)
+  }
+  states=next
+ }
+ assert.equal(states.size,28)
+ assert.deepEqual([...states.keys()].sort((a,b)=>a-b),N.states)
+ const csv=N.csv().trim().split('\n').slice(1)
+ assert.equal(csv.length,7488)
+ let row=0
+ for(const p of [.9,.1,.5]){
+  const worlds=Array.from({length:96},(_,i)=>T.ocean(p,i+1))
+  for(let a=0;a<=12;a++)for(const variable of [false,true]){
+   const errors=[],pred=new Map(),r=N.reader(a,variable)
+   for(let e=-a;e<=a;e++)if(variable||Math.abs(e)===a)errors.push(e)
+   for(let v=-35;v<=35;v++){
+    const xs=[...states.keys()].filter(x=>errors.includes(v-x))
+    if(!xs.length)continue
+    const votes=xs.map(x=>states.get(x)[1])
+    const b=r.bins.find(b=>b.value===v)
+    assert.deepEqual(b.xs,xs.sort((i,j)=>i-j))
+    assert.equal(b.mixed,new Set(votes).size===2)
+    if(a===8&&!variable)assert.equal(xs.length,1)
+    const total=votes.reduce((s,x)=>s+x,0)
+    pred.set(v,((p===.1?-total:total)<0)?-1:1)
+   }
+   assert.equal(pred.size,r.bins.length)
+   for(const [index,w] of worlds.entries()){
+    let x=0,y=0,h=0,c=0,d=0
+    for(let i=0;i<640;i++){
+     if(i>=128)for(const e of errors){
+      h+=+(pred.get(x+e)===w.side[i])
+      c+=+(pred.get(y+e)===w.side[i])
+     }
+     x=round(x)+w.side[i]*w.kick[i]
+     y=round(y)+w.kick[i]
+     d+=w.kick[i]
+    }
+    assert.equal(csv[row++],[p,index+1,.25,128,512,d,variable?'uniform':'edges',a,errors.length,h,c,512*errors.length].join(','))
+   }
+  }
+ }
+ console.log('Crooked compass passed · all 28 states, both error laws, every prediction and all 7,488 paired rows independently reproduced.')
+}
