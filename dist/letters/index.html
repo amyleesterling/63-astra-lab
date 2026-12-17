@@ -5,6 +5,8 @@
 <meta name="theme-color" content="#101431">
 <link rel="stylesheet" href="../lab.css"><link rel="stylesheet" href="letters.css">
 <script src="books.js" defer></script><script src="art.js" defer></script><script src="carbon-model.js" defer></script><link rel="stylesheet" href="trail.css"><script src="trail-model.js" defer></script><script src="trail.js" defer></script><link rel="stylesheet" href="picnic.css"><script src="picnic-model.js" defer></script><script src="picnic.js" defer></script>
+<link rel="stylesheet" href="post.css">
+<script src="post-model.js" defer></script><script src="post.js" defer></script>
 <script src="read.js" defer></script>
 <link rel="icon" href="../star.svg"></head>
 <body>
@@ -39,7 +41,7 @@
   <div class="counter"><span id="count"></span><div id="marks"></div></div>
   <button id="next" class="primary">Next</button>
  </div>
- <div id="options"><button id="picButton" aria-haspopup="dialog" hidden>Catch the pie</button><button id="trailButton" hidden aria-haspopup="dialog">Find Pip’s tracks</button><button id="carbonButton" hidden aria-haspopup="dialog">Follow Dot</button><button id="narrate" hidden>Read aloud</button><button id="motion">Pause motion</button></div>
+ <div id="options"><button id="postButton" aria-haspopup="dialog" hidden>Send a wave</button><button id="picButton" aria-haspopup="dialog" hidden>Catch the pie</button><button id="trailButton" hidden aria-haspopup="dialog">Find Pip’s tracks</button><button id="carbonButton" hidden aria-haspopup="dialog">Follow Dot</button><button id="narrate" hidden>Read aloud</button><button id="motion">Pause motion</button></div>
 </main>
 <dialog id="facts" aria-labelledby="factsTitle">
 <button class="close" autofocus>Close</button><h2 id="factsTitle">Behind the letter</h2>
@@ -151,6 +153,31 @@
  <p>Only in our story! A pie left still would fall toward Earth too. The real Moon takes about 27 days to go around Earth once against the stars. It keeps moving sideways while gravity bends its path.</p>
  <p>Our model holds Earth still. Double the distance from its center and the pull drops to a quarter. We made the worlds big and close, skipped the Sun and sped up time. The dotted paths compare equal moments with and without Earth’s pull. In real life we can’t switch it off.</p>
  <a href="https://science.nasa.gov/learn/basics-of-space-flight/chapter3-3/" target="_blank" rel="noopener noreferrer">NASA · Gravity and motion</a> · <a href="https://science.nasa.gov/moon/facts/" target="_blank" rel="noopener noreferrer">Moon facts</a>
+ </details>
+</dialog>
+<dialog id="wavePost" aria-labelledby="postTitle">
+ <div class="postTop"><span>Captain Duck’s sea post</span><button id="postClose">Close</button></div>
+ <h2 id="postTitle">Can a wave deliver a letter?</h2>
+ <p class="postAsk">“Dear Frog, did that raindrop ever come back?”<br>Get the red seal to Frog’s striped post. Keep an eye on the gold crest.</p>
+ <div class="postGrid">
+  <div>
+   <svg id="postSea" viewBox="0 0 620 412" role="img" aria-label="A letter floating by Captain Duck. A gold patch marks one wave peak. The frog waits across the water."></svg>
+   <div class="postRow"><button id="postPlay">Send</button><input type="range" id="postTime" aria-label="Scrub the voyage" min="0" max="1000" value="0"><button id="postEnd">See end</button></div>
+  </div>
+  <div>
+   <div class="postRow" id="postModes" role="group" aria-label="Choose how the sea moves"><button data-mode="wave" aria-pressed="true">Wave</button><button data-mode="current" aria-pressed="false">Current</button><button data-mode="both" aria-pressed="false">Both</button></div>
+   <p id="postStatus" role="status"></p>
+   <div id="postPaper"><div id="postLetter"></div><button id="postReply" hidden>Open Frog’s reply</button></div>
+   <p id="postCount"></p>
+  </div>
+ </div>
+ <details><summary>Try it with a ribbon · How the sea works</summary>
+  <p>Lay a long ribbon on the floor. Put a little tape flag halfway along it. Flick one end sideways. Can a bend race past the flag while the flag stays near its spot? That’s one way to picture a traveling wave.</p>
+  <p>Ocean waves carry energy. A current carries water along. Real waves can also move water forward a little, and breaking waves can sweep things along.</p>
+  <p>Our make-believe post office sits over an ideal deep ocean. The tiny lights mark bits of water. In this particular wave model they circle back exactly once per trip. Deeper lights make smaller circles. The letter follows one surface point with no wind or slipping. The gold trim follows one crest.</p>
+  <p>We chose a current that carries water one wavelength in the same time. With both switched on, the marked crest gets to Frog halfway through. We ignore shores and the effects of the posts. The real ocean has many speeds and directions.</p>
+  <a href="https://oceanservice.noaa.gov/facts/wavesinocean.html" target="_blank" rel="noopener">NOAA · Why does the ocean have waves?</a>
+  <a href="https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/role-of-lagrangian-drift-in-the-geometry-kinematics-and-dynamics-of-surface-waves/012670E4F7C9AE4DF12F3FCB4DC8FFFD" target="_blank" rel="noopener">Journal of Fluid Mechanics · Gerstner’s wave, equation 3.1</a>
  </details>
 </dialog>
 </body></html>

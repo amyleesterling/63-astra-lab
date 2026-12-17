@@ -792,3 +792,26 @@ console.log('Glasshouse Hill passed · 660 spreads, 60 memories and 60 landmarks
  assert(earthHtml.includes('id="lensButton"')&&earthJs.includes("$('lensButton').hidden=i!==3"))
  console.log('Dew lens passed · 394 vector ray comparisons, 201 daisy positions and both image axes.')
 }
+{
+ const {frame,start,port,length,level}=require('./dist/letters/post-model.js')
+ const close=(a,b)=>assert(Math.abs(a-b)<1e-8)
+ for(let i=0;i<=1000;i++){
+  const t=i/1000,w=frame('wave',t),c=frame('current',t),mix=frame('both',t)
+  close(c.letter.x,start+t*length);close(c.letter.y,level)
+  close(w.crest,c.letter.x);assert.equal(c.crest,null)
+  close(w.point(w.crest).y,level-44)
+  close(mix.point(w.crest).x,mix.crest)
+  assert.equal(mix.passed,i>=500);assert.equal(w.passed,i===1000)
+  assert.equal(mix.received,i===1000);assert.equal(c.received,i===1000)
+  assert.equal(w.received,false)
+  for(const depth of [0,40,82,124,166]){
+   const p=w.point(start,depth),q=mix.point(start,depth)
+   close(Math.hypot(p.x-start,p.y-level-depth),44*Math.exp(-2*Math.PI*depth/length))
+   close(q.x,p.x+t*length);close(q.y,p.y)
+  }
+ }
+ close(frame('wave',1).letter.x,start);close(frame('both',1).letter.x,port)
+ assert(read('dist/letters/read.js').includes("location.hash==='#wave'"))
+ assert(read('dist/journal/index.html').includes('../letters/#wave'))
+ console.log('Sea post verified · 3,003 frames, five depths, crest and letter arrivals.')
+}

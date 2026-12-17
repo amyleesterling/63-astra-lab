@@ -1,0 +1,35 @@
+#postButton{color:var(--gold);font-weight:bold;text-decoration:underline;text-underline-offset:4px}
+#wavePost{width:min(96vw,990px);max-height:95dvh;padding:clamp(14px,2.6vw,30px);color:var(--cream);background:linear-gradient(145deg,#183955,#111638 75%);border:1px solid #9ed9ef70;box-shadow:0 24px 100px #060722;border-radius:24px;overflow:auto;overscroll-behavior:contain}
+#wavePost::backdrop{background:#090b21cf;backdrop-filter:blur(8px)}
+.postTop,.postRow{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.postTop span{color:#94ece6;letter-spacing:.14em;font-size:.79rem;font-weight:bold;text-transform:uppercase}
+#wavePost h2{font:400 clamp(1.86rem,4.4vw,3.1rem)/1.08 Display,Georgia,serif;margin:0;color:var(--gold);letter-spacing:-.04em}
+.postAsk{font-size:1.1rem;margin:.65rem 0 1rem;text-wrap:pretty}
+.postGrid{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(307px,1fr);gap:24px;align-items:start}
+#postSea{display:block;width:100%;border-radius:18px;background:#15506c;border:1px solid #d9e8ff55;margin-bottom:10px}
+#wavePost button{border:1px solid #bce4f960;border-radius:28px;padding:6px 13px;font-weight:bold;font-size:.97rem}
+#wavePost button:hover{border-color:white}
+#wavePost #postClose{border:none}
+#postTime{accent-color:#ffdb87;min-width:0;flex:1;height:44px;margin:0;cursor:pointer}
+#wavePost :focus-visible{outline:3px solid #68e4ff;outline-offset:2px}
+#postModes button{flex:1}
+#wavePost button[aria-pressed=true]{background:#ffdf9f;color:#111638}
+#wavePost #postPlay{background:#a8f8e8;color:#101636;min-width:5.4rem}
+#postStatus{margin:.84rem 0;min-height:3em}
+#postPaper{background:linear-gradient(110deg,#fff2cf,#fff9ec);color:#242044;box-shadow:0 6px 22px #0208215c;border-radius:4px;padding:16px 18px;font:1.15rem/1.38 Display,Georgia,serif;white-space:pre-line;border-left:5px solid #f7bc65}
+#wavePost #postReply{background:#193857;color:white;margin:12px 0 0}
+#postCount{font-size:.94rem;color:#9fe9e9;margin:.75rem 0 0}
+#wavePost details{margin-top:14px;border-top:1px solid #add9f238;color:#d0def4}
+#wavePost summary{cursor:pointer;padding:14px 0;color:#bdf3f2;font-weight:bold}
+#wavePost details p{max-width:68ch;margin:0 0 .8rem}
+#wavePost details a{display:block;padding:8px 0;text-underline-offset:3px;color:var(--gold)}
+@media(max-width:770px){
+ #wavePost{width:min(96vw,560px);padding:10px 14px 15px}
+ .postGrid{grid-template-columns:minmax(0,1fr);gap:9px}
+ #postSea{max-width:58svh;margin:0 auto 6px}
+ .postAsk{font-size:1rem;margin:8px 0 12px}
+ #wavePost button{padding:5px 9px;font-size:.9rem}
+ #postStatus{margin:.56rem 0;min-height:0}
+ #postPaper{padding:12px;font-size:1.06rem}
+ .postTop span{font-size:.7rem}
+}
