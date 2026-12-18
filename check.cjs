@@ -875,3 +875,22 @@ console.log('Glasshouse Hill passed · 660 spreads, 60 memories and 60 landmarks
  }
  console.log('Knifefish · 441 field samples checked against potential, half-height widths and distance law verified.')
 }
+{
+ const sea=vm.runInNewContext(['art','socks'].map(name=>read('dist/garden/'+name+'.js')).join('\n')+'\n({sockValid,sockWords,sockArt,sockPort,sockFact})')
+ const memories=new Set(),ports=new Set()
+ for(let i=0;i<27;i++)for(const pick of [0,1]){
+  const code=[i%3,Math.floor(i/3)%3,Math.floor(i/9)]
+  for(let p=0;p<=11;p++){
+   const m={p,code:p<5?[]:code,pick:p<7?null:pick}
+   assert(sea.sockValid(m))
+   assert(sea.sockWords(m).length>20)
+   const art=sea.sockArt(m)
+   assert(art.endsWith('</svg>')&&!/undefined|NaN|null/.test(art))
+   if(p===11){memories.add(sea.sockFact(m));ports.add(sea.sockPort(m))}
+  }
+ }
+ for(const code of [null,[],[1,2],[1,2,3],[1,1,'2']])assert(!sea.sockValid({p:11,code,pick:1}))
+ assert.equal(memories.size,54);assert.equal(ports.size,54)
+ assert(gardenJs.includes("location.hash==='#socks'")&&gardenJs.includes('place=[f.places?.socks'))
+ console.log('Sock Sea passed · 648 spreads, 54 distinct harbors and 54 Fig memories.')
+}

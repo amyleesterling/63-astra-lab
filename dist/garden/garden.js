@@ -40,6 +40,8 @@ function render(highlight=false){
  $('paths').hidden=endMeadow()===0;$('prev').disabled=meadow===0;$('next').disabled=meadow===endMeadow();$('meadow').textContent='Meadow '+(meadow+1)+' of '+(endMeadow()+1);
  let image=gardenSky(meadow);
  image+=hit('cottage',1200,383,288,294,svg(cottage()),'Open the book cottage','Book cottage');
+ const sea=sockValid(data.places.socks)?data.places.socks:{code:[],pick:null};
+ image+=hit('sockPort',131,332,197,142,svg(sockPort(sea),'0 -30 420 260'),'Visit the Sea of Misplaced Socks',sea.pick===null?'Sock Sea':sea.pick?'Button ferry':'Twin beacons');
  const rain=data.places?.raincloud;
  image+=hit('raincloud',1070,207,336,206,svg(cloudLandmark(rain?.pick)),'Visit the library inside the raincloud',rain?'Cloud library · changed':'Cloud library');
  const glass=glassValid(data.places.glass)?data.places.glass:{pick:null,dyes:[]};
@@ -62,6 +64,7 @@ function render(highlight=false){
  });
  if(!N)image+=hit('seed',813,624,126,126,svg(oval(60,100,44,11,'#20735146')+leaf(61,89,.94,-42)+leaf(61,88,1.15,51)+path('M24 66H98L89 104Q60 117 33 104Z',grad('roof'))+line('M23 69H98','#ffac88',13)+sparkle(61,89,.7)+sparkle(34,21,.64),'0 0 120 120'),'Plant a story');
  $('land').innerHTML=image;
+ $('sockPort').onclick=()=>openSocks();
  $('glass').onclick=()=>openGlass();$('pier').onclick=()=>openHarbor();$('fig').onclick=talk;$('cottage').onclick=books;$('raincloud').onclick=cloudLibrary;$('birthday').onclick=birthdayParty;if($('seed'))$('seed').onclick=books;
  patch.forEach((s,i)=>$('bloom'+i).onclick=()=>bloom(s));
  for(let i=1;i<=4;i++)if($('friend'+i))$('friend'+i).onclick=()=>bloom(data.seeds.slice().reverse().find(s=>s.book===i));
@@ -87,7 +90,7 @@ function talk(){
  let f=me(),before=f.visits++,last=f.last;f.last=Date.now();save();render();
  const days=Math.floor((f.last-last)/86400000),friend=f.seeds.slice().reverse().find(s=>s.fact);
  const pier=f.places?.harbor;
- const place=[f.places?.glass,pier,f.places?.birthday,f.places?.raincloud].filter(Boolean).sort((a,b)=>b.stamp-a.stamp)[0];
+ const place=[f.places?.socks,f.places?.glass,pier,f.places?.birthday,f.places?.raincloud].filter(Boolean).sort((a,b)=>b.stamp-a.stamp)[0];
  let words=before?(days>0?'It’s been '+days+' day'+(days===1?'':'s')+'! ':'This is visit '+f.visits+'! ')+(f.pet?'I kept '+esc(f.pet)+' safe. ':'')+(place?esc(place.fact):friend?esc(friend.fact):'We should plant a story together.'):'I’m Fig. I have one tooth, two wings and a pocket for everything you read. May I keep a little treasure for you?';
  if(!before&&place)words='I’m Fig. '+esc(place.fact);
  const reply=pier&&validTune(pier.notes);
@@ -164,7 +167,10 @@ function books(){
  let cards=menu.map((t,i)=>`<button class="book" id="book${i}">${plate(i,t,0,null,true)}<span>${esc(t.title)}</span><small>${i===5?'Your story mix':me().seeds.some(s=>s.book===i)?'Read again':'Read together'}</small></button>`).join('');
  cards='<button class="book" id="pierBook">'+harborArt(3,null,[])+'<span>Where Ding Went</span><small>'+(me().harborBookmark?'Continue · page '+(me().harborBookmark.p+1):me().places?.harbor?'Play your tune':'Make a tune')+'</small></button>'+cards;
  cards='<button class="book" id="glassBook">'+glassArt({p:3,dyes:[],pick:null},true)+'<span>'+glassTitle+'</span><small>'+(glassValid(me().glassMark)?'Continue · page '+(me().glassMark.p+1):me().places.glass?'Knock again':'Choose two colors')+'</small></button>'+cards;
+ const mark=me().sockMark;
+ cards='<button class="book" id="sockBook">'+sockArt({p:3,code:[],pick:null})+'<span>'+sockTitle+'</span><small>'+(sockValid(mark)?'Continue · page '+(mark.p+1):me().places.socks?'Visit the harbor':'Send three flashes')+'</small></button>'+cards;
  show('<h2 id="modalTitle">The book cottage</h2><p>'+(mix?'Two of your friends have written a story together.':'Finish two different garden stories to make a brand-new mix.')+'</p>'+resume+'<div class="books">'+cards+'</div><div class="actions">'+btn('outside','I read a book elsewhere','primary')+btn('myseeds','My flowers')+'<a class="pill" href="../letters/">Letters From the Universe</a></div>');
+ $('sockBook').onclick=()=>openSocks();
  $('glassBook').onclick=()=>openGlass();$('pierBook').onclick=()=>openHarbor();
  if(bookmark)$('resume').onclick=()=>{run={...bookmark};turn()};
  menu.forEach((t,i)=>$('book'+i).onclick=()=>start(i,t));$('outside').onclick=addBook;$('myseeds').onclick=journal;
@@ -217,3 +223,5 @@ load();const arrived=getLetters();save();meadow=endMeadow();render(arrived);pan(
 if(location.hash==='#birthday')birthdayParty();
 if(location.hash==='#runaway')openHarbor();
 if(location.hash==='#pipkin')openGlass();
+
+if(location.hash==='#socks')openSocks();

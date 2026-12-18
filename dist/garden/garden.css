@@ -64,3 +64,13 @@ form{display:grid;gap:18px;max-width:400px;margin:auto}input{padding:16px;border
 @media(prefers-reduced-motion:no-preference){.glass .scene svg{animation:petals .4s ease-out}
 @keyframes petals{from{opacity:.62;transform:scale(.95)}to{opacity:1;transform:scale(1)}}}
 @media(max-width:650px){.glass .words{padding:14px;gap:10px}.glass .scene svg{height:min(30dvh,280px)}.glass:has(.inks) .scene svg{height:min(24dvh,220px)}.glass .words p{font-size:1.06rem}.inks button{font-size:.91rem}.glass .actions .pill{font-size:.91rem;padding:10px}.glass .words h2{padding:0}}
+#sockPort .tag{background:#e3faff}
+.socks .scene{background:#161842}
+.socks .words{gap:12px}
+.sockKeys,.sockReply{display:flex;align-items:center;gap:6px}
+.sockKeys button,.sockReply button{font:600 1rem Body,sans-serif;border-radius:14px;background:#ebeafa;color:#392661;min-height:44px;padding:5px 9px}
+.sockKeys button{flex:1;display:grid;justify-items:center;text-transform:capitalize}
+.sockKeys svg{width:34px}
+.sockReply{justify-content:space-between;min-height:44px}
+.socks button:disabled{opacity:.48;cursor:default}
+@media(max-width:650px){.socks .words{padding:15px;gap:9px}.socks .scene svg{height:min(30dvh,275px)}.socks:has(.sockKeys) .scene svg{height:min(23dvh,220px)}.socks .words p{font-size:1.06rem}.socks .words h2{padding:0;font-size:1.4rem}.socks .actions .pill{font-size:.94rem;padding:10px}.sockKeys button{padding:4px}}
