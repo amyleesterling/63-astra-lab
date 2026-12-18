@@ -7,6 +7,7 @@
 <script src="books.js" defer></script><script src="art.js" defer></script><script src="carbon-model.js" defer></script><link rel="stylesheet" href="trail.css"><script src="trail-model.js" defer></script><script src="trail.js" defer></script><link rel="stylesheet" href="picnic.css"><script src="picnic-model.js" defer></script><script src="picnic.js" defer></script>
 <link rel="stylesheet" href="post.css">
 <script src="post-model.js" defer></script><script src="post.js" defer></script>
+<link rel="stylesheet" href="sock.css"><script src="sock.js" defer></script>
 <script src="read.js" defer></script>
 <link rel="icon" href="../star.svg"></head>
 <body>
@@ -41,7 +42,7 @@
   <div class="counter"><span id="count"></span><div id="marks"></div></div>
   <button id="next" class="primary">Next</button>
  </div>
- <div id="options"><button id="postButton" aria-haspopup="dialog" hidden>Send a wave</button><button id="picButton" aria-haspopup="dialog" hidden>Catch the pie</button><button id="trailButton" hidden aria-haspopup="dialog">Find Pip’s tracks</button><button id="carbonButton" hidden aria-haspopup="dialog">Follow Dot</button><button id="narrate" hidden>Read aloud</button><button id="motion">Pause motion</button></div>
+ <div id="options"><button id="sockButton" aria-haspopup="dialog" hidden>Find Bea’s sock</button><button id="postButton" aria-haspopup="dialog" hidden>Send a wave</button><button id="picButton" aria-haspopup="dialog" hidden>Catch the pie</button><button id="trailButton" hidden aria-haspopup="dialog">Find Pip’s tracks</button><button id="carbonButton" hidden aria-haspopup="dialog">Follow Dot</button><button id="narrate" hidden>Read aloud</button><button id="motion">Pause motion</button></div>
 </main>
 <dialog id="facts" aria-labelledby="factsTitle">
 <button class="close" autofocus>Close</button><h2 id="factsTitle">Behind the letter</h2>
@@ -178,6 +179,63 @@
   <p>We chose a current that carries water one wavelength in the same time. With both switched on, the marked crest gets to Frog halfway through. We ignore shores and the effects of the posts. The real ocean has many speeds and directions.</p>
   <a href="https://oceanservice.noaa.gov/facts/wavesinocean.html" target="_blank" rel="noopener">NOAA · Why does the ocean have waves?</a>
   <a href="https://www.cambridge.org/core/journals/journal-of-fluid-mechanics/article/role-of-lagrangian-drift-in-the-geometry-kinematics-and-dynamics-of-surface-waves/012670E4F7C9AE4DF12F3FCB4DC8FFFD" target="_blank" rel="noopener">Journal of Fluid Mechanics · Gerstner’s wave, equation 3.1</a>
+ </details>
+</dialog>
+<dialog id="sockLab" aria-labelledby="sockTitle">
+ <div class="sockRow"><strong>Bea’s postscript</strong><button id="sockClose">Close</button></div>
+ <h2 id="sockTitle">The sock I couldn’t see</h2>
+ <p class="sockLead">“Dear Universe, I found my sock. Now I keep losing it with my eyes open.”</p>
+ <div class="sockRow" role="group" aria-label="Choose the eye to look through">
+  <span>Look with</span><button id="sockRight" aria-pressed="true">Right eye</button><button id="sockLeft" aria-pressed="false">Left eye</button>
+ </div>
+ <p id="sockGuide"></p>
+ <svg id="sockScene" viewBox="0 0 800 318" role="img" aria-labelledby="sockDesc">
+  <title id="sockDesc">A gold sock floats over the roofs opposite a white star.</title>
+  <defs>
+   <linearGradient id="sockSky" x2="0" y2="1"><stop stop-color="#080f34"/><stop offset=".5" stop-color="#1a2861"/><stop offset=".72" stop-color="#504484"/><stop offset=".95" stop-color="#ec818e"/></linearGradient>
+   <linearGradient id="sockCloud" x2="0" y2="1"><stop stop-color="#ffbbbc"/><stop offset="1" stop-color="#9475d7" stop-opacity="0"/></linearGradient>
+   <radialGradient id="sockGlow"><stop stop-color="#83ebff" stop-opacity=".62"/><stop offset="1" stop-color="#9cdaff" stop-opacity="0"/></radialGradient>
+   <pattern id="sockSlate" width="13" height="10" patternUnits="userSpaceOnUse"><rect width="13" height="10" fill="#1c1945"/><path d="M0 3 Q6 10 13 3" fill="none" stroke="#393363" stroke-width="2"/></pattern>
+   <g id="sockHouse"><rect x="-43" y="-16" width="86" height="98" fill="#211e4e"/><path d="M-53 -14L0 -60 53 -14Z" fill="url(#sockSlate)" stroke="#716194" stroke-width="3"/><path d="M-26 0h12v22h-12z M13 0h12v22H13z M-7 -31a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" fill="currentColor"/><path d="M-26 8h12m27 0h12" stroke="#542e65" stroke-width="3"/></g>
+  </defs>
+  <rect width="800" height="318" fill="url(#sockSky)"/>
+  <g id="sockDust"/>
+  <path d="M0 213Q61 193 129 210Q230 174 284 208Q344 200 412 225Q460 194 500 203Q558 164 633 195Q702 183 800 205V280H0Z" fill="url(#sockCloud)" opacity=".49"/>
+  <path d="M0 222L97 197L191 241L243 216L280 240L370 222L430 235L583 197L660 223L730 201L800 225V318H0Z" fill="#494377"/>
+  <g id="sockHouses"/>
+  <g transform="translate(140 252)">
+   <path d="M-58 60L-49 0A49 49 0 0 1 49 0L58 60Z" fill="#141537"/>
+   <path d="M-49 0A49 49 0 0 1 49 0ZM-21 0Q-19 -40 0 -49Q22 -39 25 0Z" fill="#49639a" stroke="#93aeec" stroke-width="3"/>
+   <g transform="rotate(-30)"><path d="M-10 -27V-40L87 -48V-19Z" fill="#2b2e60" stroke="#ffc178" stroke-width="5"/><path d="M57 -45V-21M11 -40V-25" stroke="#f4a669" stroke-width="5"/><ellipse cx="87" cy="-33" rx="6" ry="16" fill="#9de6ff" stroke="#ffe1ac" stroke-width="4"/></g>
+   <path d="M-55 2H55" stroke="#af8abd" stroke-width="7"/>
+   <path d="M-34 38V26a8 8 0 0 1 16 0v12M-8 38V26a8 8 0 0 1 16 0v12M18 38V26a8 8 0 0 1 16 0v12" fill="#ffca76"/>
+  </g>
+  <path d="M0 295L71 270L118 318L263 285L398 308L555 263L590 285L662 241L800 288V318H0Z" fill="#0d1231"/>
+  <g fill="#0d1231" transform="translate(660 245)"><path d="M-15 -15L-16 -37L-6 -30L6 -30L16 -37L15 -15Q26 -3 18 13H-17Q-25 -2 -15 -15"/><path d="M8 2Q56 19 60 -6T82 -9" fill="none" stroke="#0d1231" stroke-width="8" stroke-linecap="round"/><path d="M-10 -21l7 2m6 0l7 -2" stroke="#ffea9c" stroke-width="3"/></g>
+  <path id="sockLine" stroke="#fff1a7" stroke-width="6" fill="none"/>
+  <g id="sockMark"><circle r="53" fill="url(#sockGlow)"/><path d="M0 -29Q3 -3 27 0Q3 3 0 29Q-3 3 -27 0Q-3 -3 0 -29" fill="white"/><circle r="4" fill="#101231"/></g>
+  <g id="sockWool"><g transform="rotate(14)">
+   <path d="M-15 -21H6V1C26 -1 26 20 11 20H-7Q-15 20 -15 11Z" fill="#ffda67" stroke="#fff5bc" stroke-width="2"/>
+   <path d="M-16 -16H7M-15 -7H6M-14 4Q-4 5 -5 18M12 3Q6 9 13 19" fill="none" stroke="#d74249" stroke-width="5"/>
+  </g></g>
+ </svg>
+ <div class="sockRow">
+  <button id="sockMove">Drift</button><input type="range" min="0" max="1000" value="560" aria-label="Distance from the star" id="sockRange"><button id="sockThread" aria-pressed="false">Try thread</button>
+ </div>
+ <p id="sockHint" role="status"></p>
+ <details id="sockReply">
+  <summary>Open the Universe’s reply</summary>
+  <div class="sockLetter">
+   <p>Dear Bea,</p>
+   <p>I counted all the way through your experiment. One sock, one sock, one sock. Even when you saw none.</p>
+   <p>The place where the news leaves your eye is the one place that can’t see the news.</p>
+   <p>Love, the Universe</p>
+   <p>P.S. I have no explanation for the ones that go missing in the wash.</p>
+  </div>
+  <p>At the back of each eye is a sheet of cells called the retina. Where the optic nerve leaves, there are no rods or cones to catch light. That makes a small blind spot. Your other eye usually sees what’s there. With one eye closed, your brain can fill in a patch of sky or a stretch of thread.</p>
+  <p><b>Try it on paper.</b> Draw a cross and a pea-sized dot about a handspan to its right. Close your left eye. Keep looking at the cross as you slowly move the page nearer and farther. When the dot disappears, open both eyes. Is the ink still there?</p>
+  <p>The letter is make-believe. The sock stays drawn throughout the sock trial. The thread has a real gap at the same spot. The path slopes down a little because the blind spot is usually just below center and off to one side. Screen size and distance matter. It’s fine if nothing disappears.</p>
+  <a href="../senses/#sight">Explore the retina</a> · <a href="https://www.aao.org/museum-education-healthy-vision/experiment-blind-spot" target="_blank" rel="noopener">American Academy of Ophthalmology</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/21250064/" target="_blank" rel="noopener">Visual Fields</a>
  </details>
 </dialog>
 </body></html>

@@ -1,0 +1,29 @@
+#sockButton{color:var(--gold);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+#options:has(#sockButton:not([hidden])){flex-wrap:wrap;gap:0 16px}
+#sockLab{width:min(94vw,800px);padding:clamp(14px,3vw,30px);background:linear-gradient(145deg,#292051,#101637 72%);color:var(--cream);border:1px solid #bba6fa77;border-radius:24px;max-height:94dvh;height:fit-content;margin:3dvh auto auto;overscroll-behavior:contain;overflow:auto;scrollbar-gutter:stable}
+#sockLab::backdrop{background:#060920ce;backdrop-filter:blur(7px)}
+.sockRow{display:flex;align-items:center;gap:10px}
+.sockRow strong{color:#a8efe8;text-transform:uppercase;letter-spacing:.13em;font-size:.875rem}
+#sockLab h2{font:400 clamp(1.9rem,5vw,3.15rem)/1.08 Display,Georgia,serif;letter-spacing:-.04em;color:var(--gold);margin:.3rem 0}
+#sockLab p{margin:.7rem 0;text-wrap:pretty}
+#sockLab .sockLead{font:italic 1.21rem/1.42 Display,Georgia,serif;margin:.65rem 0 1rem}
+#sockLab button{padding:6px 15px;border-radius:32px;border:1px solid #bcc8fe77;font-size:1rem;font-weight:bold}
+#sockLab #sockClose{margin-left:auto;border:none}
+#sockLab button:hover{border-color:white}
+#sockLab button[aria-pressed=true]{color:#151334;background:var(--gold)}
+#sockLab #sockMove{background:#a8efe8;color:#121534;min-width:5rem}
+#sockRange{flex:1;min-width:0;accent-color:var(--gold);height:44px;margin:0;cursor:pointer}
+#sockScene{display:block;width:100%;border:1px solid #bfaefb55;border-radius:14px;margin:.75rem 0}
+#sockHint{color:#c6dcff;min-height:3em}
+#sockReply summary{cursor:pointer;min-height:44px;color:var(--gold);font-weight:bold;padding:.65rem 0}
+#sockLab :focus-visible{outline:3px solid #a8efe8;outline-offset:2px}
+.sockLetter{padding:10px clamp(14px,3vw,28px);background:linear-gradient(135deg,#fff1ce,#fffaf0);color:#261e46;border-radius:4px;font:1.2rem/1.45 Display,Georgia,serif}
+#sockReply a{color:#acf5f3;text-underline-offset:3px;line-height:2}
+@media(max-width:540px){
+ #sockLab{width:98vw;padding:12px;scrollbar-gutter:auto}
+ #sockLab button{padding:5px 10px;font-size:.92rem}
+ #sockLab #sockMove{min-width:4.2rem}
+ .sockRow{gap:7px}
+ #sockLab .sockLead{font-size:1.06rem}
+}
+#sockThread{min-width:7.25em}

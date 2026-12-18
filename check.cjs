@@ -945,3 +945,20 @@ console.log('Glasshouse Hill passed · 660 spreads, 60 memories and 60 landmarks
  assert(earthHtml.includes('href="dive.html"'))
  assert(fs.readFileSync('./dist/earth/dive.html','utf8').includes('./#calf'))
 }
+
+{
+ const layout=require('./dist/letters/sock.js')
+ for(let i=0;i<=1000;i++){
+  const a=layout(true,i),b=layout(false,i)
+  assert(Math.abs(a.x+b.x-800)<1e-9 && a.star+b.star===800)
+  assert(a.y===b.y && a.y>96 && a.y<160)
+  for(const p of [a,b]){
+   const gap=p.line.match(/H([\d.]+)M([\d.]+)/)
+   assert(gap && Math.abs((Number(gap[1])+Number(gap[2]))/2-p.x)<1e-9)
+   assert(p.x>=60 && p.x<=740 && p.scale>=.5)
+  }
+ }
+ assert(read('dist/letters/read.js').includes("location.hash==='#sock'"))
+ assert(read('dist/journal/index.html').includes('../letters/#sock'))
+ console.log('Bea’s sock passed · 2,002 positions, mirrored eyes and centered thread gaps.')
+}

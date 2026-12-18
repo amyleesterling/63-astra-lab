@@ -104,27 +104,31 @@ function showShelf(){
   if(chosen)$('choice-'+chosen)?.focus({preventScroll:true})
 }
 function route(){
+  const fromSock=location.hash==='#sock';
+  if($('sockLab').open)$('sockLab').close();
   const fromPost=location.hash==='#wave';
   if($('wavePost').open)$('wavePost').close();
   const fromPie=location.hash==='#orbit';
   if($('picnic').open)$('picnic').close();
   const fromTrail=location.hash==='#tracks';
   if($('trail').open)$('trail').close();
-  const slug=fromPost?'water':fromPie?'moon':fromTrail?'yesterday':location.hash.slice(1);const found=books.find(a=>a.slug===slug);
+  const slug=fromSock?'eyes':fromPost?'water':fromPie?'moon':fromTrail?'yesterday':location.hash.slice(1);const found=books.find(a=>a.slug===slug);
   if(!found)return showShelf();
   $('volumes').replaceChildren();
   b=found;chosen=b.slug;page=0;reader.hidden=false;shelf.hidden=true;
   document.title=b.title+' · Letters From the Universe';$('title').textContent=b.title;
   $('noteText').innerHTML='<p>'+b.note+'</p>'+b.refs.map(([label,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>').join('');
+  $('sockButton').hidden=b.slug!=='eyes';
   $('postButton').hidden=b.slug!=='water';
   $('picButton').hidden=b.slug!=='moon';
   $('trailButton').hidden=b.slug!=='yesterday';
   $('carbonButton').hidden=b.slug!=='atom';
   if(b.slug==='eyes')$('noteText').insertAdjacentHTML('afterbegin','<a href="../senses/#sight">Follow starlight into a human eye</a>');
-  showPage(fromPost?b.pages.findIndex(p=>p[0]==='request'):fromPie?b.pages.findIndex(p=>p[0]==='pie'):fromTrail?b.pages.findIndex(p=>p[0]==='tracks'):0);$('next').focus({preventScroll:true});
+  showPage(fromSock?b.pages.findIndex(p=>p[0]==='sock'):fromPost?b.pages.findIndex(p=>p[0]==='request'):fromPie?b.pages.findIndex(p=>p[0]==='pie'):fromTrail?b.pages.findIndex(p=>p[0]==='tracks'):0);$('next').focus({preventScroll:true});
   if(fromTrail)openTrail();
   if(fromPie)openPicnic();
   if(fromPost)openPost();
+  if(fromSock)openSock();
 }
 function showPage(to){
   stop();if(!b||to<0||to>b.pages.length)return;
@@ -162,6 +166,7 @@ function closeBook(){history.replaceState(null,'',location.pathname+location.sea
 function forward(){if(page===b.pages.length)closeBook();else showPage(page+1)}
 function back(){if(page===0)closeBook();else showPage(page-1)}
 $('back').onclick=closeBook;$('prev').onclick=back;$('next').onclick=forward;
+$('sockButton').onclick=()=>{stop();openSock()};
 $('postButton').onclick=()=>{stop();openPost()};
 $('picButton').onclick=()=>{stop();openPicnic()};
 $('motion').onclick=()=>{stopped=!stopped;settings()};
@@ -193,7 +198,7 @@ carbonRoute.onclick=e=>{
 carbon.addEventListener('click',e=>{if(e.target===carbon)carbon.close()});
 window.addEventListener('hashchange',route);
 document.addEventListener('keydown',e=>{
-  if(!b||$('wavePost').open||$('facts').open||$('picnic').open||carbon.open||$('trail').open||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(!b||$('sockLab').open||$('wavePost').open||$('facts').open||$('picnic').open||carbon.open||$('trail').open||e.altKey||e.metaKey||e.ctrlKey)return;
   if(e.key==='ArrowRight'){e.preventDefault();forward()}
   else if(e.key==='ArrowLeft'){e.preventDefault();back()}
   else if(e.key==='Escape'){closeBook()}
