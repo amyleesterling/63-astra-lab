@@ -1,0 +1,23 @@
+.benchTide{grid-template-columns:1.17fr 1fr;align-items:start}
+#bay,#loop{width:100%;display:block;margin:.8rem auto;overflow:visible}
+#bay{max-width:520px}
+#loop{max-width:550px}
+#wind,#slice{height:38px}
+.modes button{flex:1;padding:.45rem .8rem;white-space:nowrap}
+.duration,#world,#scores4{margin-top:1rem}
+.duration .modes button{padding:.4rem .9rem}
+#rule{min-height:3em;margin:.75rem 0}
+#observation,#gap{margin-bottom:0;min-height:3em;color:#e0f4ff}
+#scores4>div{display:grid;grid-template-columns:1fr auto;gap:4px;margin:.6rem 0}
+#scores4 b{color:#adf7ef}
+#scores4 i{grid-column:1/-1;height:6px;background:#203452;border-radius:6px;overflow:hidden}
+#scores4 i span{display:block;height:100%;background:#99efe7}
+#scores4 .even i span{background:repeating-linear-gradient(90deg,#b9c4ef 0 7px,transparent 7px 10px)}
+#scores4 .even b{color:#c3d5f5}
+#scores4 p,#verdict{color:var(--gold)}
+.key{color:#93f4eb;font-size:.94rem;margin-bottom:1rem}
+.key span+span{color:#ffce87;border-bottom:2px dashed}
+.key span:first-child{border-bottom:2px solid}
+.jump{min-height:36px}
+.notes .plot .jump{min-height:44px}
+@media(max-width:790px){.benchTide{grid-template-columns:1fr}.modes button{padding:.45rem}.duration .modes button{padding:.4rem .7rem}.lead .jump{min-height:auto}.key{font-size:.8rem}.notes .plot{font-size:.95rem}}

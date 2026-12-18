@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two ways to reach zero · The Shape of a Memory</title>
+<link rel="icon" href="../../star.svg">
+<link rel="stylesheet" href="../../lab.css"><link rel="stylesheet" href="../experiment.css"><link rel="stylesheet" href="tide.css"><link rel="stylesheet" href="latch.css">
+<script defer src="latch.js"></script><script defer src="latch-view.js"></script>
+</head>
+<body>
+<header><a href="../#bridge"><img src="../../star.svg" width="34" alt="">Shape of a Memory</a><a href="../../tomorrow/#build">The First Tomorrow</a></header>
+<main>
+<p class="label">Experiment 04 &nbsp; / &nbsp; Pip’s tide pools</p>
+<h1>How stubborn is <em>yesterday?</em></h1>
+<p class="lead">In one pool a splash pushes a paddle left. In the other it pushes a twin right. Now the same tide pushes both. Can you make them agree? Try <button class="jump" id="still">still water</button>, then <button class="jump" id="six">six ticks right</button>.</p>
+<div class="benchTide">
+<section class="game" aria-label="Two histories with the same tide">
+<div class="modes" id="device" role="group" aria-label="Paddle design"><button aria-pressed="true">Latch</button><button aria-pressed="false">Fader</button></div>
+<svg id="bay" viewBox="0 0 384 186" role="img" aria-label="Twin paddle positions"></svg>
+<div class="row"><label for="wind">Later tide</label><output id="strength" for="wind"></output></div>
+<input id="wind" type="range" min="-12" max="12" value="4">
+<div class="row small"><span>12 left</span><span>Still</span><span>12 right</span></div>
+<div class="row duration"><span>Hold for</span><div class="modes" id="hold" role="group" aria-label="Updates per push"><button aria-pressed="false">1 beat</button><button aria-pressed="false">4</button><button aria-pressed="true">32</button></div></div>
+<p id="observation" role="status"></p>
+</section>
+<section class="plot" aria-label="Pip’s prediction scores">
+<strong>Where will lunch fall?</strong>
+<div class="modes" id="world" role="group" aria-label="What predicts lunch"><button aria-pressed="true">Splash</button><button aria-pressed="false">Tide</button><button aria-pressed="false">Random</button></div>
+<p id="rule"></p>
+<div class="modes" id="reader" role="group" aria-label="How Pip reads the state"><button aria-pressed="true">Direction</button><button aria-pressed="false">Whole dial</button></div>
+<div id="scores4" aria-live="polite"></div>
+<p class="small">Expected hits per 100 bets. We try all four pairs of splash and tide directions at your chosen strength. The two size-only twins ignore direction. <span id="budget"></span></p>
+<button class="jump" id="surprise">Find the hidden tick</button>
+</section>
+</div>
+<section class="notes">
+<h2 id="history">The long way around</h2>
+<p>Above, each test starts with a fresh splash. Here we carry the paddle through a whole trip, so its numbers can be different. Slowly turn the tide from left to right, then back. A vertical slice through this map asks whether the paddle gives the same answer both times. A gap tells you that the trip mattered.</p>
+<div class="plot">
+<div class="row"><strong id="scanTitle"></strong><button class="jump" id="swap">Switch paddle</button></div>
+<svg id="loop" viewBox="0 0 380 247" role="img" aria-label="Paddle position versus tide strength"></svg>
+<div class="row key"><span>Increasing tide</span><span>Decreasing tide</span></div>
+<label class="row" for="slice">Compare at <output id="selected" for="slice"></output></label>
+<input id="slice" type="range" min="-12" max="12" value="4">
+<div class="row"><button class="jump" id="fast">1 beat per step</button><button class="jump" id="slow">32 beats per step</button></div>
+<p id="gap" role="status"></p>
+</div>
+<p>Set the tide to <button class="jump" id="zero">zero</button>. Give the fader more time. Its gap closes. The latch still leans two ways. This dependence on history is called <strong>hysteresis</strong>. A loop on a fast trip alone can fool us. Even a fading paddle takes time to catch up.</p>
+<h2>When one tick changes the verdict</h2>
+<p>With four ticks to the right for 32 beats, the fader lands on <b>+7</b> after a left splash and <b>+8</b> after a right one. Both point right. Pip misses the difference if all it can see is direction. Try the <button class="jump" id="reveal">whole dial</button> and inspect the four cases below.</p>
+<p>The odd little gap comes from throwing away fractions. Half of 7 becomes 3. Add 4 and you get 7 again. Half of 8 plus 4 gives 8. A single tick of measurement error could hide that distinction. The latch’s large separation and the fader’s tiny one can be equally useful to a perfect reader.</p>
+<div class="tableBox" tabindex="0" role="region" aria-label="Four balanced histories"><table><caption id="cases"></caption><thead><tr><th>Splash</th><th>Tide</th><th>Dial</th><th>Bet</th><th>Hits / 10</th></tr></thead><tbody id="rows"></tbody></table></div>
+<details open><summary>What would change our minds?</summary>
+<p>At zero push after 32 beats per step, the latch must have opposite signs on the two passes. Check one more update. If either moves, we haven’t demonstrated two fixed states. The fader must reach zero from both sides.</p>
+<p>At strength 4 for 32 beats, the latch’s direction should beat both the fader’s direction and its own size-only twin when the splash predicts lunch. Change the clue to the tide and the fader should win. Random must give 50% everywhere. Any failure rejects that specific prediction. The stronger claim that feedback always wins already fails with a whole-dial reader.</p>
+<p id="verdict"></p>
+</details>
+<details><summary>Equations, budgets and two different tests</summary>
+<p>A signed seven-bit register holds x. Each beat applies this invented rule. Here trunc drops fractions toward zero and sign(0) = 0.</p>
+<div class="math">x′ = trunc(x / 2) + g sign(x) + u</div>
+<p>The latch adds six ticks in its current direction (g = 6). The fader adds zero. Their symmetric twins replace every external input u with |u|. All four start empty, stay within ±36, and use one register and one update per beat. Reversing all pushes reverses signed states and leaves both symmetric states alone.</p>
+<p><b>Prediction.</b> Write a fair ±12 splash once, then repeat an independently chosen left or right push of size a for n beats. Each paddle gets 12 + na absolute input ticks. At zero strength the later direction is hidden. Guess once before lunch. The chosen clue is copied nine times out of ten, or lunch is an independent fair draw. This changes the ocean from <a href="./">experiment 02</a> so we can control the delay.</p>
+<p>Direction bets on the sign. Whole dial groups the four histories by final state and bets on the more probable side in each group. Both break ties right. This is an ideal reader with the rule and strength built in, the same table capacity per device, and no access to future draws. We enumerate the exact distribution. There is no sampling error. Scores compare devices within a reader, with no claim that a lookup costs the same as a sign check.</p>
+<p><b>Loop.</b> In a separate test we settle at −12 for 32 beats. We hold each integer input from −12 through +12 for n beats, then +12 through −12, including both endpoints each way. No reset at the turn. The map shows the last value at each step. Truncation can leave small gaps even without feedback. Zero cleanly separates these two rules.</p>
+<p>We match the external drive. Internal reinforcement could cost energy, which we do not price here. These ticks are dimensionless. Pip’s score gives no evidence for sentience, a privileged inward direction or a law of spacetime.</p>
+</details>
+<details><summary>Reproduce all 4,044 rows</summary>
+<p>Save <a href="latch.js" download>latch.js</a> and run <code>node latch.js &gt; latch.csv</code>. The first 300 rows trace both loops. For the probes, group by device, steps, absolute wind, world and reader. Sum hits and divide by 40. Each probe row gives the exact weight of correct outcomes out of ten.</p>
+<button class="download" id="download">Download all settings · CSV</button>
+<p>Two primary studies behind the questions are <a href="https://pubmed.ncbi.nlm.nih.gov/14647386/">Xiong and Ferrell on positive feedback in a cell fate decision</a> and <a href="https://doi.org/10.1103/PhysRevLett.109.120604">Still and colleagues on prediction and dissipation</a>. Neither supplies the paddle equations.</p>
+</details>
+</section></main>
+<footer><a href="noise.html">The crooked compass</a><a href="../../tomorrow/#atlas">A million oceans</a></footer>
+</body></html>

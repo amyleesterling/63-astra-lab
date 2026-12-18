@@ -815,3 +815,48 @@ console.log('Glasshouse Hill passed · 660 spreads, 60 memories and 60 landmarks
  assert(read('dist/journal/index.html').includes('../letters/#wave'))
  console.log('Sea post verified · 3,003 frames, five depths, crest and letter arrivals.')
 }
+{
+ const H=require('./dist/memory/tide/latch.js')
+ const step=(x,u,g)=>Math.sign(x)*(Math.floor(Math.abs(x)*.5)+g)+u
+ let cases=0
+ for(const n of H.holds)for(let a=0;a<=12;a++)for(const d of H.devices){
+  const rows=H.probes(a,n,d)
+  for(const r of rows){
+   let x=12*(d[2]?1:r.first)
+   for(let i=0;i<n;i++)x=step(x,a*(d[2]?1:r.second),d[1])
+   assert(r.x===x&&Math.abs(x)<=36)
+   const mirror=rows.find(s=>s.first===-r.first&&s.second===-r.second)
+   assert(mirror.x===(d[2]?x:-x))
+  }
+  for(const world of ['first','second','random']){
+   const results=[false,true].map(full=>H.score(rows,world,full))
+   const values=[...new Set(rows.map(r=>r.x))]
+   let best=0
+   for(let mask=0;mask<2**values.length;mask++){
+    let hits=0
+    for(const r of rows)for(let j=0;j<10;j++){
+     const actual=world==='random'?(j<5?1:-1):r[world]*(j<9?1:-1)
+     hits+=actual===(mask>>values.indexOf(r.x)&1?1:-1)
+    }
+    best=Math.max(hits,best)
+   }
+   assert.equal(results[1].accuracy,best*2.5)
+   assert(results[0].accuracy<=results[1].accuracy)
+   if(world==='random'||d[2])assert(results.every(r=>r.accuracy===50))
+   cases++
+  }
+ }
+ for(const g of [0,6]){
+  const {up,down}=H.loop(g,32)
+  for(const [j,u] of H.winds.entries())for(const x of [up[j],down[j]])assert(x===step(x,u,g))
+  assert(up[12]===-2*g&&down[12]===2*g)
+ }
+ const hit=(a,world,full)=>H.devices.map(d=>H.score(H.probes(a,32,d),world,full).accuracy)
+ assert.deepEqual(hit(4,'first',false),[90,50,50,50])
+ assert.deepEqual(hit(4,'second',false),[50,90,50,50])
+ assert.deepEqual(hit(4,'first',true),[90,90,50,50])
+ assert.deepEqual(hit(6,'first',true),[50,90,50,50])
+ const csv=H.csv().trim().split('\n')
+ assert.equal(csv.length,4045);assert(csv.every(line=>line.split(',').length===12))
+ console.log('Hysteresis passed · '+cases+' conditions against exhaustive readers, fixed points and 4,044 CSV rows.')
+}
