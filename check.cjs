@@ -860,3 +860,18 @@ console.log('Glasshouse Hill passed · 660 spreads, 60 memories and 60 landmarks
  assert.equal(csv.length,4045);assert(csv.every(line=>line.split(',').length===12))
  console.log('Hysteresis passed · '+cases+' conditions against exhaustive readers, fixed points and 4,044 CSV rows.')
 }
+{
+ const S=require('./dist/senses/current.js')
+ for(const k of [-.5,0,1]) for(let d=2;d<=8;d++){
+   const peak=S.voltage(0,d,k)
+   assert(Math.abs(S.voltage(S.width(d)/2,d,k)-peak/2)<1e-10)
+   assert.equal(S.voltage(0,d*2,k)*4,peak)
+   for(let x=-10;x<=10;x++){
+     const potential=(a,b)=>S.voltage(a,b,k)/100-b
+     const h=.00001, [u,v]=S.field(x,d,k)
+     assert(Math.abs(u+(potential(x+h,d)-potential(x-h,d))/(2*h))<1e-8)
+     assert(Math.abs(v+(potential(x,d+h)-potential(x,d-h))/(2*h))<1e-8)
+   }
+ }
+ console.log('Knifefish · 441 field samples checked against potential, half-height widths and distance law verified.')
+}

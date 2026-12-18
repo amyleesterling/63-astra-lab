@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#031022">
+<title>A shadow made of electricity · Borrowed Senses</title>
+<link rel="icon" href="../star.svg"><link rel="stylesheet" href="../lab.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 32% 20%,#093053,transparent 55%),#030c1b;color:#effaff;font:1.05rem/1.5 Body,sans-serif}
+main{width:min(1140px,93%);margin:auto;padding-bottom:5rem}
+nav,nav a,.row,.keys{display:flex;align-items:center;justify-content:space-between;gap:.6rem}nav{padding:1.3rem 0}a{color:#a6ebff;text-underline-offset:.26em}nav a{text-decoration:none}
+h1,h2{font:400 clamp(2.3rem,5vw,4.4rem)/1.08 Display,serif;letter-spacing:-.045em;margin:.4em 0 .25em}
+h2{font-size:2rem}h1 span{color:#87f8eb}p{color:#cde0f4;margin:.5rem 0 1.2rem}
+.lab{display:grid;grid-template-columns:1.8fr 1fr;align-items:center;gap:clamp(1rem,3vw,3rem)}
+figure{margin:0;min-width:0}svg{display:block;width:100%;border-radius:1.6rem;background:#041022;border:1px solid #94dbff40;touch-action:none;cursor:crosshair}
+figcaption,.keys{font-size:.92rem;color:#c0d9ef;margin:.6rem .25rem}.keys{flex-wrap:wrap}
+button{font:600 1rem Body,sans-serif;color:#dceeff;border:1px solid #94dbff55;background:#0a213a;border-radius:2rem;min-height:46px;cursor:pointer;padding:.6em .75em;flex:1}
+button:hover{border-color:white}button[aria-pressed=true],#hunt{background:#9cf5e8;color:#03172c}
+:focus-visible{outline:3px solid #ffe298;outline-offset:3px}
+label{display:flex;justify-content:space-between;margin-top:1rem}output,b{color:#91f6ee}
+input{display:block;width:100%;accent-color:#8af4eb;margin:0;height:40px}
+#hint{margin:.7rem 0;color:#ffdf9c;min-height:3em}
+#numbers{font-variant-numeric:tabular-nums;margin:.8rem 0;color:white}
+article{max-width:740px;margin:3rem auto 0}summary{cursor:pointer;color:#a6ebff;padding:.7rem 0}
+@media(max-width:810px){.lab{grid-template-columns:1fr;gap:0}main{max-width:610px}nav{padding:.8rem 0}label{margin-top:.35rem}button{padding:.55em .4em}#hint{min-height:0}.row{gap:.35rem}}
+</style></head>
+<body><main><nav><a href="pond.html#3"><img src="../star.svg" alt="" width="30">Animal Pond</a><a href="#notes">Field notes</a></nav>
+<h1>A shadow made of <span>electricity</span></h1>
+<p>A knifefish makes its own electric field. Drag the sphere close to its back. Which part of the skin picks up the biggest change?</p>
+<div class="lab">
+<figure>
+<svg id="pool" viewBox="0 0 640 490" role="img" aria-label="A knifefish facing left. The curve beneath the fish shows the voltage change at each point along its back.">
+<defs>
+<radialGradient id="water" cx=".46" cy="0" r=".83"><stop stop-color="#106080"/><stop offset=".55" stop-color="#082b4b"/><stop offset="1" stop-color="#030f24"/></radialGradient>
+<linearGradient id="skin" x2="0" y2="1"><stop stop-color="#99fff9"/><stop offset=".14" stop-color="#317ca1"/><stop offset=".42" stop-color="#132d57"/><stop offset=".82" stop-color="#090e24"/><stop offset="1" stop-color="#638cca"/></linearGradient>
+<linearGradient id="fin" x2="0" y2="1"><stop stop-color="#185691"/><stop offset="1" stop-color="#89f4ee" stop-opacity=".25"/></linearGradient>
+<radialGradient id="glass" cx=".32" cy=".24" r=".78"><stop stop-color="white"/><stop offset=".23" stop-color="currentColor"/><stop offset=".85" stop-color="#0d1c39"/><stop offset="1" stop-color="currentColor"/></radialGradient>
+<filter id="fog" x="-60%" width="220%" y="-100%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<rect width="640" height="490" fill="url(#water)"/>
+<g id="dust" fill="#bbfcff"></g>
+<g id="field" stroke="#90e6ff" stroke-width="1.8" stroke-linecap="round"></g>
+<g id="ball"><circle r="32" fill="currentColor" opacity=".35" filter="url(#fog)"/><circle r="22" fill="url(#glass)" stroke="currentColor"/><circle r="29" fill="none" stroke="currentColor" stroke-dasharray="3 6"/></g>
+<path d="M128 270 Q156 327 211 311 T321 299 T442 292 Q514 277 573 244Z" fill="url(#fin)" stroke="#67cce2"/>
+<g id="ribs" stroke="#a6e8ff" opacity=".35"></g>
+<path d="M22 260 Q57 223 111 221 L480 221 Q552 218 615 235 Q624 243 605 245 C484 244 363 287 146 286 Q68 281 22 266Z" fill="url(#skin)" stroke="#84d9ff"/>
+<path d="M22 260 Q60 217 116 222 Q64 234 48 256Z M531 223L528 251L542 249L544 224Z M563 226L562 246L572 246L574 228Z" fill="#e2fbff"/>
+<path d="M24 265L64 262 M102 236Q121 256 100 276" stroke="#030e26" fill="none" stroke-width="2"/>
+<path d="M116 257 Q167 236 187 276 Q154 285 116 257" fill="url(#fin)" stroke="#72cee2"/>
+<circle cx="76" cy="247" r="8" stroke="#a4eaff" stroke-width="2" fill="#02091a"/><circle cx="74" cy="245" r="2.7" fill="white"/>
+<g id="dots"></g>
+<g font-family="Body,sans-serif" font-size="21" fill="#c6e6ff"><text x="30" y="355">Head</text><text id="axis" x="320" y="355" text-anchor="middle">Voltage change</text><text x="610" y="355" text-anchor="end">Tail</text>
+<text x="28" y="401">+</text><text x="28" y="462">−</text></g>
+<path d="M56 425H584" stroke="#aad5ff" opacity=".48"/>
+<path id="wash" opacity=".2"/><path id="trace" fill="none" stroke-width="4"/>
+<path id="target" fill="none" stroke="#ffde94" stroke-width="3" stroke-dasharray="7 6"/>
+</svg>
+<div class="keys"><span style="color:#85fff0">+ Higher voltage</span><span style="color:#d7adff">− Lower voltage</span><span style="color:#ffde94" id="key" hidden>Dashed · mystery</span></div>
+<figcaption>Short strokes show the local field direction. Each dot samples the curve below it. In a mystery, the graph zooms both curves together when clues get faint. Colors are a visual translation.</figcaption>
+</figure>
+<section aria-label="Experiment controls">
+<div class="row" role="group" aria-label="Conductivity compared with water"><button data-k="1">Metal</button><button data-k="0">Like water</button><button data-k="-0.5">Insulator</button></div>
+<label for="along">Along the fish <output id="where"></output></label><input id="along" type="range" min="1" max="9" value="4">
+<label for="away">Center distance <output id="gap"></output></label><input id="away" type="range" min="2" max="8" value="3">
+<p id="numbers"></p>
+<div class="row"><button id="hunt">Hide a sphere</button><button id="reset">Free play</button></div>
+<p id="hint" role="status"></p>
+</section></div>
+<article id="notes"><h2>Can a fish feel a shape?</h2>
+<p>Turn off the lights and a knifefish still has a way to find things. A nearby object changes the voltage pattern across its skin. Scientists call that pattern an electric image. In experiments with <i>Apteronotus leptorhynchus</i>, researchers moved a metal sphere and measured the changes with electrodes.</p>
+<p>Try moving the metal sphere twice as far away. In this model the peak shrinks to a quarter and the hump spreads twice as wide. Now choose “Like water.” You can still see the ball. The electrical clue has vanished.</p>
+<details><summary>How the model works and what it leaves out</summary>
+<p>Freeze one instant of the fish’s alternating field. We approximate a small patch with a uniform field toward a straight sampling line in infinite water. The fish drawing is a guide. Its body does not affect the calculation. All lengths use sphere radii. The nine stops mark positions, not body measurements.</p>
+<p>With center distance d and offset x along the skin, the change in potential is Kd / (x² + d²)³⁄² in units of background field strength times radius. The peak readout multiplies this by 100. The graph marks any extra magnification. K = (s − 1)/(s + 2) for conductivity ratio s of sphere to water. Metal and insulator use ideal limits +1 and −½. Width spans half the peak magnitude on the full line. The field strokes follow the negative gradient of total potential outside the ball.</p>
+<p>The other half-cycle reverses signs. Real fish have curved bodies, changing fields and many receptors. The game assumes perfect readings and omits noise, detection thresholds and neural processing.</p>
+<p>Read <a href="https://www.rasnowpeak.com/brian/pub/objects.pdf">Brian Rasnow’s sphere experiments</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/16943504/">Babineau, Longtin and Lewis on body shape</a>.</p></details>
+</article></main><script src="current.js"></script></body></html>

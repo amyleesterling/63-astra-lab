@@ -598,10 +598,11 @@ $('human').setAttribute('aria-pressed',String(human));
 $('borrow').setAttribute('aria-pressed',String(!human));
 $('cellLink').href=$('humanModel').href='index.html#'+sense;
 $('cellLink').textContent='Explore '+({cold:'temperature',sight:'vision'}[sense]||sense);
-$('special').hidden=![0,1,2].includes(mode);
+$('special').hidden=![0,1,2,3].includes(mode);
 if(mode===0){$('special').href='flights.html';$('special').textContent='Three flights'}
 if(mode===1){$('special').href='echo.html';$('special').textContent='Open the echo chronometer'}
 if(mode===2){$('special').href='web.html';$('special').textContent='Open the listening-web challenge'}
+if(mode===3){$("special").href="current.html";$("special").textContent="Find a hidden sphere"}
 }
 function switchLens(next){
 if(next===human)return;
