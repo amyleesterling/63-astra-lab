@@ -207,3 +207,11 @@ header,.zoom,.edition{z-index:1}
  .photo .veil{background:linear-gradient(90deg,#001421f7,#001120ad 38%,transparent 62%),linear-gradient(#00122199,transparent 25%,transparent 64%,#001321c7)}
 }
 @media(prefers-reduced-motion:reduce){.photo #photograph.ready,button{transition:none}}
+#passage:not([hidden]){display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:24px;background:#b0f2ff;color:#062435;font-weight:700;padding:0 15px;white-space:nowrap;text-shadow:none}
+#passage:hover{background:white}
+.actions:has(#passage:not([hidden])){flex-wrap:wrap;gap:6px 10px}
+@media(max-width:430px),(max-width:1080px) and (orientation:landscape){
+ .actions:has(#passage:not([hidden])) #chapters button:before{width:10px}
+ .actions:has(#passage:not([hidden])) #forward,#passage:not([hidden]){padding:0 10px;font-size:14px}
+ .actions:has(#passage:not([hidden])){gap:5px}
+}

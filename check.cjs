@@ -929,3 +929,19 @@ console.log('Glasshouse Hill passed · 660 spreads, 60 memories and 60 landmarks
  })
  console.log('Quiet path verified · '+tips+' dendritic tips and '+forks+' alternate routes to shared forks.')
 }
+
+// One view spans the full sky. A flat air-to-water interface compresses it.
+{
+ const {apparent,sky}=require('./dist/earth/dive.js')
+ assert.equal(apparent(0),0)
+ assert.equal((2*apparent(90)).toFixed(1),'96.5')
+ assert.equal(apparent(68).toFixed(1),'43.8')
+ for(let i=1;i<=900;i++){
+  const angle=i/10
+  assert(apparent(angle)>apparent(angle-.1))
+  assert(apparent(angle)<angle)
+  assert(Math.abs(sky(apparent(angle))-angle)<.00001)
+ }
+ assert(earthHtml.includes('href="dive.html"'))
+ assert(fs.readFileSync('./dist/earth/dive.html','utf8').includes('./#calf'))
+}

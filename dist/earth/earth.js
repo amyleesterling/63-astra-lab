@@ -44,6 +44,7 @@ function show(i,j,force=false){
  $('driftButton').hidden=i!==2
  $('lensButton').hidden=i!==3
  $('identifyButton').hidden=!(i===0&&j===2)
+ $('passage').hidden=i!==0||j===2
  changePlate();
  refresh();
  if(fresh||reduced||photo&&cut){z=tz;cx=tx;cy=ty}

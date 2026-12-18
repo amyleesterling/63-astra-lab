@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A pocketful of sky · Earth, Elsewhere</title>
+<link rel="stylesheet" href="../lab.css">
+<link rel="icon" href="../star.svg">
+<style>
+*{box-sizing:border-box}
+body{color-scheme:dark;margin:0;color:#f2fbff;font:1rem/1.48 Body,system-ui,sans-serif;background:radial-gradient(ellipse at 27% 40%,#10516a,transparent 56%),linear-gradient(155deg,#072638,#020f1e 85%);min-height:100svh}
+a{color:#aaf3fa;text-underline-offset:.25em}
+header,main{width:min(92%,1320px);margin:auto}
+header,.row,label{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:1.25rem 0;font:1.35rem Display,Georgia,serif}
+header a{text-decoration:none;color:white}
+button{border:1px solid #bbe7ff62;background:#09203280;padding:.6em 1.08em;color:inherit;font:600 1rem Body,system-ui;min-height:46px;border-radius:50px;cursor:pointer}
+button:hover{border-color:white;background:#174255}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ffda88;outline-offset:4px}
+header button{font-size:.9rem}
+main{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(20rem,1fr);gap:5%;align-items:center;padding:1rem 0 3rem;min-height:80svh}
+figure{margin:auto;width:min(100%,74svh);text-align:center}
+canvas{display:block;width:100%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 1px #b9faff69,0 0 65px #28c0f32b,0 18px 60px #010d2280;cursor:crosshair;touch-action:pan-y}
+figcaption{margin-top:1.15rem;color:#b1e5f3;font-size:.95rem;font-variant-numeric:tabular-nums}
+section{max-width:31rem}
+small{font-size:.875rem;letter-spacing:.13em;font-weight:700;color:#90e6ed;text-transform:uppercase}
+h1{font:400 clamp(2.4rem,5vw,5.4rem)/1.04 Display,Georgia,serif;letter-spacing:-.045em;margin:.55rem 0 1.25rem;text-wrap:balance}
+em{color:#a7efff}
+p{margin:.6rem 0;text-wrap:pretty}
+#story{font-size:clamp(1.05rem,1.5vw,1.25rem);min-height:5.9em}
+label{margin-top:.8rem;font-weight:600}
+output{color:#ffe495;font-variant-numeric:tabular-nums}
+input{margin:0;width:100%;height:44px;accent-color:#ffdc80;cursor:pointer}
+.row{justify-content:start;flex-wrap:wrap;margin:.55rem 0 1.2rem}
+#go{background:#b7f7ff;color:#022437;min-width:7.25rem}
+#go:hover{background:white}
+details{color:#c0dce9}
+summary{cursor:pointer;padding:.5rem 0;color:#aeedf7;font-weight:600}
+#meet{display:inline-block;padding:.6rem 0}
+@media(max-width:800px) and (orientation:portrait),(max-width:650px){
+ header{padding:.65rem 0;font-size:1.12rem}
+ main{display:block;width:min(90%,32rem);padding-top:.55rem}
+ figure{width:min(100%,42svh)}
+ figcaption{margin:.65rem -1rem 1rem;font-size:.875rem}
+ h1{font-size:clamp(1.85rem,8vw,2.65rem);margin:.25rem 0 .5rem}
+ #story{font-size:1rem;min-height:0}
+ .row{margin:.2rem 0 .7rem}
+}
+@media(orientation:landscape) and (max-height:600px){figure{position:sticky;top:.5rem;align-self:start;margin:0 auto}}
+</style>
+</head>
+<body>
+<header><a href="./#pacific">Earth, <em>Elsewhere</em></a><button id="motion">Pause motion</button></header>
+<main>
+<figure>
+<canvas width="800" height="800" id="dome" role="img" aria-label="Looking up at a seabird. A gold ring marks your guess."></canvas>
+<figcaption id="view">Above the Pacific · 180° of sky</figcaption>
+</figure>
+<section>
+<small id="flight">North Pacific</small>
+<h1>A pocketful <em>of sky</em></h1>
+<p id="story" role="status">Look straight up. Where will the bird appear when you dip underwater?</p>
+<label for="angle">Your ring from overhead <output id="readout" for="angle">26°</output></label>
+<input id="angle" type="range" min="0" max="90" value="26" aria-label="Guess the bird’s angle from straight up in degrees">
+<div class="row"><button id="go">Dive</button><button id="new">New flight</button></div>
+<details>
+<summary>Why does the sky fit in a circle?</summary>
+<p>Imagine a hundred friends standing all around a pool. From underwater, you could see them gathered around the edge of one bright circle. Light bends toward the vertical as it enters water. Near the horizon it bends the most.</p>
+<p>That circle is <strong>Snell’s window</strong>. Beyond it, the surface acts like a mirror. Look for the little fish reflected there. Go deeper and the circle spans the same angle, even as the patch of surface you see through grows.</p>
+<p>This invented view uses a flat sea, distant sky and an index ratio of 1.34 for water to air. For each angle from straight up, we divide its sine by 1.34 and take the inverse sine. Each degree gets the same radial space. The dive slows the change so you can follow it. The fish, bird size and shimmer are illustrations. Real waves can break up the rim.</p>
+<p><a href="https://www.mdpi.com/1999-5903/14/8/236">The optics of a flat surface</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/25967842/">Measurements in waves</a></p>
+</details>
+<a id="meet" href="./#calf">Swim with the humpbacks</a>
+<noscript><p>Enable JavaScript to place the ring and dive.</p></noscript>
+</section>
+</main>
+<script src="dive.js"></script>
+</body></html>
