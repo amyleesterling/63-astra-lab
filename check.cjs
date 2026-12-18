@@ -894,3 +894,38 @@ console.log('Glasshouse Hill passed · 660 spreads, 60 memories and 60 landmarks
  assert(gardenJs.includes("location.hash==='#socks'")&&gardenJs.includes('place=[f.places?.socks'))
  console.log('Sock Sea passed · 648 spreads, 54 distinct harbors and 54 Fig memories.')
 }
+{
+ const {cells,passageTree}=vm.runInNewContext(read('dist/forest/cells.js')+'\n'+read('dist/forest/passage-model.js')+'\n({cells,passageTree})')
+ let tips=0,forks=0
+ cells.forEach((c,i)=>{
+  const tree=passageTree(c),parents=new Set(c.map(v=>v[4]))
+  for(const type of [3,4]){
+   const longest=tree.route(tree.longest(type))
+   assert.equal(-longest.start,type===4?[7476,7546,5711][i]:[1399,1392,2405][i])
+   assert.equal(longest.end,[960,210,1209][i])
+   assert.equal(longest.ids.filter(j=>c[j][6]===2).length,[80,13,101][i])
+  }
+  c.forEach((v,tip)=>{
+   if(v[6]<3||parents.has(tip))return
+   tips++
+   const p=tree.route(tip)
+   p.ids.forEach((j,k)=>{
+    if(k){
+     assert(p.marks[k]>p.marks[k-1])
+     assert(p.marks[k]<=0?c[p.ids[k-1]][4]===j:c[j][4]===p.ids[k-1])
+    }
+    assert(p.at(p.marks[k]).every((x,n)=>x===c[j][n]))
+   })
+   for(const f of p.forks){
+    forks++
+    const alt=tree.route(f.alt)
+    assert(!parents.has(f.alt))
+    assert.equal(f.branch.at(-1),f.id)
+    assert.equal(alt.ids.find(j=>p.ids.includes(j)),f.id)
+    assert.deepEqual(alt.ids.slice(alt.ids.indexOf(f.id)),p.ids.slice(p.ids.indexOf(f.id)))
+    assert.deepEqual(alt.at(f.d),p.at(f.d))
+   }
+  })
+ })
+ console.log('Quiet path verified · '+tips+' dendritic tips and '+forks+' alternate routes to shared forks.')
+}

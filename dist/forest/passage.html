@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030b1c"><title>One quiet path · The Electric Forest</title>
+<link rel="icon" href="../star.svg"><link rel="stylesheet" href="../lab.css">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f2faff;background:#030b1c;font:1rem/1.46 Body,sans-serif}
+main{max-width:1500px;margin:auto;padding:0 clamp(12px,3vw,48px) 2rem}
+nav,header,.row,.info,.keys{display:flex;align-items:center;gap:.5rem;justify-content:space-between}
+nav{padding:1rem 0}nav a{display:flex;align-items:center;gap:.6rem;color:#deeeff;text-decoration:none}
+a{color:#a5e6fe;text-underline-offset:.23em}
+article{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(350px,1fr);gap:clamp(1rem,3vw,3rem);align-items:center}
+figure{margin:0;position:relative;isolation:isolate;overflow:hidden;border-radius:24px;border:1px solid #84c9ec30;background:radial-gradient(ellipse at 45% 55%,#0b3551,transparent 55%),radial-gradient(ellipse at 80% 15%,#211b48,transparent 60%),#020817}
+canvas{display:block;width:100%;height:clamp(480px,79dvh,940px)}
+#bar{position:absolute;bottom:17px;right:20px;border-bottom:2px solid #caf5ff;white-space:nowrap;color:white;font-size:.9rem;text-align:center;text-shadow:0 1px 4px black}
+#view{position:absolute;top:14px;right:14px;background:#04172df2}
+h1,h2{font:400 clamp(2rem,3.7vw,4rem)/1.06 Display,serif;letter-spacing:-.045em;margin:0 0 1rem}
+h2{font-size:1.6rem;margin:1.2rem 0 .35rem}
+p{color:#c9daf1;margin:0 0 1rem}
+button,select{cursor:pointer;color:#e3f4ff;font:inherit;border-radius:26px;border:1px solid #94c3ec55;background:#0b1b34;min-height:44px;padding:.48rem .85rem}
+select{appearance:none;background:#0b1b34 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3E%3Cpath d='M1 1L7 8L13 1' stroke='%23adf6ed' fill='none'/%3E%3C/svg%3E") no-repeat right .9rem center;padding-right:2.2rem;width:100%}
+button:hover:enabled{border-color:#abfaff}button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true],#view[aria-pressed=true]{background:#21405e;border-color:#86ebe9}
+:focus-visible{outline:3px solid #ffdf93;outline-offset:3px}
+.row button,.keys button{flex:1;padding-inline:.35rem;font-size:.94rem}
+.row{margin-top:.6rem}#play{background:#a1f6ea;color:#042638;font-weight:700;flex:1.4}
+#reading{font-variant-numeric:tabular-nums;color:#a4fff3}
+.info{margin-top:1.4rem;font-size:.94rem}input{display:block;width:100%;margin:0;height:44px;accent-color:#9dfcef;cursor:pointer}
+#fork{border-color:#ebacf9;color:#f5c9fa;width:100%}
+#story{min-height:10.5rem}#story p{margin-bottom:.6rem}
+footer{margin:1.5rem 0;color:#bed0e8;font-size:.94rem}details{max-width:780px;margin-top:.8rem}summary{cursor:pointer;color:#b5ece7;padding:.4rem 0}
+@media(max-width:840px){article{display:block}main{max-width:640px}nav{padding:.65rem 0}canvas{height:clamp(254px,42dvh,510px)}h1{font-size:1.85rem;margin:.75rem 0 .4rem}#story{min-height:0}#story h2{font-size:1.32rem;margin-top:.85rem}.info{margin-top:.6rem}#view{top:7px;right:7px;font-size:.875rem}#bar{bottom:8px;right:14px}.intro{margin-bottom:.65rem}.row,.keys{gap:.3rem}.keys button,.row button{font-size:.88rem}select{font-size:.94rem}}
+@media(max-height:510px) and (orientation:landscape){article{display:grid;grid-template-columns:1fr 1fr;align-items:start}figure{position:sticky;top:5px}canvas{height:90dvh}main{max-width:none}}
+</style></head>
+<body><main>
+<nav><a href="./"><img alt="" width="26" src="../star.svg">Electric Forest</a><a href="xr.html">Web VR</a></nav>
+<article>
+<figure><canvas id="cell" role="img" aria-label="Projected neuron with a turquoise route to the soma and a gold axon. The white ring marks your position."></canvas>
+<button id="view" aria-pressed="false">Follow camera</button><span id="bar"></span></figure>
+<section aria-label="Path controls">
+<h1>One quiet path</h1>
+<p class="intro">Follow one branch inward. Stop at a fork and see which other tip shares your way home.</p>
+<div class="info"><output id="reading" aria-live="off"></output><span id="count"></span></div>
+<input type="range" id="distance" aria-label="Position along the tracing" step="1">
+<div class="keys"><button id="play">Play</button><button id="next">Next fork</button><button id="body">Soma</button></div>
+<div id="story" aria-live="polite"><h2 id="chapter"></h2><p id="caption"></p><button id="fork" hidden>Start at the other tip</button></div>
+<select id="specimen" aria-label="Mouse visual cortex specimen">
+<option>485574832 · Layer 5</option><option>486111903 · Layer 5</option><option>479704527 · Layer 4</option></select>
+<div class="row"><button id="crown">Crown</button><button id="side">Side branch</button><button id="restart">Restart</button></div>
+</section></article>
+<footer>Mouse visual cortex · <a id="file" href="https://celltypes.brain-map.org/">Allen Institute for Brain Science</a> · <a href="https://alleninstitute.org/legal/terms-of-use">Noncommercial use</a> · <a href="harp.html">Play the branch harp</a>
+<details><summary>How to read the light and the distances</summary>
+<p>The tree comes from the Allen Cell Types Database (2015). Each starting route uses the longest traced apical or basal path. At a fork the pink dots lead to the longest tip on another arm. Two lines can cross in this view without joining. We count only junctions recorded in the tree.</p>
+<p>The ruler measures the flat projection. The numbers follow the original three-dimensional paths to the center of the cell body, including the short distance inside it. Between stored points we interpolate along simplified lines. We enlarge thin branches for visibility.</p>
+<p>The light is a reading guide. The pace is invented. Real voltage changes can fade or spread in several directions. The gold section lets you explore a possible output if enough inputs bring the neuron to threshold. These reconstructions tell us neither whether that happened nor where the axon connects.</p></details></footer>
+</main><script src="cells.js"></script><script src="passage-model.js"></script><script src="passage.js"></script></body></html>
