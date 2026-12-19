@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080922">
+<title>The Missing Moon · Museum of Borrowed Senses</title>
+<link rel="icon" href="../star.svg"><link rel="stylesheet" href="../lab.css">
+<link rel="stylesheet" href="moon.css">
+<script defer src="echo-model.js"></script><script defer src="moon-model.js"></script><script defer src="moon.js"></script>
+</head>
+<body>
+<header><a href="pond.html"><img src="../star.svg" alt="" width="29">Animal Pond</a><a href="#notes">How the clues work</a></header>
+<main>
+<section id="quest" aria-labelledby="title">
+<div id="intro">
+<div class="sky"><span id="orb" aria-hidden="true"></span><span id="stage"></span></div>
+<h1 id="title" tabindex="-1">The Missing Moon</h1>
+<p id="tale">The pond borrowed the moon and forgot to put it back. Three pieces hide among eight flowers.</p>
+<div id="lenses" role="group" aria-label="Borrow a sense">
+<button>Bee</button><button>Bat</button><button>Knifefish</button><button>Human</button>
+</div>
+<div id="clue" aria-live="polite"></div>
+</div>
+<div id="map">
+<svg id="return" hidden viewBox="0 0 640 390" role="img" aria-label="A full moon over pine trees, reflected in gold ripples between violet flowers"></svg>
+<div id="ripple" aria-hidden="true"></div>
+<div id="flowers" role="group" aria-label="Flower observations"></div>
+<div class="caption"><span id="kind"></span><span id="count"></span></div>
+</div>
+<div id="actions">
+<p id="message" role="status"></p>
+<button id="help">A hint</button>
+<button id="next" hidden></button>
+</div>
+<noscript>Turn on JavaScript to borrow the three senses.</noscript>
+</section>
+<article id="notes">
+<p class="eyebrow">Field notebook</p>
+<h2>Why three animals?</h2>
+<p>Imagine each flower has a little reflector above it and a bead hanging underwater. Every combination occurs once. The bee can narrow eight flowers to four. The bat can narrow those four to two. Only the fish can tell those twins apart. Change the order and the puzzle still works.</p>
+<p>We made up this pond. The flowers are arranged like a notebook of separate observations. Their places on the page don’t tell you how far away they are. The teamwork is part of the story.</p>
+<h3>Above the petals · bumblebee</h3>
+<p>Some bumblebee receptors are sensitive to ultraviolet light. Our eyes usually miss it. We drew glowing rings and rays to mark where imaginary petals reflect more UV. Your screen shows a color key. Nobody knows exactly how the flowers would look to a bee.</p>
+<p><a href="flights.html">Fly with a bee</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/20711523/">Bumblebee receptor measurements</a></p>
+<h3>In the air · bat</h3>
+<p>Read each strip from left to right. The gold pulse is a call. The white pulse is its echo. A longer gap means a longer trip. Sound travels to the reflector and back. With sound travelling through air at 343 metres per second, a 40 cm trip each way takes 2.33 milliseconds in all. At 80 cm each way it takes 4.66 milliseconds. We show one reflector at a time and leave out other echoes. Pulse shapes are symbols.</p>
+<p><a href="echo.html">Time an echo</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6564721/">Kick and Simmons on echo delay</a></p>
+<h3>Beneath the flower · knifefish</h3>
+<p>A weakly electric fish makes an electric field. A nearby object can change the voltage along its skin. Each curve shows a separate pass by one bead. We freeze the field at the same instant in its cycle. In this model a conductor gives a hump and an insulator gives a dip. At the opposite phase the signs reverse. These are graphs of voltage changes, not pictures seen by a fish.</p>
+<p><a href="current.html">Move the bead</a> · <a href="https://www.rasnowpeak.com/brian/pub/objects.pdf">Rasnow’s sphere experiments</a></p>
+<footer><a href="#quest">Back to the moon</a><a href="index.html">Explore human senses</a></footer>
+</article>
+</main>
+</body></html>

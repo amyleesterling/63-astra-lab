@@ -96,6 +96,7 @@ article{padding:1rem 1.1rem}
 .inGarden footer{background:linear-gradient(transparent,#080f24c9 13%,#030c1cf7 77%)}
 @media(max-width:520px){.inGarden #task{min-height:4.35em}.inGarden h2{font-size:clamp(25px,8vw,32px)}}
 @media(max-height:620px) and (orientation:landscape){.inGarden #task{min-height:1.65em}.inGarden #extras{position:static;justify-content:center}.inGarden #extras :is(a,button){min-height:30px}}
+#moonQuest{pointer-events:auto;color:#ffe6a5;text-decoration:underline;text-underline-offset:4px;display:inline-block;padding-block:12px;margin-block:-12px;position:relative}
 </style>
 <link rel="icon" href="../star.svg"></head>
 <body>
@@ -112,7 +113,7 @@ article{padding:1rem 1.1rem}
 <button id="borrow" aria-pressed="true">Animal clues</button><button id="human" aria-keyshortcuts="H" aria-pressed="false">Human clues</button>
 </div>
 <div id="field"><div id="flowers" role="group" aria-label="Select flowers" hidden><button></button><button></button><button></button></div><div id="readout" role="status"></div></div>
-<footer><div class="kicker"><span id="animal"></span><small id="score"></small></div><h2 id="ability"></h2><p id="task" aria-live="polite"></p><p id="extras"><button id="details">How it works</button><button id="shuffle" hidden>New pair</button><a id="special" href="echo.html" hidden>Open the echo chronometer</a><a id="cellLink" href="index.html#sight">Human sight</a></p>
+<footer><div class="kicker"><span id="animal"></span><small><a href="moon.html" id="moonQuest">Moon quest</a></small></div><h2 id="ability"></h2><p id="task" aria-live="polite"></p><p id="extras"><button id="details">How it works</button><button id="shuffle" hidden>New pair</button><a id="special" href="echo.html" hidden>Open the echo chronometer</a><a id="cellLink" href="index.html#sight">Human sight</a></p>
 <nav aria-label="Choose a creature"><div id="tray"></div></nav></footer>
 <canvas id="pond" tabindex="0" role="application" aria-describedby="task" aria-label="Interactive pond. Use left and right for creatures. Press Enter to try their senses. Press H to compare with humans."></canvas>
 </main>
@@ -120,7 +121,7 @@ article{padding:1rem 1.1rem}
 <article><h3 id="species"></h3><p id="fact"></p><p id="model" class="sub"></p><a id="paper" target="_blank" rel="noopener">Read the research</a>
 <p class="sub">This imaginary pond brings animals from different places together. Colors, sounds and timing translate their signals into something we can explore. How the world feels to them is still their secret.</p>
 <section class="compare"><h4>What about us?</h4><p id="humanFact"></p><a id="humanPaper" target="_blank" rel="noopener">Human senses research</a><a id="humanModel" href="index.html">Visit the human gallery</a></section>
-<div id="list"></div><p class="sub" id="saved">Diamonds mark discoveries on this device. Use left and right to switch creatures, H to compare with humans and Enter to try an interaction. Discoveries count in Animal clues.</p></article></dialog>
+<p id="score"></p><div id="list"></div><p class="sub" id="saved">Diamonds mark discoveries on this device. Use left and right to switch creatures, H to compare with humans and Enter to try an interaction. Discoveries count in Animal clues.</p></article></dialog>
 <script src="pond.js"></script>
 </body>
 </html>

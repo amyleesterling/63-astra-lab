@@ -1023,3 +1023,43 @@ console.log('Glasshouse Hill passed · 660 spreads, 60 memories and 60 landmarks
  assert.equal(N.csv(F,replay).trim().split('\n').length,1201)
  console.log('Two pasts passed · 600 paired oceans and futures, 1,200 direct rescoring checks.')
 }
+
+{
+ const q=require('./dist/senses/moon-model.js')
+ const ball=require('./dist/senses/current.js')
+ for(const x of [-6,-1,0,1,6])for(const b of [0,1])
+  assert.equal(q.signal(x,b),ball.voltage(x,2,b?1:-.5))
+ assert.equal(q.label(0,1),'2.33 ms')
+ assert.equal(q.label(2,1),'4.66 ms')
+ const orders=[[0,1,2],[0,2,1],[1,2,0],[1,0,2],[2,1,0],[2,0,1]]
+ for(let goal=0;goal<8;goal++)for(const order of orders){
+  for(const round of [0,1]){
+   let s=q.open(round,()=>goal/8)
+   assert.equal(s.goal,goal)
+   assert.equal(new Set(s.flowers).size,8)
+   const visible=()=>s.flowers.filter(c=>q.remains(s,c))
+   let n=8
+   for(const lens of order){
+    s=q.turn(s,3)
+    assert.equal(q.choose(s,s.flowers.indexOf(goal)),s)
+    s=q.turn(s,lens)
+    const choices=visible().filter(c=>q.label(c,lens)===q.label(goal,lens))
+    assert.equal(choices.length,n/=2)
+    const wrong=visible().find(c=>!choices.includes(c))
+    assert.equal(q.choose(s,s.flowers.indexOf(wrong)),s)
+    s=q.choose(s,s.flowers.indexOf(choices[0]))
+    assert.deepEqual(visible(),choices)
+   }
+   assert(s.done)
+   assert.deepEqual(visible(),[goal])
+  }
+  let s={...q.open(2,()=>goal/8),seen:0}
+  for(const lens of order){
+   assert.equal(q.choose(s,s.flowers.indexOf(goal)),s)
+   s=q.turn(s,lens)
+  }
+  s.flowers.forEach((c,i)=>assert.equal(q.choose(s,i).done,c===goal))
+ }
+ for(const page of ['index','pond'])assert(read('dist/senses/'+page+'.html').includes('href="moon.html"'))
+ console.log('Missing Moon passed · 8 targets × 6 orders × 3 rounds, human comparison, echo timing and electric profiles.')
+}
