@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two pasts, one paddle · The First Tomorrow</title>
+<link rel="icon" href="../../star.svg">
+<link rel="stylesheet" href="../../lab.css"><link rel="stylesheet" href="../experiment.css">
+<link rel="stylesheet" href="tide.css"><link rel="stylesheet" href="nine.css">
+<script defer src="../../tomorrow/replay.js"></script><script defer src="fork.js"></script>
+<script defer src="nine.js"></script><script defer src="nine-view.js"></script>
+</head>
+<body>
+<header><a href="../#bridge"><img src="../../star.svg" width="34" height="34" alt="">Shape of a Memory</a><a href="fork.html">The midnight fork</a></header>
+<main>
+<p class="label">The First Tomorrow · Inside experiment 05</p>
+<h1>Two pasts, one paddle</h1>
+<p class="lead">Pip learned to catch lunch with a paddle that swings left or right. Then the ocean’s rule flipped. Why did Pip still beat a coin toss? The clue is hiding at <strong>+9</strong>.</p>
+<div class="benchTide">
+<section class="game" aria-label="Compare two paths in ocean 011200">
+<div class="row"><strong>Motion kept</strong><div class="modes" id="fraction"><button aria-pressed="true">⅝</button><button aria-pressed="false">¼</button></div></div>
+<svg viewBox="0 0 344 206" id="paths" role="img"></svg>
+<div id="steps" role="group" aria-label="Inspect a splash"><button>Start</button><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
+<div id="detail" aria-live="polite"></div>
+<p class="small">Tap a numbered splash to rewind. Each push adds eight ticks to the left or right after the paddle loses some motion. Drop any fraction before adding the push.</p>
+</section>
+<section class="story">
+<p class="label"><a href="../../tomorrow/?world=011200#watch">Ocean 011200</a> · Two moments</p>
+<h2>Which way was lunch two meals ago?</h2>
+<p>In training, lunch usually copied the side from two meals ago. In Reverse, it usually goes the other way. Look at splash <b>4</b> in each trail. “L” means left and “R” means right. That fourth splash is the meal the ocean uses next.</p>
+<div class="pairRow"><span>Training · before meal 25</span><b>Left</b></div>
+<div class="pairRow"><span>Reverse · before test meal 4</span><b>Right</b></div>
+<p id="story" aria-live="polite"></p>
+</section>
+</div>
+<section class="trial" id="test">
+<h2>Change two guesses</h2>
+<p class="lead">This test always keeps five eighths of the motion. Pip has a list of guesses, one for each paddle reading. Turn two guesses around and replay the very same lunches.</p>
+<div class="benchTide">
+<div class="plot">
+<div id="future" class="modes" role="group" aria-label="Future"><button aria-pressed="false">Return</button><button aria-pressed="true">Reverse</button><button aria-pressed="false">Random</button></div>
+<p id="water"></p>
+<div class="modes" id="batch" role="group" aria-label="Ocean sample"><button aria-pressed="true">First 100</button><button aria-pressed="false">Next 100</button></div>
+<p class="small" id="sample"></p>
+<div id="edit" class="modes" role="group" aria-label="Guesses to flip"><button aria-pressed="true">Flip ±9</button><button aria-pressed="false">Flip ±3</button></div>
+<p class="small">Flip ±9 changes left to right and right to left at +9 and −9. Try ±3 as a comparison. Both edits change two entries. The paddle visits them at different rates.</p>
+</div>
+<div class="plot" aria-live="polite" aria-atomic="true" id="result"><p>Replaying the first 100 oceans…</p></div>
+</div>
+</section>
+<section class="notes">
+<h2>Two flips can cancel</h2>
+<p>In the first 100 oceans, when the dial read ±9 in training, the older meal was on the <strong>opposite</strong> side from the pointer 923 times out of 1,046. Pip learned to reach against the pointer. In Reverse, the older meal was on the <strong>same</strong> side as the pointer 8,251 times out of 8,267, and the rule told lunch to go the other way. Pip’s old habit worked again.</p>
+<p>What if we could make just those guesses as useful as a fair coin? In Reverse, the expected score would fall to <b>45.17%</b>. That’s how much those two entries matter here. Pip never learns that the ocean changed.</p>
+<details><summary>Did the explanation survive a second test?</summary>
+<p>We picked ±9 after inspecting the first 100 oceans. For the next 100 we asked whether flipping ±9 in Reverse would cost more than 15 percentage points and take accuracy below 50%. We also expected a shift under 8 points in either direction for ±3, and under 5 in Return and 2 in Random for ±9. A miss on any threshold challenges that part of the explanation. These are exploratory checks.</p>
+<p>In the second sample, Reverse fell from 57.97% to 34.17% for ±9. The ±3 edit gained 1.30 points. The ±9 edit lost 2.30 points in Return and 0.15 in Random. These comparisons use point estimates. The displayed ranges are approximate 95% intervals for paired differences, mean ± 1.96 sample standard errors across 100 oceans, without correction for multiple tests.</p>
+</details>
+<details><summary>What stayed fixed?</summary>
+<p>This is a toy model. We use the <a href="fork.html">midnight fork’s exact rules</a> with a signed seven-bit dial. We train on 256 lunches per world, freeze the guesses and score the next 256. The original evolved bit never enters the paddle. Only the side sequence comes from <a href="../../tomorrow/#atlas">The First Tomorrow</a>.</p>
+<p>We keep the same 128 table entries, 512 updates and 4,096 absolute drive ticks. Flipping changes two outputs after training, including any tie defaults. It cannot affect the trace or where lunch falls. Change, the mirror-symmetric reader, and Latest, which forgets all earlier pushes, keep their original tables. None of this prices heat or proves a physical law.</p>
+<p>The first batch uses worlds 011200–011299. The second uses 023700–023799, with different seeds at the same 90% copy probability. The original cost row changes but is ignored here. Random takes its test half from the matching fair world 7,500 IDs ahead. Reverse inverts each copy decision relative to its own history.</p>
+</details>
+<details><summary>Check the arithmetic and get the data</summary>
+<p>For each ocean count the visits to the selected pair and how many were wins. After a flip, those wins become misses and the misses become wins. Add visits minus twice the wins to the old total. For the coin estimate replace the wins with half the visits. The coin is an expectation, with no extra simulation.</p>
+<p>Save <a href="nine.js" download>nine.js</a>, <a href="fork.js" download>fork.js</a> and <a href="../../tomorrow/replay.js" download>replay.js</a> together. Run <code>node nine.js &gt; nine.csv</code>. Each row covers one world, future and pair. Opposite means opposite the sign of the dial. The first two training turns have no older meal and cannot reach either pair.</p>
+<button class="download" id="csv">Download all 1,200 rows · CSV</button>
+<p>For background, see <a href="https://www.nature.com/articles/srep00514">Dambre and colleagues on memory in dynamical systems</a> and <a href="https://doi.org/10.1103/PhysRevLett.109.120604">Still and colleagues on prediction</a>. The paddle and Pip are our inventions.</p>
+</details>
+</section>
+</main>
+<footer><a href="fork.html">Play the midnight fork</a><a href="../../tomorrow/#build">Meet Pip</a></footer>
+</body></html>

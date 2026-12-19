@@ -993,3 +993,33 @@ console.log('Glasshouse Hill passed · 660 spreads, 60 memories and 60 landmarks
  assert.equal(F.csv(replay).trim().split('\n').length,7201)
  console.log('Midnight fork passed · 76,800 older sides, matched starts, reversal, symmetry and 7,200 CSV rows.')
 }
+
+{
+ const F=require('./dist/memory/tide/fork.js'),N=require('./dist/memory/tide/nine.js')
+ const replay=vm.runInNewContext(read('dist/tomorrow/replay.js')+'\nreplayWorld',{Math,Uint32Array,Uint8Array})
+ for(const k of [2,5]){
+  const {paths,bet}=N.twins(F,replay,k)
+  assert.equal(paths[0][5],k===5?9:7)
+  assert.equal(paths[1][5],9)
+  assert.equal(bet.bet,k===5?-1:1)
+  assert.equal(bet.meal,-1)
+ }
+ for(const start of N.ids)for(let mode=0;mode<3;mode++){
+  const rows=N.measure(F,replay,start,mode)
+  for(const r of rows){
+   const source=F.run(r.id,mode,5,replay,true)
+   for(const [p,n] of [9,3].entries()){
+    const edited=source.scores[0].rows.filter(a=>(Math.abs(a.x)===n?-a.bet:a.bet)===a.meal)
+    assert.equal(edited.length,r.counts[p].flipped)
+   }
+  }
+  const z=N.report(rows,0)
+  if(mode===1){
+   assert(z.mean < -15 && z.flipped<12800)
+   assert(Math.abs(N.report(rows,1).mean)<8)
+   assert.equal(z.flipped,start===11200?8458:8748)
+  }else assert(Math.abs(z.mean)<(mode===0?5:2))
+ }
+ assert.equal(N.csv(F,replay).trim().split('\n').length,1201)
+ console.log('Two pasts passed · 600 paired oceans and futures, 1,200 direct rescoring checks.')
+}

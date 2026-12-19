@@ -1,0 +1,30 @@
+.benchTide{grid-template-columns:1.05fr 1fr;gap:clamp(1rem,4vw,3.5rem);align-items:center}
+.lead{margin:1.2rem 0 2rem}
+.game{background:radial-gradient(ellipse at 25% 30%,#143657,transparent 65%),#051126}
+#paths{display:block;width:100%;margin:.7rem 0}
+#paths text{fill:#bcd3f3;font:16px Body,sans-serif}
+#steps{display:grid;width:94.19%;margin-left:-1.16%;grid-template-columns:repeat(6,1fr)}
+#steps button{font-size:.94rem;border-radius:24px;min-height:44px;color:#bfdbfd;border:1px solid transparent}
+#steps [aria-pressed=true]{color:var(--gold);background:#ffe4a016;border-color:var(--gold)}
+#detail{text-align:center;min-height:5rem;margin:1rem 0;font-size:1rem}
+#detail .row{margin-bottom:.6rem;color:#76ffe7}
+#detail span:last-child{color:#d4baff}
+#detail b{font-size:1.18rem}
+#fraction button{font-size:1.28rem;padding:.35rem 1.2rem}
+.story p,.pairRow{font-size:1.08rem}
+.pairRow{display:flex;justify-content:space-between;gap:.5rem;padding:.8rem 0;border-top:1px solid var(--rule);color:#76ffe7}
+.pairRow+.pairRow{color:#d4baff}
+#story,#result strong{color:var(--gold)}
+.trial{margin:3.4rem auto 0;border-top:1px solid var(--rule)}
+.trial .benchTide{align-items:stretch;gap:1rem}
+.trial button{flex:1}
+#edit{margin-top:1.6rem}
+#result{color:#eaf3ff;line-height:1.5}
+.score{margin-top:1rem}
+.score b{float:right}
+.score div{position:relative;background:#284363;margin-top:.45rem;border-radius:9px}
+.score div:after{content:"";position:absolute;top:-4px;bottom:-4px;left:50%;width:2px;background:white}
+.score i{display:block;height:12px;border-radius:9px;transition:width .3s}
+.download{min-height:44px}
+code{overflow-wrap:anywhere}
+@media(max-width:840px){.benchTide{grid-template-columns:1fr}.story .label{margin-top:1.3rem}.trial .modes button{padding:.5rem .25rem}.trial .modes{flex-wrap:wrap}.game .row{flex-wrap:wrap}#detail{font-size:.94rem}footer{flex-wrap:wrap;gap:.65rem}}
