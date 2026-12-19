@@ -1094,3 +1094,31 @@ console.log('Glasshouse Hill passed · 660 spreads, 60 memories and 60 landmarks
  assert(gardenJs.includes("location.hash==='#reunion'")&&read('dist/journal/index.html').includes('../garden/#reunion'))
  console.log('Midnight Pear Tree passed · 120 invitation orders, two endings, ten Fig memories and five returning stories.')
 }
+{
+ const {cells,rulerTree}=vm.runInNewContext(read('dist/forest/cells.js')+'\n'+read('dist/forest/compare-model.js')+'\n({cells,rulerTree})')
+ const expected=[
+  [7476,41676,19,2,3,0],
+  [7546,47846,26,2,1,1],
+  [5711,55585,37,1,11,0]
+ ]
+ for(const [i,cell] of cells.entries()){
+  const all=rulerTree(cell),apical=rulerTree(cell,4),basal=rulerTree(cell,3)
+  assert.deepEqual([all.reach,all.length,...[500,3000,5000,7500].map(d=>all.marks(d).length)],expected[i])
+  assert.equal(apical.length+basal.length,all.length)
+  // Independently count live paths by changes at each fork and terminal.
+  const children=cell.map(()=>[])
+  for(const [j,a] of cell.entries())if(a[6]===3||a[6]===4)children[a[4]].push(j)
+  const change=new Int16Array(all.reach+2)
+  cell.forEach((a,j)=>{if(a[6]!==2)change[a[5]+1]+=children[j].length-(j?1:0)})
+  let live=0
+  for(let d=1;d<=all.reach+1;d++){
+   live+=change[d]
+   const dots=all.marks(d)
+   assert.equal(dots.length,live)
+   if(d%50===0)assert.equal(dots.length,apical.marks(d).length+basal.marks(d).length)
+  }
+  assert(all.edges.every(({a,b})=>a[5]<b[5]&&b[6]!==2))
+ }
+ assert(read('dist/forest/index.html').includes('href="compare.html"'))
+ console.log('Three trees passed · all 20,733 distance steps, fork and tip boundaries, six arbor totals and 12 preset counts.')
+}

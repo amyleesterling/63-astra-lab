@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Three trees, one ruler · The Electric Forest</title>
+<meta name="theme-color" content="#03091a">
+<link rel="icon" href="../star.svg"><link rel="stylesheet" href="../lab.css"><link rel="stylesheet" href="compare.css">
+</head>
+<body>
+<main>
+<nav><a href="./">‹ Electric Forest</a><a href="xr.html">Web VR ↗</a></nav>
+<header><h1>Three trees, <em>one ruler</em></h1>
+<p>Follow the same distance from each cell body. How many branches get a gold dot?</p></header>
+<section aria-label="Compare mouse neurons">
+<div id="filters" role="group" aria-label="Dendrites to measure">
+<button data-type="0" aria-pressed="true">All</button><button data-type="4" aria-pressed="false">Apical</button><button data-type="3" aria-pressed="false">Basal</button>
+</div>
+<figure>
+<div class="trio" id="counts">
+<div>A · Layer 5<b></b></div><div>B · Layer 5<b></b></div><div>C · Layer 4<b></b></div>
+</div>
+<canvas id="trees" aria-label="Three Allen Institute reconstructions at one scale. Drag sideways or use Turn to rotate all three. Counts above give matching points, even when dots overlap."></canvas>
+<figcaption><button id="turn">Turn 45°</button><span id="angle">0°</span><button id="zoom" aria-pressed="false">Zoom to dots</button><span id="bar"></span></figcaption>
+</figure>
+<div class="panel">
+<div class="row"><label for="distance">Along each branch <strong id="value"></strong></label><button id="play">Play sweep</button></div>
+<input type="range" min="1" max="7546" step="1" value="5000" id="distance">
+<div id="stops" role="group" aria-label="Jump to a distance"></div>
+<p id="insight"></p>
+<div class="sr" role="status" id="spoken"></div>
+</div>
+</section>
+<section class="unroll">
+<h2>What if we unrolled every branch?</h2>
+<p id="explain"></p>
+<div id="lengths"></div>
+<p class="fine">The bars use the same scale. Each long bar adds up the traced branches, counting shared stems once. The bright stripe shows the longest single route from the cell body.</p>
+</section>
+<footer>
+<details><summary>Where do the dots come from?</summary>
+<p>These are three individual pyramidal neurons from mouse visual cortex. A and B are from layer 5, C from layer 4. Three examples can show differences between cells. They can’t tell us what’s typical of an entire layer.</p>
+<p>Apical selects the main crown and its branches. Basal selects the branches around the base. All combines both. We leave out the axon. When you switch groups we refit the view, keeping a common scale across the three trees. Zoom to dots centers each view on its own marks and keeps the same magnification across all three. Playing the sweep restores the whole view. The scale bar measures the flat view. We made the lines and cell bodies thicker so you can find them.</p>
+<p>We measure along the original three-dimensional paths from the center of the cell body, including the short piece inside it. Distances in the exhibit are rounded to tenths of a micrometer. We interpolate dot positions on simplified lines. At a fork we count the incoming branch once. Just beyond it we count each child separately. A traced tip counts at its exact distance.</p>
+<p>The gold dots are ruler marks. Their speed is invented. They tell us about shape, not electrical activity or connections. Tracings may stop before a branch’s true end.</p>
+</details>
+<p>Adapted from the <a href="https://celltypes.brain-map.org/">Allen Institute for Brain Science, Allen Cell Types Database</a> (2015) · <a href="https://alleninstitute.org/legal/terms-of-use">Noncommercial use</a></p>
+<p>Original SWC files by specimen</p>
+<div class="files"><a href="https://api.brain-map.org/api/v2/well_known_file_download/496001063">A · 485574832</a>
+<a href="https://api.brain-map.org/api/v2/well_known_file_download/500961609">B · 486111903</a>
+<a href="https://api.brain-map.org/api/v2/well_known_file_download/491119550">C · 479704527</a></div>
+<p><a href="passage.html">Follow one path</a> · <a href="harp.html">Play the branch harp</a></p>
+</footer>
+</main>
+<script src="cells.js"></script><script src="compare-model.js"></script><script src="compare.js"></script>
+</body></html>
