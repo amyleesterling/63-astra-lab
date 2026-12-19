@@ -1122,3 +1122,43 @@ console.log('Glasshouse Hill passed · 660 spreads, 60 memories and 60 landmarks
  assert(read('dist/forest/index.html').includes('href="compare.html"'))
  console.log('Three trees passed · all 20,733 distance steps, fork and tip boundaries, six arbor totals and 12 preset counts.')
 }
+{
+ const trip=require('./dist/earth/expedition-model.js')
+ let routes=0
+ function visit(album){
+  if(album.length===4){
+   routes++
+   assert.deepEqual(trip.restore(JSON.parse(JSON.stringify(album))),album)
+   const p=album[1],j=1-p.j,{x,y}=trip.places[p.i].tasks[j]
+   const changed=trip.keep(album,{i:p.i,j,x,y})
+   assert.equal(changed.length,4)
+   assert.deepEqual(changed.map(q=>q.i),album.map(q=>q.i))
+   assert.equal(changed[1].j,j)
+   assert.deepEqual(trip.restore(album.concat(p)),[])
+   return
+  }
+  trip.places.forEach(({tasks},i)=>{
+   if(!album.some(p=>p.i===i))tasks.forEach(({x,y},j)=>visit(trip.keep(album,{i,j,x,y})))
+  })
+ }
+ trip.places.forEach(({file,link,tasks},i)=>{
+  assert(fs.existsSync('dist/earth/'+file+'.webp'))
+  assert(['./#flukes','./#seed','./#drift','./#lens'].includes(link))
+  tasks.forEach((t,j)=>{
+   assert(t.answers[t.key]&&t.source[1].startsWith('https://'))
+   assert(!trip.aim(t,500,380))
+   assert(trip.aim(t,Math.round(t.x/25)*25,Math.round(t.y/25)*25))
+   for(let x=0;x<=1000;x+=5)for(let y=0;y<=1000;y+=5){
+    if(!trip.aim(t,x,y))continue
+    const b=trip.crop({i,j,x,y})
+    assert(b.x>=0&&b.y>=0&&b.x+b.size<=1000&&b.y+b.size<=1000)
+    assert(t.x>b.x&&t.x<b.x+b.size&&t.y>b.y&&t.y<b.y+b.size)
+   }
+  })
+ })
+ assert.deepEqual(trip.restore([{i:1,j:0,x:0,y:0}]),[])
+ assert.deepEqual(trip.restore([{i:4,j:0,x:1,y:1}]),[])
+ visit([]);assert.equal(routes,384)
+ assert(earthHtml.includes('href="expedition.html"'))
+ console.log('Four small wonders passed · 384 routes, eight keyboard targets, crop bounds, album restoration and replacement.')
+}

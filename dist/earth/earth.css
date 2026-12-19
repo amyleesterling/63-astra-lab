@@ -215,3 +215,6 @@ header,.zoom,.edition{z-index:1}
  .actions:has(#passage:not([hidden])) #forward,#passage:not([hidden]){padding:0 10px;font-size:14px}
  .actions:has(#passage:not([hidden])){gap:5px}
 }
+.safari{display:inline-flex;align-items:center;gap:8px;padding:0 15px;min-height:44px;border:1px solid #befff5a1;border-radius:24px;color:#c4fff5;background:#03202edb;font-size:.94rem;font-weight:600;margin-bottom:12px}
+.safari:hover{background:#144453}
+@media(max-width:770px),(max-height:680px){.safari{margin-bottom:6px;font-size:.88rem;min-height:40px}}
