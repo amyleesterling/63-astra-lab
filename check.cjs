@@ -1063,3 +1063,34 @@ console.log('Glasshouse Hill passed · 660 spreads, 60 memories and 60 landmarks
  for(const page of ['index','pond'])assert(read('dist/senses/'+page+'.html').includes('href="moon.html"'))
  console.log('Missing Moon passed · 8 targets × 6 orders × 3 rounds, human comparison, echo timing and electric profiles.')
 }
+{
+ const supper=vm.runInNewContext(['art','places','sound','glass','socks','reunion'].map(n=>read('dist/garden/'+n+'.js')).join('\n')+'\n({reunionValid,reunionWords,reunionFact,reunionArt,supperLandmark,supperKeepsakes})')
+ const history={raincloud:{pick:1},birthday:{pick:0},harbor:{notes:[1,0,2]},glass:{p:10,dyes:[3,4],pick:1},socks:{p:11,code:[2,1,0],pick:0}}
+ const k=supper.supperKeepsakes(history),empty=supper.supperKeepsakes({})
+ assert.equal(k.tune.join(''),'102')
+ const facts=new Set(),seats=new Set()
+ function invite(order){
+  if(order.length<5){
+   for(let i=0;i<5;i++)if(!order.includes(i))invite([...order,i])
+   return
+  }
+  for(const pick of [0,1])for(let p=0;p<=10;p++){
+   const m={p,order:order.slice(0,p),pick:p<8?null:pick}
+   assert(supper.reunionValid(m))
+   for(const data of [k,empty])assert(supper.reunionWords(m,data).length>32)
+   if(order.join('')==='01234'){
+    if(p>=1&&p<=5)assert(supper.reunionWords(m,k).includes(['silver sail','paper crown','your tune','Fern','Star, heart, moon'][p-1]))
+    for(const data of [k,empty])assert(!/undefined|NaN|null/.test(supper.reunionArt(m,data)))
+   }
+   if(p===10){facts.add(supper.reunionFact(m));seats.add(supper.supperLandmark(m))}
+  }
+ }
+ invite([])
+ assert.equal(facts.size,10)
+ assert.equal(seats.size,2)
+ assert(!supper.reunionValid({p:2,order:[1,1],pick:null}))
+ assert(!supper.reunionValid({p:8,order:[0,1,2,3,4],pick:2}))
+ assert(Object.values(supper.supperKeepsakes({harbor:{notes:[5]},glass:{dyes:'?'}})).every(v=>v===null))
+ assert(gardenJs.includes("location.hash==='#reunion'")&&read('dist/journal/index.html').includes('../garden/#reunion'))
+ console.log('Midnight Pear Tree passed · 120 invitation orders, two endings, ten Fig memories and five returning stories.')
+}

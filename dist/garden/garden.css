@@ -74,3 +74,34 @@ form{display:grid;gap:18px;max-width:400px;margin:auto}input{padding:16px;border
 .sockReply{justify-content:space-between;min-height:44px}
 .socks button:disabled{opacity:.48;cursor:default}
 @media(max-width:650px){.socks .words{padding:15px;gap:9px}.socks .scene svg{height:min(30dvh,275px)}.socks:has(.sockKeys) .scene svg{height:min(23dvh,220px)}.socks .words p{font-size:1.06rem}.socks .words h2{padding:0;font-size:1.4rem}.socks .actions .pill{font-size:.94rem;padding:10px}.sockKeys button{padding:4px}}
+#reunion .tag{background:#fff4ca;bottom:81%}
+.reunion .scene{background:linear-gradient(#090e34,#413b91 39%,#173967 71%,#0c3556)}
+.reunion .words{gap:13px}
+.invitations{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.invitations small{flex-basis:100%;font-weight:bold}
+.invitations button{background:#f1ecff;border:1px solid #b4a4ea;color:#442976;min-height:44px;padding:8px 14px;font-size:1rem}
+.invitations button:hover{background:#fff0bd}
+@media(prefers-reduced-motion:no-preference){
+ .pearArrival{animation:pearIn .52s ease-out}
+ .supperSwing{transform-origin:0 -195px;animation:pearRock 3.5s ease-in-out infinite alternate}
+ @keyframes pearIn{from{transform:translateY(-38px);opacity:.3}}
+ @keyframes pearRock{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+}
+@media(max-width:650px){
+ .reunion .words{padding:15px;gap:10px}
+ .reunion .scene svg{height:min(34dvh,310px)}
+ .reunion:has(.invitations) .scene svg{height:min(29dvh,260px)}
+ .reunion .words h2{padding:0;font-size:1.34rem}
+ .reunion .words p{font-size:1.05rem}
+ .reunion .actions .pill,.invitations button{font-size:.94rem;padding:8px 10px}
+}
+.reunion .dingPlayer{margin:0}
+@media(max-width:650px){
+ .reunion:has(.dingPlayer) .scene svg{height:min(23dvh,220px)}
+ .reunion:has(.dingPlayer) .words{gap:6px;padding:12px}
+ .reunion .dingScore span{margin:2px 0}
+ .reunion .dingPlayer{display:flex;align-items:center;gap:8px}
+ .reunion .dingScore{flex:1;gap:3px;font-size:.8rem}
+ .reunion .dingPlayer .actions{gap:2px;flex-direction:column;max-width:105px}
+ .reunion #cupStatus:empty{display:none}
+}
