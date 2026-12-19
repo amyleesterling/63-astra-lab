@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The midnight fork · The First Tomorrow</title>
+<link rel="icon" href="../../star.svg"><link rel="stylesheet" href="../../lab.css">
+<link rel="stylesheet" href="../experiment.css"><link rel="stylesheet" href="tide.css">
+<link rel="stylesheet" href="fork.css">
+<script defer src="../../tomorrow/replay.js"></script><script defer src="../../tomorrow/creature.js"></script>
+<script defer src="fork.js"></script><script defer src="fork-view.js"></script>
+</head>
+<body>
+<header><a href="../#bridge"><img src="../../star.svg" width="34" alt="">Shape of a Memory</a><a href="../../tomorrow/#build">The First Tomorrow</a></header>
+<main>
+<p class="label">Experiment 05 · The midnight fork</p>
+<h1>Perfect memory. <em>Wrong ocean?</em></h1>
+<p class="lead">For 256 meals, Pip learned where to reach by watching a paddle. Lunch usually came back to the side it visited two turns ago. At midnight the ocean splits in three. Pip takes the same lessons into each.</p>
+<div class="modes" id="futures" role="group" aria-label="Choose what happens after midnight">
+<button aria-pressed="true">Return</button><button aria-pressed="false">Reverse</button><button aria-pressed="false">Random</button>
+</div>
+<p id="rule"></p>
+<div class="benchTide">
+<section class="game" aria-label="Play a meal">
+<div class="row"><a id="world" href="../../tomorrow/?world=011200#watch">Ocean 011200</a><button class="jump" id="another">Next ocean</button></div>
+<div class="water"><canvas role="img" id="pip" aria-label="Pip, an imaginary luminous drifter"></canvas>
+<div id="past"><span>Two ago <b></b></span><span>Last meal <b></b></span></div></div>
+<p id="reading"></p>
+<div class="bets"><button id="follow">Trust Pip</button><button id="oppose">Go opposite</button><button hidden id="more">Next meal</button></div>
+<p id="answer" role="status">Choose a side before lunch appears.</p>
+<div class="row"><label for="turn">Test meal <output id="number" for="turn"></output> of 256</label><button class="jump" id="first">Back to midnight</button></div>
+<input type="range" min="1" max="256" value="1" id="turn">
+</section>
+<section class="plot" aria-label="Compare readers">
+<div class="row"><strong>Correct guesses</strong><span class="small">100 oceans · 25,600 bets</span></div>
+<div id="bars" aria-live="polite">Replaying the oceans…</div>
+<div class="row"><label for="keep">Motion kept per splash</label><output id="amount" for="keep"></output></div>
+<input id="keep" type="range" min="0" max="7" value="2">
+<div class="row small"><span>Forget</span><button id="quarter" class="jump">Keep ¼</button><span>Keep ⅞</span></div>
+<p id="headline"></p>
+<p class="small">Direction feels left and right. Change feels whether the side stayed or switched. Latest feels direction but loses all earlier motion. Each learns its own bets.</p>
+<details><summary>How certain is the difference?</summary><p id="interval"></p><p>Each range is the paired mean difference in percentage points ± 1.96 sample standard errors across 100 oceans. These are approximate, pointwise 95% intervals. Meals in one ocean share history.</p></details>
+</section>
+</div>
+<section class="notes">
+<h2>Read the wake</h2>
+<p>Each splash adds eight ticks to the right or left after some of the previous motion fades. See how the two paddles moved before the meal above. Slide through time to inspect a different bet.</p>
+<div class="plot">
+<div class="row"><b id="clock"></b><span class="small">12 pushes before the bet</span></div>
+<svg id="wake" viewBox="0 0 360 144" role="img" aria-label="Paddle readings before the selected meal"></svg>
+<div class="row key"><span id="signed"></span><span id="even"></span></div>
+<p id="decode"></p>
+</div>
+<p>Try <button class="jump" id="example">the very first bet</button>. A right splash and then a left splash leave the paddle pointing left at −7. The last splash alone would give −8. That spare tick is a little piece of yesterday.</p>
+<p>Switch from Return to Reverse. The paddle, the training counts and Pip’s first guess all stay put. The meal changes sides. Even if you can reconstruct yesterday perfectly, you still have to decide whether yesterday’s rule holds.</p>
+<h2>What survived midnight?</h2>
+<p>With one quarter of the motion kept, a separate check recovered the older side on <b>all 25,600 turns in each future</b>. The trained Direction reader got 89.79% right in Return, 10.26% in Reverse and 50.00% in Random. The check reads the same trace as Pip but never supplies a guess.</p>
+<p>Try keeping <button class="jump" id="five">five eighths in Reverse</button>. Direction scored 57.29%. Even the claim that a reversed rule always makes the old reader worse than chance fails here. A different carry changes which histories share a reading and which readings Pip has seen.</p>
+<details><summary>What would overturn the result?</summary>
+<p>At ¼ carry we expect Direction to beat both controls in Return and lose to both in Reverse. Require each paired interval to sit entirely on the predicted side of zero. In Random require Direction to land within two percentage points of 50%. A failure on a fresh batch challenges the corresponding claim. These are exploratory checks chosen with the results in hand.</p>
+<p>The recall claim is stricter. One wrong older side at ¼ breaks it. From zero, the dial stays within ±10. Its sign follows the newest push, since at most two old ticks survive. After two pushes the leftover from the prior reading is always one or two ticks in its own direction. Subtract eight times the current sign to find it. At other carries we try this very same check, even when it fails. A zero remainder counts as right.</p>
+</details>
+<details><summary>How we split time and matched budgets</summary>
+<p>We reuse the 512 test meals in each of <a href="../../tomorrow/#atlas">The First Tomorrow’s</a> worlds 011200–011299. The first 256 now train each reader. The rest are held out. Return preserves the entire stream. Reverse flips every copy decision from meal 257 on, relative to the new branch’s own side two steps back. Its nominal copy rate is 10% instead of 90%. Random splices in the last 256 meals of the corresponding fair world 018700–018799. We keep the trace at the fork.</p>
+<div class="math">x′ = trunc(kx / 8) + 8u</div>
+<p>Start at zero. Drop fractions toward zero. Direction uses u = +1 for right and −1 for left. Change uses +1 for a repeat, −1 for a switch and +1 for the first push. Mirroring every meal leaves Change unchanged and reverses Direction. Both use the selected k. Latest uses Direction with k fixed at zero.</p>
+<p>All devices receive the same pair of side cues from the environment, including the prior side for detecting changes. That shared input stage is external. Each has one signed seven-bit dial, 512 updates, 4,096 absolute drive ticks and the same 128-entry table of left and right counts. During training we tally meals by the dial reading <b>before</b> the push. Freeze the table after training. Bet on the more frequent side, right if tied or unseen. Reveal lunch, then update. No future label or ocean name goes to the reader.</p>
+<p>This is a quantized model of a damped paddle. Only external drive and capacity are matched. Internal motion, lookup work and heat are unpriced. The original evolved bit and its costs are absent. We compare these new readers with one another. The result makes no claim about sentience, spacetime or a universal direction of energy flow.</p>
+</details>
+<details><summary>Reproduce the 7,200 results</summary>
+<p>Save <a href="fork.js" download>fork.js</a> and the original <a href="../../tomorrow/replay.js" download>replay.js</a> together. Run <code>node fork.js &gt; fork.csv</code>. Group by branch, eighths and reader. Divide total hits by 25,600. Pair rows by world for differences. The older-side column applies only to Direction.</p>
+<button class="download" id="csv">Download all settings · CSV</button>
+<p>For primary research on memory in dynamical systems see <a href="https://www.nature.com/articles/srep00514">Dambre and colleagues</a>. For the distinction between stored and predictive information see <a href="https://doi.org/10.1103/PhysRevLett.109.120604">Still and colleagues</a>. Pip and this test are our inventions.</p>
+</details>
+</section>
+</main>
+<footer><a href="latch.html">The stubborn paddle</a><a href="../../tomorrow/#atlas">A million oceans</a></footer>
+</body></html>

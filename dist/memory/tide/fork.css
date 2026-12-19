@@ -1,0 +1,25 @@
+.benchTide{grid-template-columns:1fr 1fr;align-items:start}
+#futures button{min-width:6.5rem}
+.game{background:radial-gradient(ellipse at 50% 29%,#173863 0%,#091c39 46%,#06132b)}
+.water{position:relative;height:clamp(180px,28vh,264px);margin:.25rem 0 0}
+#past{position:absolute;bottom:0;display:flex;justify-content:space-between;width:100%;color:#bad4ed;font-size:.94rem}
+#past span:last-child{text-align:right}
+#past b{display:block;font-size:1.15rem;color:var(--gold)}
+#reading,#answer{min-height:3em;margin:.7rem 0}
+#answer,#headline{color:var(--gold)}
+#turn,#keep{height:38px}
+#bars{margin:1.15rem 0 1.65rem}
+#bars div{margin:1rem 0}
+#bars i{position:relative;display:block;background:#203350;height:12px;border-radius:8px;margin-top:6px}
+#bars i:after{content:'';position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:#fff}
+#bars i span{display:block;height:100%;border-radius:8px;background:var(--color)}
+#bars b{float:right;color:var(--color)}
+#bars .small{margin:0}
+.jump,.download{min-height:44px}
+.plot details{font-size:1rem;margin:0;border-bottom:0;padding-bottom:0}
+#wake{width:100%;display:block;margin:1rem 0}
+.key span:first-child{color:#91f8e5;border-bottom:2px solid}
+.key span:last-child{color:#cbbaff;border-bottom:2px dashed}
+.notes .jump{min-height:0}
+[hidden]{display:none!important}
+@media(max-width:790px){.benchTide{grid-template-columns:1fr}#futures button{min-width:0}.bets button{padding:.55rem}.notes .plot{font-size:1rem}.key{font-size:.92rem}}

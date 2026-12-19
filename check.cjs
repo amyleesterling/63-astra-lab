@@ -962,3 +962,34 @@ console.log('Glasshouse Hill passed · 660 spreads, 60 memories and 60 landmarks
  assert(read('dist/journal/index.html').includes('../letters/#sock'))
  console.log('Bea’s sock passed · 2,002 positions, mirrored eyes and centered thread gaps.')
 }
+
+{
+ const F=require('./dist/memory/tide/fork.js')
+ const source=read('dist/tomorrow/replay.js')
+ const replay=vm.runInNewContext(source+'\nreplayWorld',{Math,Uint32Array,Uint8Array})
+ const hits=[22985,2627,12801]
+ for(let mode=0;mode<3;mode++){
+  const batch=F.batch(mode,2,replay)
+  assert.equal(batch.reduce((a,r)=>a+r.scores[0].hits,0),hits[mode])
+  for(const d of [1,2]){
+   const {mean,half}=F.summary(batch,0,d)
+   if(mode===0)assert(mean-half>0)
+   if(mode===1)assert(mean+half<0)
+  }
+  for(const r of batch){
+   assert.equal(r.scores[0].recalled,256)
+   const facts=F.run(r.id,0,2,replay,true)
+   const fork=F.run(r.id,mode,2,replay,true)
+   assert.deepEqual(fork.food.slice(0,256),facts.food.slice(0,256))
+   for(let d=0;d<3;d++)for(const key of ['x','bet','left','right'])
+    assert.equal(fork.scores[d].rows[0][key],facts.scores[d].rows[0][key])
+   if(mode===1)for(let j=256;j<512;j++)
+    assert.equal(r.food[j]*r.food[j-2],-facts.food[j]*facts.food[j-2])
+   const m=F.score(r.food.map(x=>-x),2,1,true)
+   assert(m.rows.every((row,j)=>row.x===fork.scores[1].rows[j].x))
+   assert.deepEqual(F.score(r.food,0,0,true).rows,fork.scores[2].rows)
+  }
+ }
+ assert.equal(F.csv(replay).trim().split('\n').length,7201)
+ console.log('Midnight fork passed · 76,800 older sides, matched starts, reversal, symmetry and 7,200 CSV rows.')
+}
