@@ -1190,3 +1190,20 @@ console.log('Glasshouse Hill passed · 660 spreads, 60 memories and 60 landmarks
  assert.equal(E.csv(replay).trim().split('\n').length,19201)
  console.log('Price of a splash passed · 19,200 balanced ledgers, matched bills, original readers and paired tests in both samples.')
 }
+{
+ const page=read('dist/senses/echo.html')
+ for(const id of ['flight','targets','scrub','start','half','end','guess','travel','result'])assert(page.includes('id="'+id+'"'))
+ for(const {distance:d} of echo.trials){
+  for(let i=0;i<=1000;i++){
+   const p=echo.trip(d,i/1000)
+   const length=p.ms*.343
+   assert.equal(p.back,i>=500)
+   assert(Math.abs(length-(i<500?p.position:2*d-p.position))<1e-11)
+   assert(Math.abs(echo.trip(d,(1000-i)/1000).position-p.position)<1e-11)
+  }
+  assert.equal(echo.trip(d,.5).position,d)
+  assert.equal(echo.trip(d,1).position,0)
+ }
+ assert.equal(echo.trip(.4,1).ms,echo.trip(.8,.5).ms)
+ console.log('There and back passed · 5,005 echo positions and the shared 40/80 cm instant.')
+}

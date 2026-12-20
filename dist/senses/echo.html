@@ -1,18 +1,60 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#03101f"><meta name="description" content="Predict a moth's distance from the millisecond timing of a bat's echo.">
+<meta name="theme-color" content="#03101f"><meta name="description" content="Predict when a bat’s echo will return and rewind the trip to a moth.">
 <title>The Echo Chronometer · Museum of Borrowed Senses</title><link rel="icon" href="../star.svg"><link rel="stylesheet" href="../lab.css"><link rel="stylesheet" href="echo.css">
 <script src="echo-model.js"></script><script src="echo.js" defer></script></head><body>
 <main class="shell"><nav><a href="pond.html#1"><img src="../star.svg" width="31" alt="">Animal pond</a><a class="museum" href="index.html">Museum of Borrowed Senses</a></nav>
-<header><div class="eyebrow">Bat echolocation laboratory</div><h1>Measure the dark <em>in milliseconds.</em></h1>
-<p class="intro">A big brown bat can estimate range from the wait between its call and the returning echo. Put the pink prediction mark where you think the echo will arrive, then send the call.</p></header>
-<section class="lab">
-<div class="scope"><div class="scopeHeader"><span>Echo delay · 0–7 milliseconds</span><strong id="trialName">Mystery flight 1</strong></div><canvas id="trace" width="800" height="430" role="img" aria-label="An oscilloscope showing a bat call, your predicted echo time and the returning echo."></canvas><div class="axis"><span>call · 0 ms</span><span>echo time →</span><span>7 ms</span></div></div>
-<div class="console"><div class="eyebrow">Your prediction</div><h2>Where is the <em>moth?</em></h2><p class="prompt" id="prompt">Set the delay marker. Every millisecond of round-trip time represents about 17 centimeters of one-way distance.</p>
-<label for="guess">Echo arrives after <output id="guessOut">3.50 ms</output></label><input id="guess" type="range" min=".5" max="7" value="3.5" step=".01"><div class="rangeEnds"><span>near</span><span>far</span></div>
-<div class="actions"><button class="call" id="call">Send the call</button><button id="translate" aria-pressed="false">Slow the sound</button></div>
-<div id="result" aria-live="polite"><div class="small">The moth is hidden until the echo returns.</div></div><div class="progress" id="progress" aria-label="Five mystery flights"></div></div>
-</section>
-<section class="science"><div><div class="eyebrow">What is measured</div><h3>Round-trip time</h3><p>Distance = sound speed × echo delay ÷ 2. The division by two accounts for the trip out to the moth and back.</p></div>
-<div><div class="eyebrow">What is translated</div><h3>Sound and light</h3><p>The bat’s 20–100 kHz broadcasts are above human hearing. This exhibit lowers the pitch. The moving sweep is slowed about 200 times. The numbers keep the physical timing.</p></div>
+<header><div class="eyebrow">Bat echolocation · The echo chronometer</div><h1>There and <em>back.</em></h1>
+<p class="intro">How long until the bat hears the moth’s echo? Choose a distance, move the pink mark to make your prediction, then send a call.</p></header>
+<section class="lab" aria-label="Time a round trip">
+<div class="scope">
+<div class="scopeHeader"><strong id="trialName">Moth · 40 cm</strong><span id="phase">Ready to call</span></div>
+<svg id="flight" viewBox="0 0 520 220" role="img" aria-label="A bat facing a moth. The blue call travels out and a gold echo travels back.">
+<defs>
+<radialGradient id="night" cx=".72" cy=".45" r=".75"><stop stop-color="#214675"/><stop offset=".6" stop-color="#0b2548"/><stop offset="1" stop-color="#06122c"/></radialGradient>
+<linearGradient id="silk" x2=".4" y2="1"><stop stop-color="#aebaff"/><stop offset=".25" stop-color="#645eab"/><stop offset="1" stop-color="#221936"/></linearGradient>
+<radialGradient id="fur"><stop stop-color="#dfa478"/><stop offset=".6" stop-color="#935c4d"/><stop offset="1" stop-color="#442939"/></radialGradient>
+<linearGradient id="wing" x2=".5" y2="1"><stop stop-color="#fff9cc"/><stop offset=".5" stop-color="#ffcc88"/><stop offset="1" stop-color="#ad5b46"/></linearGradient>
+<linearGradient id="fade"><stop stop-color="#75ecfd" stop-opacity=".21"/><stop offset="1" stop-color="#60e5ff" stop-opacity="0"/></linearGradient>
+<path id="batWing" d="M78 108Q93 87 96 60Q88 34 18 9Q45 40 25 52Q51 60 31 76Q52 80 40 94L58 110Z"/>
+<g id="rib"><use href="#batWing" fill="url(#silk)" stroke="#b5aff9" stroke-width="1.3"/>
+<path d="M76 109L96 60Q61 27 18 9M96 60Q65 47 25 52M96 60Q62 60 31 76M96 60Q60 80 40 94M96 60L102 51" fill="none" stroke="#d9c5fb" stroke-width="1.25"/>
+<path d="M81 99Q76 88 83 81Q92 85 91 103" fill="#784945" stroke="#ffc7a4"/><path d="M84 95L84 86 89 99" fill="#371e31"/></g>
+<g id="mwing" stroke="#ffedb6" stroke-width=".8"><path d="M1 0Q-18 -48 -3 -39Q31 -17 10 -8Q19 -2 1 0Z" fill="url(#wing)"/><path d="M-6 -27Q4 -18 10 -18M-3 -16Q0 -10 11 -9M1 0L-4 -32" fill="none"/><circle cx="3" cy="-22" r="3" fill="#683453"/></g>
+<path id="bank" d="M0 225V178L14 208 21 187 31 204 46 198 52 213 83 203 114 217 138 196 134 210 169 204 183 186 186 211 251 207 276 184 273 204 309 212 352 203 367 179 366 202 406 196 423 175 424 201 458 186 482 200 506 160 501 194 520 169V225Z"/>
+</defs>
+<rect width="520" height="220" fill="url(#night)"/>
+<g id="stars" fill="#c6efff"></g>
+<use href="#bank" fill="#07203c" transform="translate(0 -9)"/><use href="#bank" fill="#03152a"/>
+<path d="M100 110L310 -30H510V250H310Z" fill="url(#fade)"/>
+<g id="signal" fill="none" stroke-linecap="round"><path id="glow" stroke-width="11" opacity=".12"/><path id="front" stroke-width="3"/><path id="trail" stroke-width="2" opacity=".5"/></g>
+<use href="#rib"/><use href="#rib" transform="translate(0 220) scale(1 -1)"/>
+<path d="M33 110L53 94 66 110 53 126Z" fill="#594981" stroke="#b9adf4"/>
+<ellipse cx="67" cy="110" rx="24" ry="13" fill="url(#fur)"/><ellipse cx="87" cy="110" rx="13" ry="12" fill="url(#fur)"/>
+<path d="M90 105Q106 104 100 110Q106 116 90 115" fill="#513039"/>
+<g stroke="#fff3da" fill="#100e24" stroke-width=".9"><circle cx="91" cy="103" r="2.2"/><circle cx="91" cy="117" r="2.2"/></g>
+<circle id="contact" cy="110" r="25" fill="#fff4a036" stroke="#ffe09b" stroke-width="2" opacity="0"/><g id="moth"><use href="#mwing"/><use href="#mwing" transform="scale(1 -1)"/>
+<path d="M-7 0Q-14 -8 -22 -8M-7 0Q-14 8 -22 8" fill="none" stroke="#fff1be"/>
+<ellipse rx="13" ry="4" fill="#ffedb6"/><path d="M0 -4V4M5 -3V3" stroke="#7c4850" stroke-width="2"/><circle cx="-9" r="4.5" fill="#a76745"/></g>
+<g fill="none" stroke="#98cbe3" opacity=".75"><path id="ruler"/></g>
+<text y="181" id="cm" fill="#f6f4df" font-size="21" text-anchor="middle"></text>
+</svg>
+<canvas id="trace" width="800" height="190" role="img" aria-label="Time in milliseconds. Pink marks the prediction. Gold marks the returning echo."></canvas>
+<div class="axis"><span>Call · 0 ms</span><span>Time in milliseconds</span><span>7 ms</span></div>
+<div id="review" hidden>
+<label for="scrub">Rewind the sound path <output id="elapsed" aria-live="off"></output></label>
+<input id="scrub" type="range" min="0" max="1000" value="1000">
+<div class="stops"><button id="start">At bat</button><button id="half">At moth</button><button id="end">Back home</button></div><p id="travel" class="small"></p>
+</div></div>
+<div class="console">
+<h2>Move the <em>moth</em></h2>
+<div id="targets" role="group" aria-label="Moth distance in centimeters"></div>
+<label for="guess">Your prediction <output id="guessOut">3.50 ms</output></label>
+<input id="guess" type="range" min=".5" max="7" value="3.5" step=".01">
+<div class="actions"><button class="call" id="call">Send call</button><button id="translate" aria-pressed="false">Sound off</button></div>
+<div id="result" role="status" aria-atomic="true"></div>
+<p class="small" id="progress"></p>
+</div></section>
+<section class="science"><div><div class="eyebrow">What is measured</div><h3>Round-trip time</h3><p>Distance = sound speed × echo delay ÷ 2. In this still scene, sound travels at 343 m/s. It covers about 34 cm each millisecond, so a moth 17 cm away gives an echo in about 1 ms. Try 40 cm, then 80 cm.</p></div>
+<div><div class="eyebrow">What is translated</div><h3>Sound and light</h3><p>A big brown bat aims a broad beam of ultrasound. Blue shows part of the outgoing front. Gold follows just the part scattered back. The animals are enlarged. The clock shows real delays in the model. Motion and the gap between invented chirps are slowed 400×. With reduced motion, step through the trip by hand.</p><p><a href="https://pubmed.ncbi.nlm.nih.gov/19282498/">Surlykke, Ghose &amp; Moss, 2009</a></p></div>
 <div><div class="eyebrow">What bats resolved</div><h3>Very fine delays</h3><p>Laboratory big brown bats separated two simulated reflections only 2 μs apart. That result concerns controlled echo pairs. It does not mean every wild target is mapped to 0.3 mm.</p><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC22885/" target="_blank" rel="noopener">Simmons, Ferragamo & Moss, 1998</a><br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6564721/" target="_blank" rel="noopener">Kick & Simmons, 1984</a></p></div></section>
 </main></body></html>

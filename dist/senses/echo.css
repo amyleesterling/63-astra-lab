@@ -21,3 +21,42 @@ input[type=range]{display:block;width:100%;height:42px;accent-color:var(--mint);
 .key{display:inline-flex;gap:.5rem;align-items:center}.key:before{content:'';width:1.8rem;height:3px;background:var(--mint)}.key.echo:before{background:var(--gold)}.key.guess:before{height:12px;width:2px;background:#fb9cd5}
 @media(max-width:780px){.lab{grid-template-columns:1fr}.scope{min-height:390px}#trace{min-height:290px}.science{grid-template-columns:1fr}nav .museum{display:none}.actions button{min-height:48px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* One shared clock for the path and trace. */
+nav{margin-bottom:1.4rem}
+h1{font-size:clamp(2.55rem,5.5vw,5rem)}
+header{max-width:54rem}
+.intro{margin:.65rem 0}
+.lab{margin-top:1.5rem;align-items:start}
+.scope{min-height:0;min-width:0}
+.scopeHeader{font-variant-numeric:tabular-nums;gap:.35rem;flex-wrap:wrap}
+#flight{width:100%;display:block;border-radius:1rem 1rem 0 0}
+#trace{flex:none;height:110px;min-height:0;border-radius:0 0 1rem 1rem}
+.console h2{font-size:2rem;margin:0 0 1rem}
+#targets,.stops{display:flex;gap:.4rem}
+#targets button,.stops button{flex:1;background:#0e2946;border:1px solid #a2dfff59;border-radius:24px;min-height:46px;position:relative}
+#targets button.done:after{content:'✓';position:absolute;bottom:-1.32em;font-size:.87rem;left:50%;transform:translateX(-50%);color:var(--mint)}
+#targets [aria-pressed=true]{color:#02112a;background:var(--gold)}
+button:focus-visible{outline:3px solid white;outline-offset:2px}
+#guessOut{color:#ffb1de}
+#guess{accent-color:#ffabd9}
+#result{color:#d8edff;min-height:6rem;font-variant-numeric:tabular-nums;margin-top:1rem;padding-top:1rem}
+#progress{margin:.45rem 0 0;color:var(--mint)}
+.actions{margin-top:.4rem}
+.actions button{padding:.65rem .4rem;min-height:48px}
+#translate[aria-pressed=true]{border-color:var(--mint)}
+#review label{margin-top:.75rem}
+@media(max-width:780px){
+.shell{padding-top:max(.75rem,env(safe-area-inset-top))}
+nav{margin-bottom:.8rem}.eyebrow{font-size:.75rem;letter-spacing:.1em}
+h1{margin:.3rem 0}.intro{font-size:1rem;line-height:1.36}
+.lab{gap:.6rem;margin-top:.9rem}.scope,.console{padding:.8rem}
+#trace{height:82px}.scopeHeader{padding:0 0 .4rem}
+.console h2{font-size:1.45rem;margin-bottom:.55rem}
+.scopeHeader,.axis{font-size:.81rem}
+label{margin-top:1.2rem}
+.actions{margin-top:0}.stops button{font-size:.9rem}
+#result{min-height:0;margin-top:.7rem;padding-top:.7rem}
+}
+#travel{margin:.5rem 0 0}
+.scope{overflow-anchor:none}
+@media(min-width:781px) and (max-width:1010px){.console{padding:.85rem}.console h2{font-size:1.6rem}#targets{gap:4px}}

@@ -15,5 +15,9 @@
   const distance=milliseconds=>milliseconds*SPEED/2000
   const error=(guess,actual)=>Math.abs(guess-actual)
   const verdict=e=>e<=.12?'bullseye':e<=.4?'close':'keep listening'
-  return {SPEED,trials,delay,distance,error,verdict}
+  function trip(meters,f){
+    const fraction=Math.max(0,Math.min(1,f)),back=fraction>=.5
+    return {back,ms:delay(meters)*fraction,position:meters*(back?2-2*fraction:2*fraction)}
+  }
+  return {trip,SPEED,trials,delay,distance,error,verdict}
 })
