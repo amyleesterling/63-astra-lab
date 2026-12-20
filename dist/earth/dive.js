@@ -15,7 +15,7 @@ function startDive(){
  const {sin,cos,sqrt,PI,hypot,min,max,floor,round,abs,exp}=Math
  const $=id=>document.getElementById(id)
  const canvas=$('dome'), ctx=canvas.getContext('2d'), slider=$('angle')
- const size=canvas.width=canvas.height=innerWidth<600?624:960
+ const size=canvas.width=canvas.height=innerWidth<600?Math.min(624,2*Math.ceil(canvas.clientWidth*Math.min(2,devicePixelRatio)/2)):960
  const half=size/2, scale=half/450
  const clamp=t=>max(0,min(1,t))
  const blend=(a,b,t)=>a+(b-a)*t
@@ -158,6 +158,7 @@ function startDive(){
    'Look straight up. The bird is '+alt+'° from the center. Where will it appear underwater? Tap the view or slide the gold ring along the dotted line, then dive.'
   canvas.setAttribute('aria-label','Looking up. Bird '+(below?goal.toFixed(1):alt)+'° from overhead. Your ring is at '+guess+'°. '+(below?'Fish appear in the mirror around the sky.':'The horizon forms the outer edge.'))
   dirty=true
+  wake()
  }
  $('go').onclick=()=>{below=!below;if(paused||reduced.matches)depth=+below;report()}
  $('new').onclick=()=>{current=(current+1)%flights.length;below=false;depth=0;slider.value=26;report()}
@@ -169,7 +170,12 @@ function startDive(){
   slider.value=round(180*hypot((e.clientX-rect.left)/rect.width-.5,(e.clientY-rect.top)/rect.height-.5))
   report()
  }
+ let pending=false
+ function wake(){
+  if(!pending){pending=true;requestAnimationFrame(tick)}
+ }
  function tick(now){
+  pending=false
   const dt=min(.25,(now-previous)/1000)
   if(dirty||(!paused&&dt>=.032)){
    previous=now;dirty=false
@@ -179,9 +185,8 @@ function startDive(){
    }
    draw()
   }
-  requestAnimationFrame(tick)
+  if(!paused)wake()
  }
  report()
  paint()
- requestAnimationFrame(tick)
 }

@@ -1250,3 +1250,30 @@ console.log('Glasshouse Hill passed · 660 spreads, 60 memories and 60 landmarks
  assert(read('dist/forest/index.html').includes('href="depth.html"'))
  console.log('Hidden fork passed · 3 projected crossings, shared parents and 606 positions along 6 routes.')
 }
+
+// Light crossing the Pacific surface must also trace back to the same bird.
+{
+ const {bells,aim,ray,limit,lamp,surface}=require('./dist/earth/bells.js')
+ const {apparent}=require('./dist/earth/dive.js')
+ assert(Math.abs(limit-apparent(90))<1e-9)
+ assert(ray(48).air<90 && ray(48).air>80)
+ assert.equal(ray(49).air,null)
+ const wins=bells.map(()=>[])
+ for(let a=0;a<=68;a++){
+  const r=ray(a)
+  assert(r.x>=lamp.x && r.x<600)
+  assert.equal(r.bounce,a)
+  if(a<limit)assert(Math.abs(apparent(r.air)-a)<1e-8)
+  else assert.equal(r.air,null)
+  bells.forEach((b,i)=>{
+   const {hit,more}=aim(a,i)
+   if(hit){
+    assert.equal(r.air===null,b.y>surface)
+    wins[i].push(a)
+   }else assert.equal(more,a<[20,45,55][i])
+  })
+ }
+ assert.deepEqual(wins,[[18,19,20,21,22,23],[44,45],[54,55,56,57]])
+ for(const page of ['earth/dive','journal/index'])assert(fs.readFileSync('dist/'+page+'.html','utf8').includes('bells.html'))
+ console.log('Moon bells passed · 69 angles, three targets and inverse dive geometry.')
+}

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The moon bells · Earth, Elsewhere</title>
+<link rel="stylesheet" href="../lab.css">
+<link rel="icon" href="../star.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 24% 38%,#113e60,transparent 65%),#041426;color:#edf8ff;font:1.05rem/1.45 Body,system-ui,sans-serif;min-height:100svh}
+header,main,footer{width:min(92%,1180px);margin:auto}
+header,.row,label,footer{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+header{padding:1rem 0;font:1.35rem Display,Georgia,serif}
+header a{text-decoration:none;color:white}
+a{color:#acf1ff;text-underline-offset:.22em;padding:.6rem 0}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffdc89;outline-offset:4px}
+button{font:700 1rem Body,system-ui,sans-serif;min-width:46px;min-height:46px;padding:.55rem 1rem;color:inherit;border-radius:32px;border:1px solid #a3eaff80;background:#092742;cursor:pointer}
+button:disabled{opacity:.5}
+button:hover:enabled{border-color:white}
+button[aria-pressed=true],#fire.ready{background:#ffe49c;color:#092742}
+main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(19rem,1fr);gap:5%;align-items:center;min-height:70svh}
+figure{margin:0}
+#sea{display:block;width:100%;background:#102e50;border-radius:28px;box-shadow:0 0 0 1px #95dfec55,0 15px 50px #0004;cursor:crosshair;touch-action:pan-y}
+#sea text{font:700 29px Body,system-ui;fill:#082039;text-anchor:middle}
+.target{color:#ffe593}.lit{color:#9cfff1}.waiting{color:#adc7dd;opacity:.78}
+g:not(.target)>.ring{display:none}
+.lit use{filter:drop-shadow(0 0 9px #76ffff)}
+#rays{fill:none;stroke-linecap:round;stroke:#ffec98;stroke-width:4;filter:drop-shadow(0 0 5px #ffd863)}
+#return{stroke:#e2fcff;stroke-width:2.5;stroke-dasharray:6 9}
+figcaption{text-align:center;color:#bbf6ff;margin-top:1rem}
+h1{font:400 clamp(2.25rem,4.6vw,4rem)/1.05 Display,Georgia,serif;letter-spacing:-.045em;margin:.2rem 0 1rem}
+em,#task{color:#99e5f6}
+#task,label{font-weight:700}
+p{margin:.4rem 0 .9rem}
+#guide{min-height:3em}
+#number,#hint,#score{color:#ffe593}
+#score{display:block;font-weight:700;font-variant-numeric:tabular-nums}
+input{accent-color:#ffe593;cursor:pointer;min-width:0;width:100%;margin:0;flex:1;height:48px}
+.row{flex-wrap:nowrap}
+#hint{font-size:1rem;margin:.35rem 0 .7rem;min-height:1.5em}
+#fire{background:#acedef;color:#04273d;width:100%}
+details{font-size:1rem;color:#cde3fa;margin-top:1rem}
+summary{cursor:pointer;padding:.7rem 0;color:#b4ecff;font-weight:700}
+footer{padding:1rem 0 2rem;border-top:1px solid #ade5ff30;margin-top:1.5rem}
+#news{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(prefers-reduced-motion:no-preference){.lit text{animation:chime .55s ease-out}@keyframes chime{from{transform:translateY(-12px)}to{transform:translateY(0)}}}
+@media(max-width:780px){
+ main{display:block;width:min(92%,32rem)}
+ header{padding:.55rem 0;font-size:1.1rem}
+ #audio{font-size:.9rem;padding:.5rem .75rem}
+ #sea{width:min(100%,50svh);margin:auto;border-radius:18px}
+ figcaption{margin:.55rem 0;font-size:.95rem}
+ h1{font-size:2rem;margin-bottom:.45rem}
+ body{font-size:1rem}
+ #guide{min-height:0;margin:.25rem 0 .6rem}
+ details{margin-top:.3rem}
+}
+</style>
+</head>
+<body>
+<header><a href="./#pacific">Earth, <em>Elsewhere</em></a><button id="audio" aria-pressed="false">Sound off</button></header>
+<main>
+<figure>
+<svg id="sea" viewBox="0 0 600 442" role="img" aria-label="Side view of a lamp underwater. Bell one hangs high, two hangs lower to the right, and three sits underwater on the right. The bright ray follows your dial.">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0b1640"/><stop offset=".6" stop-color="#374981"/><stop offset="1" stop-color="#de97ad"/></linearGradient>
+ <linearGradient id="water" x2=".25" y2="1"><stop stop-color="#32bfc9"/><stop offset=".16" stop-color="#087e9a"/><stop offset=".68" stop-color="#064062"/><stop offset="1" stop-color="#031935"/></linearGradient>
+ <radialGradient id="pearl"><stop stop-color="#ffffde"/><stop offset=".25" stop-color="#d5faff" stop-opacity=".46"/><stop offset="1" stop-color="#9ceaff" stop-opacity="0"/></radialGradient>
+ <pattern id="stars" width="137" height="91" patternUnits="userSpaceOnUse" fill="#e8f8ff">
+  <circle cx="23" cy="31" r="1.7"/><circle cx="97" cy="68" r="1"/><circle cx="81" cy="21" r="1"/><circle cx="14" cy="74" r=".9"/><circle cx="125" cy="44" r="1.3"/><path d="M56 58l1 5 4 1-4 1-1 5-1-5-4-1 4-1Z"/>
+ </pattern>
+ <g id="glass" stroke="#fff" stroke-width="2" fill="currentColor">
+  <circle cy="-24" r="5" fill="none"/><circle cy="20" r="6"/>
+  <path d="M-23 17Q-18 11-18-1C-18-28 18-28 18-1Q18 11 23 17Z"/>
+ </g>
+ <path id="fish" d="M0 0q17-13 33-2l11-6-2 8 2 8-11-6Q17 13 0 0" fill="#031f3b"/>
+ <path id="kelp" d="M0 0C-24-41 19-62-10-103Q10-92 3-60Q-4-35 0-27Q1-52 25-61Q9-36 8 0Z"/>
+</defs>
+<path fill="url(#sky)" d="M0 0H600V184H0Z"/>
+<path fill="url(#stars)" d="M0 0H600V153H0Z"/>
+<circle cx="333" cy="56" r="80" fill="url(#pearl)"/>
+<path fill="#fffbe3" d="M343 29a28 28 0 1 0 17 42 29 29 0 0 1-17-42"/>
+<path fill="#4a4975" d="M0 172Q45 154 78 169L112 171 143 182 245 184 372 178 491 174 549 144 600 120V184H0"/>
+<path fill="#222e54" d="M0 148L34 152 54 167 118 184H0M396 184L499 173 537 161 567 165 600 149V184"/>
+<path fill="url(#water)" d="M0 184H600V442H0Z"/>
+<path fill="#befaff" opacity=".09" d="M65 184H82L12 368 0 320ZM105 184H119L0 438V419ZM315 184H364L243 442H133ZM372 184H385L287 442H265ZM494 184H513L418 399Z"/>
+<path stroke="#c3ffff" stroke-width="3" d="M0 184H600"/>
+<path stroke="#bcffff" opacity=".5" stroke-width="2" d="M81 193h42m-108 8h56m219-11h95m-70 8h46m-53 9h19m114-14h72m20 9h52"/>
+<g opacity=".6"><use href="#fish" transform="translate(353 354) scale(.7)"/><use href="#fish" x="305" y="370"/><use href="#fish" transform="translate(365 384) scale(.5)"/></g>
+<g fill="#03233b"><use href="#kelp" x="30" y="442"/><use href="#kelp" x="566" y="437"/><use href="#kelp" transform="translate(533 442) scale(.62)"/><use href="#kelp" transform="translate(588 445) scale(1.3)"/></g>
+<path fill="#02142c" d="M0 382Q90 366 150 414T380 428Q472 384 511 402L600 363V442H0Z"/>
+<g fill="none" stroke="#c2faff" opacity=".49" stroke-width="2"><circle cx="38" cy="271" r="6"/><circle cx="45" cy="249" r="3"/><circle cx="145" cy="363" r="4"/><circle cx="154" cy="340" r="7"/><circle cx="555" cy="259" r="5"/></g>
+<g id="normal"><path d="M0-52V55" stroke="white" stroke-width="2" stroke-dasharray="4 6"/><circle r="7" fill="#fff"/></g>
+<g id="rays"><path id="incoming"/><path id="beam"/><path id="return"/></g>
+<g id="lamp"><circle r="49" fill="url(#pearl)"/><path d="M-11 32V16L-18 4V0H18V4L11 16V32Z" fill="#07253c" stroke="#a7edf3" stroke-width="3"/><path d="M-18 0H18" stroke="#ffdf82" stroke-width="7"/></g>
+<g id="bell0" transform="translate(202 65)"><circle class="ring" r="34" stroke="currentColor" stroke-dasharray="4 5" stroke-width="3" fill="none"/><use href="#glass"/><text y="11">1</text></g>
+<g id="bell1" transform="translate(462 101)"><circle class="ring" r="34" stroke="currentColor" stroke-dasharray="4 5" stroke-width="3" fill="none"/><use href="#glass"/><text y="11">2</text></g>
+<g id="bell2" transform="translate(500 313)"><circle class="ring" r="34" stroke="currentColor" stroke-dasharray="4 5" stroke-width="3" fill="none"/><use href="#glass"/><text y="11">3</text></g>
+</svg>
+<figcaption><span id="reading"></span><span id="score" aria-label="Your winning angles"></span></figcaption>
+</figure>
+<section>
+<h1>The <em>moon bells</em></h1>
+<div id="task"></div>
+<p id="guide"></p>
+<label for="tilt">Tilt from straight up <span id="number" aria-hidden="true"></span></label>
+<div class="row"><button id="minus" aria-label="One degree less">−</button><input id="tilt" type="range" min="0" max="68" value="8" aria-describedby="task guide"><button id="plus" aria-label="One degree more">+</button></div>
+<p id="hint"></p>
+<button id="fire">Ring bell 1</button>
+<div id="news" role="status"></div>
+<noscript>Enable JavaScript to aim your light.</noscript>
+<details><summary>Where did the sky beam go?</summary>
+<p>Imagine three bells that sing when light hits them. Tap the waterline to aim your lamp, or use the slider and arrow keys. The little dashed line standing upright marks zero at the surface.</p>
+<p>Some light usually escapes into the air. It bends away from that upright line. The dotted ray underwater shows the part that bounces back. Tilt far enough and all the light bounces back. That’s <strong>total internal reflection</strong>.</p>
+<p>Our sea is flat and clear. With a water-to-air refractive index ratio of 1.34, the critical angle is about 48.27°. The rays show direction only. Their brightness and the singing bells are make-believe.</p>
+<p><a href="https://openstax.org/books/university-physics-volume-3/pages/1-4-total-internal-reflection">OpenStax · Total internal reflection</a></p></details>
+</section>
+</main>
+<footer><a href="dive.html">Look up through the same surface</a><a href="./#calf">Swim with the whales</a></footer>
+<script src="bells.js"></script>
+</body></html>
