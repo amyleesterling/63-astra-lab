@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>The midnight post · Letters From the Universe</title>
+<link rel="icon" href="../star.svg">
+<link rel="stylesheet" href="../lab.css">
+<link rel="stylesheet" href="letters.css">
+<link rel="stylesheet" href="desk.css">
+<script defer src="art.js"></script>
+<script defer src="desk.js"></script>
+</head>
+<body class="paused">
+<header><a class="nav" href="./">← Books</a><a class="nav" id="book" href="./#atom">Read Dot’s story</a></header>
+<main>
+<h1>The <i>midnight post</i></h1>
+<noscript>Turn on JavaScript to open the writing desk.</noscript>
+<section id="write">
+<div class="pal"><label for="pal">Write to</label>
+<select id="pal" autocomplete="off">
+<option value="atom">Dot</option><option value="yesterday">Bea</option><option value="moon">the Moon</option><option value="water">Captain Duck</option><option value="eyes">the Universe</option>
+</select></div>
+<div class="paper">
+<div class="address"><h2 id="salute">Dear Dot,</h2><div id="stampArt"></div></div>
+<fieldset><legend>Pick a question</legend><div id="questions"></div></fieldset>
+<label for="note">P.S. Add your own words <span>(optional)</span></label>
+<textarea id="note" rows="2" maxlength="400" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="I was wondering…" aria-describedby="privacy"></textarea>
+<div id="confirm" hidden>Erase your P.S.? <button id="keep">Keep it</button><button id="clear">Yes, erase</button></div>
+<div class="actions"><button class="primary" id="seal">Seal my letter</button><button id="erase" hidden>Erase P.S.</button></div>
+</div>
+<p id="privacy">This is pretend mail. The question picks a story reply. Your P.S. stays on this page. We don’t send or save it. Leave out names and addresses.</p>
+</section>
+<section id="sealed" hidden>
+<div class="envelope">
+<svg viewBox="0 0 500 254" aria-hidden="true">
+<rect width="500" height="254" rx="9" fill="#b2d5ec"/>
+<path d="M0 0L250 164 500 0V254H0Z" fill="#d7eaf8"/>
+<path d="M0 254L250 91 500 254" fill="#f4f7fe" stroke="#9bb7da"/>
+<path d="M0 0H500L266 160Q250 170 234 160Z" fill="#fff8e7" stroke="#acc4dc"/>
+<g transform="translate(250 140)"><circle r="37" fill="#753456"/><circle cy="-3" r="36" fill="#ba4561"/><circle cy="-3" r="30" fill="none" stroke="#ffb79c" stroke-width="2"/><path d="M0-28Q3-6 23-4Q3 0 0 22Q-3 0-23-4Q-3-6 0-28" fill="#ffe593"/></g>
+</svg>
+<h2 id="to"></h2></div>
+<p id="question"></p><p id="extra" dir="auto"></p>
+<div class="actions"><button class="primary" id="open">Open reply</button><button id="edit">Edit my letter</button></div>
+</section>
+<section id="answer" hidden>
+<div class="paper">
+<h2 id="asked" tabindex="-1"></h2>
+<div class="spread"><div id="scene" aria-hidden="true"></div>
+<div class="reply"><p>Dear friend,</p><p id="body"></p><p id="signed"></p></div></div>
+<div class="try"><strong>Over to you</strong><p id="try"></p></div>
+<div class="actions"><button class="primary" id="again">Back to my letter</button></div>
+</div>
+</section>
+</main>
+</body></html>

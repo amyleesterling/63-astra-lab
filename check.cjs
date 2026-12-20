@@ -1277,3 +1277,27 @@ console.log('Glasshouse Hill passed · 660 spreads, 60 memories and 60 landmarks
  for(const page of ['earth/dive','journal/index'])assert(fs.readFileSync('dist/'+page+'.html','utf8').includes('bells.html'))
  console.log('Moon bells passed · 69 angles, three targets and inverse dive geometry.')
 }
+
+{
+ const pals=require('./dist/letters/desk.js')
+ const desk=read('dist/letters/desk.html')
+ const stories=vm.runInNewContext(read('dist/letters/books.js')+'\nbooks')
+ assert.deepEqual(Object.keys(pals),Array.from(stories,b=>b.slug))
+ const answers=new Set(),questions=new Set(),ideas=new Set()
+ for(const {slug,pages} of stories){
+  const {name,stamp,letters}=pals[slug]
+  assert(desk.includes('<option value="'+slug+'">'+name+'</option>'))
+  assert.equal(letters.length,3)
+  for(const [q,a,scene,idea] of letters){
+   assert(q.endsWith('?')&&a.length>45&&idea.length>15)
+   for(const art of [stamp,scene])assert(pages.some(([key])=>key===art))
+   questions.add(q);answers.add(a);ideas.add(idea)
+  }
+ }
+ for(const items of [answers,questions,ideas])assert.equal(items.size,15)
+ assert(desk.includes("connect-src 'none'")&&desk.includes("form-action 'none'"))
+ assert(!/<form\b/.test(desk))
+ assert(!/localStorage|sessionStorage|indexedDB|fetch\(|sendBeacon|XMLHttpRequest/.test(read('dist/letters/desk.js')))
+ assert(read('dist/letters/read.js').includes("desk.html#'+b.slug"))
+ console.log('Midnight post passed · five story routes and 15 illustrated replies with activities.')
+}
