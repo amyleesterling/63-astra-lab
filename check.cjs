@@ -1162,3 +1162,31 @@ console.log('Glasshouse Hill passed · 660 spreads, 60 memories and 60 landmarks
  assert(earthHtml.includes('href="expedition.html"'))
  console.log('Four small wonders passed · 384 routes, eight keyboard targets, crop bounds, album restoration and replacement.')
 }
+{
+ const E=require('./dist/memory/tide/energy.js'),F=require('./dist/memory/tide/fork.js')
+ const replay=vm.runInNewContext(read('dist/tomorrow/replay.js')+'\nreplayWorld',{Math,Uint32Array,Uint8Array})
+ for(let b=0;b<2;b++)for(let m=0;m<3;m++){
+  for(let k=0;k<8;k++){
+   for(const {food,s} of E.batch(m,k,b,replay)){
+    for(let d=0;d<4;d++){
+     const r=s[d]
+     assert.equal(r.paid,r.brake+r.fade+r.reset)
+     assert(r.paid<=8192 && r.fade>=0 && r.brake>=0)
+     if(d<3)assert.equal(r.hits,F.score(food,k,d).hits)
+     if(d===3)for(const field of ['paid','brake','fade','reset'])assert.equal(r[field],s[0][field])
+     if(k<=2)assert.equal(r.brake,0)
+    }
+   }
+  }
+  const a=E.batch(m,1,b,replay),z=E.batch(m,2,b,replay)
+  const gap=E.stats(z,r=>r.s[0].hits-r.s[3].hits)
+  if(m===0){
+   assert(gap.lo>0)
+   const net=p=>E.stats(z,(r,i)=>E.net(r.s[0],p)-E.net(a[i].s[0],p))
+   assert(net(0).lo>0 && net(.5).hi<0 && net(.25).lo<0 && net(.25).hi>0)
+  }else if(m===1)assert(gap.hi<0)
+  else assert(Math.abs(gap.mean)<5)
+ }
+ assert.equal(E.csv(replay).trim().split('\n').length,19201)
+ console.log('Price of a splash passed · 19,200 balanced ledgers, matched bills, original readers and paired tests in both samples.')
+}

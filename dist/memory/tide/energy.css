@@ -1,0 +1,21 @@
+#price,#keep,#turn{height:38px}
+output,#device{color:var(--gold);font-weight:700}
+#balance,#wave{display:block;width:100%;max-width:460px;margin:.8rem auto}
+#balance text{font:40px Display,serif;fill:currentColor;text-anchor:middle}
+#arm,#one,#two{transform-origin:0 0}
+@media(prefers-reduced-motion:no-preference){#arm,#one,#two{transition:transform .22s ease-out}}
+#verdict{text-align:center}
+#verdict strong{font:clamp(1.6rem,3vw,2.25rem)/1.15 Display,serif;color:var(--gold);display:block;margin:.6rem 0}
+#receipt tr:last-child,#cross,#difference{color:var(--gold)}
+.modes button{flex:1;padding:.5rem}
+table{margin-top:1rem}
+caption{padding:.5rem 0;font-size:.94rem}
+th,td{padding:.45rem .2rem}
+td,th:not(:first-child){text-align:right}
+#readers button{min-height:44px;text-decoration:underline;text-underline-offset:4px;color:var(--blue)}
+#readers tr:has([aria-pressed=true]){background:#a0ffeb1c}
+#readers [aria-pressed=true]{color:#a3fbe4;font-weight:700}
+#jump button:last-child{flex:1.7}
+button:disabled{opacity:.55;cursor:default}
+.notes{overflow-wrap:anywhere}
+@media(max-width:480px){table{font-size:.9rem}th:nth-child(2),td:nth-child(2){padding:0 .1rem}.modes button{font-size:.92rem;padding:.4rem .2rem}.game,.plot{padding:.8rem}header{gap:1rem}header a:last-child{text-align:right}#balance{margin:.15rem auto}}

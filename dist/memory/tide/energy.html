@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The price of a splash · The First Tomorrow</title>
+<link rel="icon" href="../../star.svg">
+<link rel="stylesheet" href="../../lab.css"><link rel="stylesheet" href="../experiment.css">
+<link rel="stylesheet" href="tide.css"><link rel="stylesheet" href="energy.css">
+<script defer src="../../tomorrow/replay.js"></script><script defer src="fork.js"></script>
+<script defer src="energy.js"></script><script defer src="energy-view.js"></script>
+</head>
+<body>
+<header><a href="../#bridge"><img src="../../star.svg" width="34" alt="">Shape of a Memory</a><a href="../../tomorrow/#atlas">The First Tomorrow ↗</a></header>
+<main>
+<p class="label">The First Tomorrow · Experiment 06</p>
+<h1>The price of a <em>splash</em></h1>
+<p class="lead">Pip bets on where lunch will land. One paddle keeps an eighth of its swing between splashes. The other keeps a quarter. Can the paddle that catches fewer lunches come out ahead?</p>
+<div class="benchTide">
+<section class="game">
+<div class="row"><label for="price">Lunches per 100 energy units</label><output for="price" id="priceTag">0</output></div>
+<input id="price" type="range" min="0" max="50" value="0">
+<div class="row small"><span>Free</span><span>Slide to raise the price →</span><span>50</span></div>
+<svg id="balance" viewBox="0 0 340 162" role="img" aria-label="The side with the larger net catch sinks lower">
+<defs>
+<linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="69" x2="271"><stop stop-color="#83fce2"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#ffde96"/></linearGradient>
+<radialGradient id="mist"><stop stop-color="#71e5ff" stop-opacity=".3"/><stop offset="1" stop-color="#43c4ff" stop-opacity="0"/></radialGradient>
+<g id="pan"><path d="M-56 78L0 0 56 78" fill="none" stroke="currentColor" opacity=".7"/>
+<path d="M-56 78Q0 117 56 78Z" fill="currentColor" fill-opacity=".3" stroke="currentColor"/>
+<circle r="4" fill="currentColor"/><path d="M-5 87L0 82 5 87 0 92Z" fill="currentColor"/></g>
+</defs>
+<ellipse cx="170" cy="76" rx="157" ry="80" fill="url(#mist)"/>
+<path d="M138 142Q165 132 170 37Q175 132 202 142Z" fill="#75dcff35" stroke="#ace4ff"/>
+<path d="M69 37H271" stroke="url(#beam)" stroke-width="3" id="arm"/>
+<circle cx="170" cy="37" r="6" fill="#103359" stroke="white" stroke-width="2"/>
+<g id="one" color="#98ffdf"><use href="#pan"/><text y="65">⅛</text></g>
+<g id="two" color="#ffe2a0"><use href="#pan"/><text y="65">¼</text></g>
+</svg>
+<div id="verdict" aria-live="polite">Counting meals…</div>
+<p class="small">The heavier side wins. Tilt shows the direction of the average advantage. A range crossing zero means the lead is uncertain.</p>
+</section>
+<section class="plot">
+<div id="ocean" class="modes" role="group" aria-label="Future ocean"><button aria-pressed="true">Return</button><button aria-pressed="false">Reverse</button><button aria-pressed="false">Random</button></div>
+<p id="description"></p>
+<div id="sample" class="modes" role="group" aria-label="Sample of oceans"><button aria-pressed="true">First 100</button><button aria-pressed="false">Next 100</button></div>
+<table><caption>Average per ocean</caption><thead><tr><th>Motion kept</th><th>⅛</th><th>¼</th></tr></thead><tbody id="receipt"></tbody></table>
+<p id="cross"></p>
+<p class="small">Each catch buys one lunch. Subtract the bill for all 512 splashes, including practice. A minus sign means Pip owes lunch.</p>
+</section>
+</div>
+<section id="inside">
+<h2>Where did the energy go?</h2>
+<p class="lead">Try a different paddle. Direction sees left and right. Folded sees just how far the same paddle swings. They spend exactly the same energy. Do they catch the same lunch?</p>
+<div class="benchTide">
+<div class="plot">
+<div class="row"><label for="keep">Motion kept</label><output id="fraction" for="keep">2/8</output></div>
+<input type="range" id="keep" min="0" max="7" value="2">
+<p class="small">Latest always drops the entire swing. Change gets a push to the right for a repeat and left for a switch.</p>
+<table><caption>Choose a reader to inspect</caption><thead><tr><th>Reader</th><th>Catch</th><th>Energy</th><th>Net</th></tr></thead><tbody id="readers"></tbody></table>
+<p id="difference" aria-live="polite"></p>
+</div>
+<div class="game">
+<div class="row"><a id="world"></a><strong id="device"></strong></div>
+<svg id="wave" viewBox="0 0 340 136" role="img" aria-label="Paddle position over 17 splashes"></svg>
+<div class="row"><label for="turn">Splash</label><output for="turn" id="tick"></output></div>
+<input type="range" id="turn" min="1" max="512" value="257">
+<div class="modes" id="jump"><button id="prev">Back</button><button id="next">Next</button><button id="brake">Find braking</button></div>
+<p id="motion" aria-live="polite"></p><p class="small" id="account"></p>
+</div>
+</div>
+</section>
+<section class="notes">
+<h2>When a better guess costs too much</h2>
+<p>In the first Return sample, keeping a quarter bought 6.46 more catches for about 26 extra units of energy. Charge 25 lunches per hundred units and the two nearly tie. Try 50. Then switch oceans. In Reverse, the better memory can already hurt when energy is free.</p>
+<details><summary>What would change our minds?</summary>
+<p>We looked at the first batch and checked the pattern in a second. In Return we expect ¼ to beat ⅛ at zero price and lose at 50. At ¼ we expect Direction to beat Folded in Return and lose to it in Reverse. Require each paired 95% interval to exclude zero in the predicted direction. In Random require their mean catch gap to stay within five lunches of zero. Any miss challenges that claim. These exploratory thresholds are open to retesting.</p>
+<p>In the next 100 Return worlds, ¼ gained 6.20 lunches at zero price and lost 6.96 at 50. At equal energy the Direction advantage over Folded was 104.24 catches in Return, −98.74 in Reverse and −1.87 in Random. Ranges use the mean paired difference across 100 worlds ± 1.96 sample standard errors, without adjusting for multiple comparisons. The tie price uses the ratio of mean differences and has no uncertainty band.</p>
+</details>
+<details><summary>How to balance a single splash</summary>
+<p>In this invented spring model, stored energy is position squared divided by 64. Eight ticks from rest cost one unit. Start at zero. Shrink position x to y by keeping k eighths and dropping fractions toward zero. Then push eight ticks left or right to z. Shrinking loses (x² − y²)/64. The push does work (z² − y²)/64. Pay for positive work. Negative work goes to a brake with no recovery. At the end release the remaining energy as a reset.</p>
+<p class="math">Paid = fading + braking + reset</p>
+<p>Every reader gets 8,192 units, enough even at seven eighths since |x| ≤ 64 and a push costs at most 15 units. Only spent energy gets billed. The model charges for the net work of each push, treating a crossing through zero as reversible within that push. Try seven eighths and Find braking. With only a quarter kept, a push can never remove energy.</p>
+<p>We leave out sensing, computing, training the table and the cost of lunch itself. A lunch price is a made-up exchange rate. This ledger neither measures heat in a real material nor tests consciousness. For the underlying questions see <a href="https://doi.org/10.1143/PTPS.130.17">Sekimoto on energy along a trajectory</a> and <a href="https://doi.org/10.1103/PhysRevLett.109.120604">Still and colleagues on prediction</a>.</p>
+</details>
+<details><summary>Replay the test and download the numbers</summary>
+<p>We use the same 512 meal sides as <a href="fork.html">the midnight fork</a>, without its ancestor’s evolved bit or cost. Worlds 011200–011299 and 023700–023799 each have a 90% chance to copy the side two meals back. After 256 training meals, Return continues, Reverse flips the copy decisions relative to its own past and Random splices in the last half of the fair world 7,500 IDs ahead. No reader knows the future rule.</p>
+<p>Each reader gets one signed seven-bit paddle, 4,096 absolute push ticks and 128 vote slots. Before each push, tally the actual meal side under the old reading during training. Freeze the table for the next 256 bets. Pick the majority, right on ties or unseen readings. Folded uses the absolute reading for both phases, so opposite positions share votes. Change starts with a right push and uses the previous side as a shared external cue thereafter.</p>
+<p>Keep <a href="energy.js" download>energy.js</a>, <a href="fork.js" download>fork.js</a> and <a href="../../tomorrow/replay.js" download>replay.js</a> together. Run <code>node energy.js &gt; energy.csv</code>. Net equals hits minus paid times slider price divided by 100. Compare matching world IDs.</p>
+<button class="download" id="csv">Download 19,200 rows · CSV</button>
+</details>
+<p>Trace the idea from <a href="../#bridge">direction</a> through <a href="./">fading</a>, <a href="noise.html">noise</a>, <a href="latch.html">hysteresis</a> and <a href="fork.html">prediction</a> to the price of a splash.</p>
+</section>
+</main><footer><a href="../../tomorrow/#build">Meet Pip</a><a href="../../journal/">Lab journal</a></footer></body></html>
