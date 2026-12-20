@@ -50,6 +50,8 @@ function render(highlight=false){
  image+=hit('pier',523,199,230,143,svg(harborLandmark(pier?.pick),'0 0 300 180'),'Visit Teacup Harbor',pier?(pier.pick?'Singing boats':'Singing stars'):'Where Ding Went');
  const birthday=data.places?.birthday;
  image+=hit('birthday',330,345,278,210,svg(birthdayLandmark(birthday?.pick),'0 0 300 180'),'Visit the birthday clearing',birthday?'Birthday clearing · changed':'An egg’s birthday');
+ const ticket=data.places.night;
+ if(nightValid(ticket)&&ticket.p===9)image+=hit('station',180,482,154,122,nightArt(ticket,true).replaceAll("nightBlueMini","nightBlueStation"),'Thimble Station · '+(ticket.pick?sounds[ticket.sound]:lights[ticket.light]),'Thimble Station');
  const seat=data.places.reunion;
  image+=hit('reunion',997,510,144,112,supperLandmark(seat),'Visit the Midnight Pear Tree',reunionValid(seat)?seat.pick?'Pear chair':'Fig’s swing':'Reunion');
  image+=hit('fig',707,427,304,304,svg(dragon(data.visits?(1+data.visits%4):1)),'Visit Fig the dragon',data.visits?'Fig':'Hello, '+selected+'!');
@@ -66,6 +68,7 @@ function render(highlight=false){
  });
  if(!N)image+=hit('seed',813,624,126,126,svg(oval(60,100,44,11,'#20735146')+leaf(61,89,.94,-42)+leaf(61,88,1.15,51)+path('M24 66H98L89 104Q60 117 33 104Z',grad('roof'))+line('M23 69H98','#ffac88',13)+sparkle(61,89,.7)+sparkle(34,21,.64),'0 0 120 120'),'Plant a story');
  $('land').innerHTML=image;
+ if($('station'))$('station').onclick=()=>openNight();
  $('reunion').onclick=()=>openReunion();
  $('sockPort').onclick=()=>openSocks();
  $('glass').onclick=()=>openGlass();$('pier').onclick=()=>openHarbor();$('fig').onclick=talk;$('cottage').onclick=books;$('raincloud').onclick=cloudLibrary;$('birthday').onclick=birthdayParty;if($('seed'))$('seed').onclick=books;
@@ -93,7 +96,7 @@ function talk(){
  let f=me(),before=f.visits++,last=f.last;f.last=Date.now();save();render();
  const days=Math.floor((f.last-last)/86400000),friend=f.seeds.slice().reverse().find(s=>s.fact);
  const pier=f.places?.harbor;
- const place=[f.places?.socks,f.places?.glass,pier,f.places?.birthday,f.places?.raincloud,f.places?.reunion].filter(Boolean).sort((a,b)=>b.stamp-a.stamp)[0];
+ const place=[f.places?.socks,f.places?.glass,pier,f.places?.birthday,f.places?.raincloud,f.places?.reunion,f.places?.night].filter(Boolean).sort((a,b)=>b.stamp-a.stamp)[0];
  let words=before?(days>0?'It’s been '+days+' day'+(days===1?'':'s')+'! ':'This is visit '+f.visits+'! ')+(f.pet?'I kept '+esc(f.pet)+' safe. ':'')+(place?esc(place.fact):friend?esc(friend.fact):'We should plant a story together.'):'I’m Fig. I have one tooth, two wings and a pocket for everything you read. May I keep a little treasure for you?';
  if(!before&&place)words='I’m Fig. '+esc(place.fact);
  const reply=pier&&validTune(pier.notes);
@@ -174,7 +177,13 @@ function books(){
  cards='<button class="book" id="sockBook">'+sockArt({p:3,code:[],pick:null})+'<span>'+sockTitle+'</span><small>'+(sockValid(mark)?'Continue · page '+(mark.p+1):me().places.socks?'Visit the harbor':'Send three flashes')+'</small></button>'+cards;
  const pear=me().reunionMark;
  cards='<button class="book" id="reunionBook">'+reunionArt({p:9,pick:0,order:[0,1,2,3,4]},supperKeepsakes(me().places))+'<span>'+reunionTitle+'</span><small>'+(reunionValid(pear)?'Continue · page '+(pear.p+1):me().places.reunion?'Visit your seat':'Invite five old friends')+'</small></button>'+cards;
+ const f=me(),markText=(m,done)=>m?'Continue · page '+(m.p+1):done?'Visit again':'Read together';
+ const cover=(id,art,title,caption)=>'<button class="book" id="'+id+'">'+art+'<span>'+title+'</span><small>'+caption+'</small></button>';
+ cards=cover('nightBook',nightArt({p:7,sound:2,light:5,pick:null},true),nightTitle,markText(nightValid(f.nightMark)?f.nightMark:null,f.places.night))+
+  cover('cloudBook',cloudLibraryArt(2,null,true),raincloudStory.title,markText(f.placeBookmark,f.places.raincloud))+
+  cover('eggBook',birthdayArt(2,null),birthdayStory.title,markText(f.birthdayBookmark,f.places.birthday))+cards;
  show('<h2 id="modalTitle">The book cottage</h2><p>'+(mix?'Two of your friends have written a story together.':'Finish two different garden stories to make a brand-new mix.')+'</p>'+resume+'<div class="books">'+cards+'</div><div class="actions">'+btn('outside','I read a book elsewhere','primary')+btn('myseeds','My flowers')+'<a class="pill" href="../letters/">Letters From the Universe</a></div>');
+ $('nightBook').onclick=()=>openNight();$('cloudBook').onclick=cloudLibrary;$('eggBook').onclick=birthdayParty;
  $('reunionBook').onclick=()=>openReunion();
  $('sockBook').onclick=()=>openSocks();
  $('glassBook').onclick=()=>openGlass();$('pierBook').onclick=()=>openHarbor();
@@ -232,3 +241,7 @@ if(location.hash==='#pipkin')openGlass();
 
 if(location.hash==='#socks')openSocks();
 if(location.hash==='#reunion')openReunion();
+
+if(location.hash==='#night')openNight();
+if(location.hash==='#cloud')cloudLibrary();
+if(location.hash==='#books')books();

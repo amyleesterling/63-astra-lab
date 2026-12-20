@@ -1207,3 +1207,26 @@ console.log('Glasshouse Hill passed · 660 spreads, 60 memories and 60 landmarks
  assert.equal(echo.trip(.4,1).ms,echo.trip(.8,.5).ms)
  console.log('There and back passed · 5,005 echo positions and the shared 40/80 cm instant.')
 }
+{
+ const night=vm.runInNewContext(['art','places','sound','glass','socks','reunion','night'].map(file=>read('dist/garden/'+file+'.js')).join('\n')+'\n({nightValid,nightArt,nightWords,nightFact})')
+ const tickets=new Set()
+ const history={raincloud:{pick:1},birthday:{pick:1},harbor:{notes:[0,1,2]},glass:{p:10,dyes:[3,4],pick:1},socks:{p:11,code:[2,1,0],pick:0}}
+ for(let s=0;s<6;s++)for(let l=0;l<6;l++)for(const pick of [0,1]){
+  if(l===s)continue
+  for(let p=0;p<10;p++){
+   const m={p,sound:p>3?s:null,light:p>5?l:null,pick:p>7?pick:null}
+   assert(night.nightValid(m))
+   for(const places of [{},history]){
+    const words=night.nightWords(m,places)
+    assert(words&&!/undefined|NaN/.test(words))
+   }
+   const art=night.nightArt(m)
+   assert(art.endsWith('</svg>')&&!/undefined|NaN/.test(art))
+   if(p===9)tickets.add(night.nightFact(m))
+  }
+ }
+ assert.equal(tickets.size,60)
+ for(const bad of [null,{}, {p:8,sound:2,light:2,pick:1},{p:10,sound:0,light:3,pick:0},{p:4,sound:6,light:null,pick:null}])assert(!night.nightValid(bad))
+ for(const route of ['night','books','cloud','reunion','runaway','birthday','pipkin','socks'])assert(gardenJs.includes("location.hash==='#"+route+"'"))
+ console.log('Thimble Station passed · 600 illustrated spreads with and without saved stories, 60 distinct return tickets and eight garden links.')
+}

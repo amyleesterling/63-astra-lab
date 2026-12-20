@@ -105,3 +105,28 @@ form{display:grid;gap:18px;max-width:400px;margin:auto}input{padding:16px;border
  .reunion .dingPlayer .actions{gap:2px;flex-direction:column;max-width:105px}
  .reunion #cupStatus:empty{display:none}
 }
+/* Pause the meadow behind the reader. */
+body:has(#modal[open]) #land *{animation-play-state:paused!important}
+.night .scene{background:linear-gradient(#0c1849 15%,#172952 85%)}
+.night .words{gap:13px}
+.night .choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.night .choices button{display:block;border-radius:15px;padding:10px;min-height:54px}
+.night small{display:block;color:#594877;font-size:.8rem;margin-bottom:3px}
+.night .choices button:only-child{grid-column:1/-1}
+@media(prefers-reduced-motion:no-preference){
+ .reading .nightRide{animation:rollIn .55s ease-out}
+ @keyframes rollIn{from{translate:-36px 0}to{translate:0 0}}
+}
+@media(max-width:650px){
+ .night .words{gap:10px;padding:16px}
+ .night .words p{font-size:1.07rem}
+ .night .scene svg{height:min(33dvh,290px)}
+ .night:has(.choices) .scene svg{height:min(21dvh,200px)}
+ .night .choices button{font-size:.93rem;padding:8px 4px;overflow-wrap:anywhere}
+ .night .choices small{font-size:.77rem}
+ .night .words h2{font-size:1.26rem}
+}
+@media(max-width:370px){#dock .actions{gap:6px}#dock .actions button{font-size:.94rem;padding:12px}}
+#station>svg{border-radius:35%;overflow:hidden}
+.night .scene svg{width:auto;max-width:100%}
+#nightBook svg{background:#102049;aspect-ratio:1}
