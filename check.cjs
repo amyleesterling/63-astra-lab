@@ -1230,3 +1230,23 @@ console.log('Glasshouse Hill passed · 660 spreads, 60 memories and 60 landmarks
  for(const route of ['night','books','cloud','reunion','runaway','birthday','pipkin','socks'])assert(gardenJs.includes("location.hash==='#"+route+"'"))
  console.log('Thimble Station passed · 600 illustrated spreads with and without saved stories, 60 distinct return tickets and eight garden links.')
 }
+{
+ const {cells,crossings,depthCase}=vm.runInNewContext(read('dist/forest/cells.js')+'\n'+read('dist/forest/depth-model.js')+'\n({cells,crossings,depthCase})')
+ crossings.forEach((pair,i)=>{
+  const m=depthCase(cells[i],pair),[a,b]=m.marks
+  assert(Math.hypot(a[0]-b[0],a[1]-b[1])<1e-9)
+  assert.equal(m.fork,[464,159,91][i])
+  assert.equal(m.gap.toFixed(1),['90.1','11.5','23.3'][i])
+  for(const route of m.paths){
+   assert.deepEqual(Array.from(route.at(1).point,x=>Math.round(x*100)),Array.from(cells[i][m.fork].slice(0,3)))
+   for(let j=0;j<=100;j++){
+    const trail=route.at(j/100).trail
+    let length=0
+    for(let k=1;k<trail.length;k++)length+=Math.hypot(...trail[k].map((x,d)=>x-trail[k-1][d]))
+    assert(Math.abs(length-route.length*j/100)<1e-8)
+   }
+  }
+ })
+ assert(read('dist/forest/index.html').includes('href="depth.html"'))
+ console.log('Hidden fork passed · 3 projected crossings, shared parents and 606 positions along 6 routes.')
+}

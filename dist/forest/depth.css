@@ -1,0 +1,47 @@
+*{box-sizing:border-box}
+body{margin:0;color:#eaf6ff;background:radial-gradient(ellipse at 50% 0,#142d4c,transparent 42rem),#03091a;font:1rem/1.45 Body,system-ui,sans-serif}
+main{width:min(100% - 28px,850px);margin:auto;padding-bottom:3rem}
+nav,.steps,.specimens,.control{display:flex;align-items:center;gap:8px}
+nav{justify-content:space-between}
+a{color:#9de9ff;text-underline-offset:4px}
+nav a,summary{display:flex;align-items:center;min-height:46px;text-decoration:none}
+nav a:last-child{color:#a8ffdf}
+header{text-align:center;margin:.45rem 0 1rem}
+h1,h2{font:400 clamp(2.1rem,5vw,3.8rem)/1.08 Display,Georgia,serif;letter-spacing:-.035em;margin:0}
+em{color:#afffec}
+h2{font-size:1.65rem}
+header p{margin:.45rem auto;color:#cae0f5}
+button,input,summary{cursor:pointer;font:inherit;touch-action:manipulation;min-height:44px}
+button{border-radius:24px;padding:0 12px;background:#091830;color:#eaf9ff;border:1px solid #97c6ef64;font-weight:700}
+button:hover{border-color:#a9fff1}
+:focus-visible{outline:3px solid #ffde80;outline-offset:3px}
+.specimens{justify-content:center}
+.specimens button{min-width:22%}
+button[aria-pressed=true],#side{background:#a1faee;border-color:transparent;color:#06263a}
+#follow{color:#ffe49e;border-color:#ffda85}
+figure{position:relative;border:1px solid #90d0fa40;margin:12px 0 0;background:radial-gradient(ellipse at 45% 44%,#112741,#03091a 85%);border-radius:23px 23px 0 0;overflow:hidden}
+canvas{display:block;width:100%;height:clamp(225px,42dvh,480px);touch-action:pan-y;cursor:ew-resize}
+#where,#angle{position:absolute;top:12px;left:16px;color:#c1e2ff;font-size:.89rem;pointer-events:none;text-shadow:0 1px 4px #03091a}
+#angle{left:auto;right:16px}
+figcaption{padding:10px 16px;min-height:3.9em;display:grid;place-items:center;text-align:center;background:#061123;color:#fff1c6}
+.panel{padding:13px 16px 7px;background:#102039;border-radius:0 0 23px 23px}
+.steps{margin-bottom:7px}
+.steps button{flex:1;white-space:nowrap}
+.control{font-variant-numeric:tabular-nums}
+.control label{width:4em}
+.control span{width:3em;text-align:right}
+input{flex:1;min-width:0;margin:0;accent-color:#8cf4ff}
+#trace{accent-color:#ffe09a}
+aside,footer{max-width:64ch;margin:2rem auto;color:#c9def2}
+summary{color:#adffef;text-decoration:underline;text-underline-offset:4px}
+footer{font-size:.91rem;border-top:1px solid #85aaff47;padding-top:1rem}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:530px){
+ header{margin:0 auto 10px}header p{max-width:34ch;margin:.35rem auto}
+ .panel{padding:10px 10px 3px}.steps,.specimens{gap:6px}.steps button{padding:0 4px;font-size:.95rem}
+ .specimens button{flex:1}figure{margin-top:8px}
+ canvas{height:clamp(203px,34dvh,340px)}
+ figcaption{padding:7px 10px;font-size:.96rem}
+ #where,#angle{font-size:.82rem}
+}
+@media(max-width:350px){main{width:calc(100% - 16px)}.steps button{font-size:.87rem}.panel{padding:9px 6px}}
