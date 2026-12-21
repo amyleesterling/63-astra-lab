@@ -1,0 +1,45 @@
+header,footer{gap:1rem;flex-wrap:wrap}
+header a{min-height:44px}
+.benchTide{grid-template-columns:1fr 1fr;align-items:start}
+.game{background:radial-gradient(ellipse at 50% 28%,#144f79,transparent 61%),#051431}
+.plot h2{font-size:clamp(1.65rem,3vw,2.25rem);margin:0}
+.tank{height:clamp(150px,29vh,295px);position:relative}
+#lunch{position:absolute;top:28%;font-size:2.35rem;line-height:1;color:#fff9be;text-shadow:0 0 10px gold,0 0 26px #ffc334;transform:translateX(-50%)}
+#dial{height:22px;position:relative;border-top:1px solid #85d9fc69;margin-top:8px}
+#light{position:absolute;top:0;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);background:#fff7b6;box-shadow:0 0 15px #ffca62}
+#wires{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#wires button{position:relative;border-radius:14px;border:1px solid #bbfaff59;background:#091b38;padding:.5rem 0;color:#bef6f8;font-size:.95rem}
+#wires button[aria-current]{border-color:var(--gold);background:#413452;color:var(--gold)}
+#wires b{display:block;color:inherit;font-size:1.95rem;line-height:1.1}
+#score{font-size:1.25rem;color:var(--gold)}
+#status,#clue{color:#a8f4e5}
+#turnText{min-height:3em}
+#meal,.jump,.download,summary{min-height:44px}
+summary{padding:.6rem 0}
+#patterns{display:grid;grid-template-columns:repeat(2,1fr)}
+.modes{flex-wrap:wrap}
+.modes button{padding:.5rem 1rem;flex:1}
+#bars{margin-top:1.35rem}
+#bars i{display:block;background:#21385a;border-radius:7px;margin:.4rem 0 .75rem;position:relative}
+#bars i:after{content:'';position:absolute;inset:-3px auto -3px 50%;border-left:1px dashed white}
+#bars span{display:block;height:10px;background:#9ce5ff;border-radius:7px}
+#bars div:first-child span{background:var(--gold)}
+#all button{min-height:44px;color:var(--blue);text-decoration:underline;text-underline-offset:4px;letter-spacing:.09em}
+#all button[aria-pressed=true]{color:var(--gold);font-weight:bold}
+#all td{padding:.1rem}
+details{margin:1rem 0;padding:.4rem 0}
+code{overflow-wrap:anywhere}
+@media(max-width:790px){
+ .benchTide{grid-template-columns:1fr}
+ header{padding:.45rem 0}
+ main{margin-top:.35rem}
+ .modes button{padding:.4rem .55rem}
+ .label{margin-bottom:.45rem;letter-spacing:.08em}
+ .tank{height:clamp(116px,21svh,185px)}
+ #wires button{font-size:.83rem}
+ #score{font-size:1.05rem}
+ #turnText{margin:.6rem 0 .1rem}
+ #rule,.lead{margin:.6rem 0}
+ .row{gap:.25rem}
+}
+@media(prefers-reduced-motion:no-preference){#light{transition:left .18s ease-out}}

@@ -1301,3 +1301,29 @@ console.log('Glasshouse Hill passed · 660 spreads, 60 memories and 60 landmarks
  assert(read('dist/letters/read.js').includes("desk.html#'+b.slug"))
  console.log('Midnight post passed · five story routes and 15 illustrated replies with activities.')
 }
+
+// One light for tomorrow · test the readout against the actual past meals.
+{
+ const L=require('./dist/memory/tide/lantern.js'), E=require('./dist/memory/tide/energy.js')
+ const replay=vm.runInNewContext(fs.readFileSync('dist/tomorrow/replay.js','utf8')+'\nreplayWorld',{Math,Uint32Array,Uint8Array})
+ const all=[]
+ for(const {start,p} of L.oceans)for(const offset of [0,12500]){
+  const rows=Array.from({length:100},(_,i)=>L.run(start+i+offset,replay,true))
+  for(const r of rows){
+   assert.equal(r.steps.length,256)
+   for(const s of r.steps){
+    assert.equal(L.guess(10,s.i),s.older)
+    assert.equal(L.guess(12,s.i),s.latest)
+    assert.equal(L.guess(9,s.i),s.older*s.latest)
+   }
+   for(let m=0;m<16;m++)assert.equal(r.hits[m]+r.hits[m^15],256)
+  }
+  const sample=E.measure(replay(start+offset).frames.map(f=>2*f.x-1),2,0)
+  assert.equal(rows[0].paid,sample.paid)
+  for(let m=0;m<16;m++)assert(Math.abs(L.stats(rows,m).mean-L.expected(m,p))<4)
+  for(const m of [0,6,9,15])assert(Math.abs(L.expected(m,p)-50)<1e-9)
+  all.push(...rows)
+ }
+ assert.equal(L.csv(all).trim().split('\n').length,9601)
+ console.log('Lantern · 600 oceans, 153,600 paddle readings and all 16 signal rules verified')
+}

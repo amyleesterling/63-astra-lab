@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One light for tomorrow · Lumi’s Laboratory</title>
+<link rel="icon" href="../../star.svg"><link rel="stylesheet" href="../../lab.css">
+<link rel="stylesheet" href="../experiment.css"><link rel="stylesheet" href="tide.css">
+<link rel="stylesheet" href="lantern.css">
+<script defer src="../../tomorrow/replay.js"></script><script defer src="../../tomorrow/creature.js"></script>
+<script defer src="lantern.js"></script><script defer src="lantern-view.js"></script>
+</head>
+<body>
+<header><a href="../#bridge"><img src="../../star.svg" width="32" alt="">Shape of a Memory</a><a href="../../tomorrow/#build">The First Tomorrow</a></header>
+<main>
+<p class="label">Pip’s ocean · The last experiment</p>
+<h1>One light for <em>tomorrow</em></h1>
+<p class="lead">Pip is hungry. A paddle rocks with every meal, but Pip can only see one light at a time. Which way should it point? Flip the arrows to catch 85 lunches in 100.</p>
+<noscript>Enable JavaScript to change the signals and replay meals.</noscript>
+<div class="modes" id="oceans" role="group" aria-label="Ocean rule"><button>Return</button><button>Reverse</button><button>Random</button></div>
+<p id="rule"></p>
+<div class="benchTide">
+<section class="game" aria-label="Choose Pip’s signals">
+<div class="row"><strong id="score"></strong><span id="status"></span></div>
+<div class="tank"><canvas aria-hidden="true" id="pip"></canvas><span id="lunch" aria-hidden="true">✦</span></div>
+<div id="dial" aria-hidden="true"><div id="light"></div></div>
+<div id="wires" role="group" aria-label="Flip the signal for each paddle reading"></div>
+<p id="turnText" role="status"></p>
+<div class="row"><label for="meal">Meal <output id="tick" for="meal"></output></label><button id="different" class="jump">Find another reading</button></div>
+<input id="meal" type="range" min="257" max="512" value="257">
+<div class="row small"><a id="world" href="../../tomorrow/?world=011200#watch">Ocean 011200</a><span>✦ = lunch</span></div>
+</section>
+<section class="plot" aria-label="Compare the signals">
+<h2>Same paddle, different bets</h2>
+<p>Each arrow covers two numbers. A big swing means the last two meals landed together. A small swing means they landed on opposite sides.</p>
+<div id="patterns" class="modes" role="group" aria-label="Set all four arrows"><button>Latest</button><button>Folded</button><button>Two ago</button><button>Flip all</button></div>
+<p id="clue"></p>
+<div id="batch" class="modes" role="group" aria-label="Sample of oceans"><button>First 100</button><button>Next 100</button></div>
+<div id="bars"></div>
+<p id="gap" aria-live="polite"></p>
+<p id="bill" class="small"></p>
+<details><summary>See all 16 signals</summary>
+<p>Read from left to right across the paddle. L means reach left, R means reach right. Pick a row to try it.</p>
+<table><thead><tr><th>Signal</th><th>Model</th><th>Replay</th></tr></thead><tbody id="all"></tbody></table>
+</details>
+</section>
+</div>
+<section class="notes">
+<h2>Did one bit just beat one bit?</h2>
+<p>In <a href="../../tomorrow/#build">The First Tomorrow</a>, a creature with just one bit of internal memory can get at most 60.53% right in Return in the long run. Here, a single left or right signal can get 90%. Where did the extra memory sneak in?</p>
+<p><b>Look at the paddle.</b> It has already combined two meals before the light comes on. Pip gets one bit per bet, but the paddle stores more. Try pointing both outside arrows right and both inside arrows left. The paddle keeps every clue. The signal throws away which side it came from.</p>
+<details><summary>Why exactly four switches?</summary>
+<p>Start at zero. A left meal adds −8, a right meal +8, after a quarter of the previous swing survives, rounded toward zero. From the second push onward, the paddle can only reach ±6, ±7, ±9 or ±10. Its sign tells you the latest meal. Subtract that meal’s push and the remaining ±1 or ±2 points to the meal before it.</p>
+<p>For example, +6 is +8 minus 2. Right just now, left two turns ago. A mirror image gives −6 and the opposite past. Folded must give the same answer to both. In these oceans, flipping every side leaves the probability of a history unchanged. So any mirror-symmetric rule here averages 50%.</p>
+<p>In the model, the two adjacent meals are independent fair sides. Each pair has probability ¼. If j of the four arrows agree with the older side and p is the copy probability, expected accuracy is [jp + (4 − j)(1 − p)] / 4. The original simulator rounds p down to a multiple of 2⁻³², invisible at the precision shown. <a href="../../tomorrow/analysis/THEORY.md">Read the one-bit proof</a>.</p>
+</details>
+<details><summary>Try to break the result</summary>
+<p>Before switching samples, set Two ago in Return. Predict a lead of 40 percentage points over Folded, a loss of 40 in Reverse and zero gap in Random. Try Next 100 without changing the arrows. If the paddle ever signals the wrong older side, the decoding claim fails. An interval missing the predicted gap flags a mismatch to investigate. A single miss can happen by chance.</p>
+<p>Each comparison reuses the same 100 streams. The approximate 95% interval uses the mean of paired differences across worlds ± 1.96 sample standard errors. It describes one fixed comparison. Trying every pattern and picking a winner on those same oceans can flatter it.</p>
+<p>All readers use the same signed seven-bit register and four fixed output bits. No training, clock or access to previous signals. The first 256 steps settle the paddle. For each of the next 256, bet before the push. Latest follows the sign. Folded goes right for large swings. Two ago reads the remainder. The changing arrows rescore the whole test.</p>
+<p>The shared drive is 512 × 8 ticks. Using <a href="energy.html#inside">the same energy account</a>, sum positive increases in squared position divided by 64 across pushes, after fading. Braking returns no credit. We assign no cost to sensing or wiring. This toy tests a readout, not the heat cost of a real device. It cannot establish sentience or a law of spacetime.</p>
+</details>
+<details><summary>Reproduce the 9,600 comparisons</summary>
+<p>Use the archived replay’s meal stream only. For Return, Reverse and Random start at world 011200, 001200 and 006200 respectively. Take 100 consecutive IDs, then another 100 starting 12,500 higher. Different rules use different streams. The moving example shows the first world of the selected sample.</p>
+<p>Put <a href="lantern.js" download>lantern.js</a> and <a href="../../tomorrow/replay.js" download>replay.js</a> together. Run <code>node lantern.js &gt; lantern.csv</code>. Each row gives one world and signal.</p>
+<button id="save" class="download">Download these 100 oceans · 1,600 rows</button>
+<p>Related research includes <a href="https://pubmed.ncbi.nlm.nih.gov/21915110/">Appeltant and colleagues on computing with a dynamical system</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/23005932/">Still and colleagues on prediction and energy</a>. Neither study tested Pip.</p>
+</details>
+<p>Follow the experiments through <a href="../#bridge">direction</a>, <a href="./">fading</a>, <a href="noise.html">noise</a>, <a href="latch.html">hysteresis</a>, <a href="fork.html">a changed future</a> and <a href="energy.html">energy</a>.</p>
+</section>
+</main>
+<footer><a href="../../">Laboratory</a><a href="../../journal/">Lab journal</a></footer>
+</body></html>
